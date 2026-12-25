@@ -48,7 +48,6 @@ canvas#cv{position:fixed;inset:0;display:block;touch-action:none}
 #bigMap.on{display:flex}
 #bigMap canvas{image-rendering:pixelated;border:2px solid var(--ln);border-radius:6px;background:#000;max-width:94vw;max-height:80vh}
 #bigMap .mi{color:#ddd;font-size:15px}#bigMap .mi b{color:var(--gold)}
-@media (max-width:900px){#miniW{display:none!important}}
 .ib{width:40px;height:40px;font-size:18px;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;box-shadow:0 3px 0 #000}
 .ib:hover{border-color:var(--gold)}
 #log{right:8px;top:58px;width:300px;max-height:38vh;overflow:auto;padding:8px;font-size:12px}
@@ -67,8 +66,8 @@ canvas#cv{position:fixed;inset:0;display:block;touch-action:none}
 .btn.big{font-size:20px;padding:12px 26px}
 .mv{font-weight:bold;color:#9ad0ff;min-width:62px;text-align:center}
 .sk{width:54px;height:54px;font-size:22px;position:relative;padding:0;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;box-shadow:0 3px 0 #000}
-.sk:hover:not(:disabled){border-color:var(--gold)}
-.sk:disabled{opacity:.4;cursor:default}
+.sk:hover:not(:disabled):not(.off){border-color:var(--gold)}
+.sk:disabled,.sk.off{opacity:.4}.sk:disabled{cursor:default}
 .sk .cd{position:absolute;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;border-radius:4px}
 .sk.sel{border-color:var(--gold);box-shadow:0 0 12px var(--gold)}
 .sk .k{position:absolute;top:1px;left:4px;font-size:10px;color:var(--mut)}
@@ -138,6 +137,14 @@ h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 
 .skl div{margin:4px 0;font-size:13px}
 .skl b{color:#ffe9a8}
 .hint{font-size:12px;color:var(--mut)}
+.sthelp{background:#0004;border:1px solid var(--ln);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13px;line-height:1.35}
+.sthelp>div{margin:3px 0}.sthelp b{color:#ffe9a8}.sthelp .ok{color:#8fe08a;font-weight:bold;white-space:nowrap}
+#skInfo{display:none;left:50%;transform:translateX(-50%);bottom:90px;width:max-content;max-width:min(440px,96vw);padding:8px 12px;font-size:14px;line-height:1.35;z-index:8;border-color:var(--gold)}
+#skInfo.on{display:block}#skInfo .nm{color:var(--gold);font-weight:bold;font-size:15px}#skInfo .how{color:#8fe08a;margin-top:3px}#skInfo .btn{margin-top:6px}
+.sptabs{display:flex;gap:6px;margin-bottom:8px}.sptabs button{flex:1 1 0;min-width:0;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;color:var(--tx);font:inherit;font-size:12px;padding:4px 2px;cursor:pointer;overflow:hidden}
+.sptabs button.on{border-color:var(--gold)}.sptabs img{display:block;margin:0 auto;width:34px;height:37px}
+.spc{display:flex;gap:10px;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;padding:8px;margin:6px 0;font-size:13px;line-height:1.35}.spc.lock{opacity:.5}
+.spc .i{font-size:26px;width:34px;text-align:center;flex:none}.spc b{color:#ffe9a8;font-size:14px}.spc .how{color:#8fe08a}
 /* inventaire */
 .invh{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .ih{background:var(--pn2);border:2px solid var(--ln);border-radius:6px;padding:6px;font-size:12px}
@@ -185,8 +192,17 @@ table.kv td:first-child{color:var(--mut)}
  .invh{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding-bottom:4px}.invh .ih{flex:0 0 min(270px,82%);scroll-snap-align:start}.box h2{font-size:18px}.slots{grid-template-columns:repeat(3,1fr)}.crb,.shopc,.sheet{grid-template-columns:1fr}.stats{gap:3px}
  .tparty img{width:52px;height:57px}
  #tip{font-size:12px;max-width:230px}
+ #slots{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-bottom:6px}
+ .slot{padding:4px 1px;min-height:0;font-size:11px;overflow:hidden}.slot .rl{font-size:10px}.slot img{width:32px;height:35px;margin:2px auto}.slot .q{font-size:26px;margin:2px 0}.slot small{font-size:9px}
+ .crb{grid-template-columns:minmax(0,1fr);gap:6px}
+ .clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:4px}.cc{flex-direction:column;gap:2px;text-align:center;padding:4px 2px;font-size:12px}.cc small{display:none}.cc img{width:30px;height:33px}
+ .det{padding:8px;min-width:0}.det p{font-size:13px}.dtop{gap:8px}.dtop img{width:64px;height:70px}.dtop input{width:130px;font-size:16px}.box h3{margin:8px 0 4px}
+ .stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:6px 0}.st{padding:4px 1px;min-width:0}.st b{font-size:20px}.st .lb{font-size:clamp(8px,2.6vw,11px);overflow:hidden}
+ .st .dd{display:grid;grid-template-columns:14px 14px;gap:2px}.st .dd span{width:14px;height:14px;line-height:14px;font-size:10px}
+ #miniW{right:auto;bottom:auto;padding:3px;border-width:1px}#miniW canvas{max-width:108px;max-height:96px}#miniW .mi{font-size:9px;margin-top:2px}
+ #skInfo{font-size:13px;padding:6px 10px}
 }
-@media (max-height:500px) and (orientation:landscape){#party{width:112px}.hc .cl{display:none}}
+@media (max-height:500px) and (orientation:landscape){#party{width:112px}#skInfo{left:120px;transform:none;max-width:215px;font-size:12px;padding:5px 8px;top:56px;bottom:auto!important}#skInfo .nm{font-size:13px}#skInfo .hint{font-size:11px}.hc .cl{display:none}}
 </style>
 </head>
 <body>
@@ -205,10 +221,11 @@ table.kv td:first-child{color:var(--mut)}
   <button class="ib" id="tCenter" title="Recentrer la vue">🎯</button>
 </div>
 <div id="miniW" class="ui pnl" style="display:none" title="Carte de l'étage (M)"><canvas id="mini"></canvas><div class="mi"></div></div>
-<div id="bigMap"><canvas id="bigC"></canvas><div class="mi"></div><div class="hint">Clic ou M pour fermer</div></div>
+<div id="bigMap"><canvas id="bigC"></canvas><div class="mi"></div><div class="hint" style="text-align:center;padding:0 8px"><span style="color:#ffd75a">■</span> meneur · <span style="color:#5fd3ff">■</span> équipe · <span style="color:#ff4a3a">■</span> ennemi · <span style="color:#d98aff">■</span> coffre · <span style="color:#7ab8ff">■</span> escalier (clignote)<br>La carte se dévoile en avançant. Touchez l'écran pour fermer.</div></div>
 <div id="log" class="ui pnl" style="display:none"></div>
 <div id="bar" class="ui pnl" style="display:none"></div>
 <div id="dice" class="ui"><div class="row"></div><div class="lbl"></div></div>
+<div id="skInfo" class="ui pnl"></div>
 <div id="tip" class="pnl"></div>
 <div id="banner"><div></div></div>
 <div id="toast" class="ui pnl"></div>
@@ -274,6 +291,11 @@ table.kv td:first-child{color:var(--mut)}
   <div class="center" style="margin-top:12px"><button class="btn" id="bLead">👑 Prendre la tête</button> <button class="btn" id="bSheetInv">🎒 Équipement</button> <button class="btn gold" id="bSheetClose">Fermer</button></div>
 </div></section>
 
+<!-- Sorts -->
+<section class="screen" id="sSpell"><div class="box" style="max-width:640px"><h2>📖 Sorts et compétences</h2><div id="spellC"></div>
+  <div class="center" style="margin-top:12px"><button class="btn gold" id="bSpellClose">Fermer</button></div>
+</div></section>
+
 <!-- Aide -->
 <section class="screen" id="sHelp"><div class="box help" style="max-width:780px">
   <h2>❔ Règles et commandes</h2>
@@ -290,7 +312,10 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Boss :</b> chaque étage a son seigneur. Battez-le pour faire apparaître l'escalier, puis montez dessus pour descendre.</li>
     <li>La partie est sauvegardée au début de chaque étage.</li>
     <li><b>Sur téléphone :</b> touchez une case pour agir, glissez un doigt pour déplacer la vue (🎯 pour recentrer), pincez avec deux doigts ou utilisez ➕ ➖ pour zoomer, <b>appui long</b> sur une case pour voir les infos d'un monstre ou d'un héros, bouton <b>✖ Annuler</b> pour annuler une compétence.</li>
+    <li><b>Carte :</b> la petite carte montre ce que vous avez déjà exploré. Touchez-la, ou le bouton 🗺️, pour l'agrandir.</li>
+    <li><b>Sorts :</b> touchez un sort pour lire ce qu'il fait, puis touchez la cible. Le bouton <b>📖 Sorts</b> donne la liste complète de chaque héros.</li>
   </ul>
+  <div id="helpSt"></div>
   <div class="center" style="margin-top:12px"><button class="btn gold" id="bHelpClose">Compris !</button></div>
 </div></section>
 
@@ -444,6 +469,26 @@ for(const k in SK)SK[k].id=k;
 const SK_LV=[3,6,9],XPN={2:90,3:200,4:400,5:650,6:950,7:1300,8:1750,9:2250,10:2800,11:3500,12:4300,13:5600,14:7200,15:9000,16:11100,17:13500,18:16300,19:19500,20:23000},LVMAX=20;
 function heroSk(h){const C=CLASSES[h.cls];return[...C.sk,...(C.sk2||[]).filter((id,i)=>h.lvl>=SK_LV[i])]}
 function skListHtml(C,lvl){return[...C.sk.map(id=>[id,0]),...(C.sk2||[]).map((id,i)=>[id,SK_LV[i]])].map(([id,lv])=>{const sk=SK[id],lock=lv&&!(lvl>=lv);return `<div style="${lock?'opacity:.5':''}">${sk.ico} <b>${sk.nom}</b>${lv?` <span class="${lock?'hint':'gold-t'}">${lock?'🔒 niveau '+lv:'niv. '+lv}</span>`:''} — ${sk.desc} <span class="hint">(recharge ${sk.cd} t.)</span></div>`}).join('')}
+const STAID={FOR:['💪','frapper plus fort et plus juste avec les armes lourdes (épée, hache, marteau).'],DEX:['🏹','viser et frapper avec les arcs et les armes légères, esquiver les coups et jouer plus tôt en combat.'],CON:['❤️','avoir plus de points de vie, au départ puis à chaque niveau.'],INT:['🔮','rendre plus puissants les sorts du sorcier et du nécromancien.'],SAG:['✨','soigner davantage et renforcer la magie du clerc, du druide, du barde et du paladin.']};
+function statHelpHtml(C){return `<div class="sthelp"><div><b>À quoi servent les caractéristiques ?</b></div>${STATS.map(k=>`<div>${STAID[k][0]} <b>${STN[k]}</b> : ${STAID[k][1]}${C&&(C.prim===k||C.atk===k||C.spell===k)?' <span class="ok">★ utile ici</span>':''}</div>`).join('')}<div class="hint">Le petit chiffre doré (+2, −1…) est le bonus ajouté aux jets de dés : 10 ou 11 donne +0, puis +1 tous les 2 points.</div></div>`}
+const SK_NOW=['self','aroundSelf','allAllies','summon'];
+function skHow(sk){const c=sk.range===1?'au contact':'à '+sk.range+' cases ou moins';switch(sk.type){case'basic':case'enemy':return'👆 Touchez un ennemi '+c+'.';case'multi':return'👆 Touchez un ennemi '+c+', les autres cibles sont choisies toutes seules.';case'chain':return'👆 Touchez un ennemi '+c+', le sort rebondit ensuite.';case'dash':return'👆 Touchez un ennemi '+c+', le héros se jette dessus.';case'area':return'👆 Touchez la case à viser, '+c+'.';case'ally':return sk.range===1?'👆 Touchez un allié au contact, ou vous-même.':'👆 Touchez un allié '+c+', ou vous-même.';case'aroundSelf':return'⭕ Agit tout autour du héros, sans cible à choisir.';case'allAllies':return"👥 Agit sur l'équipe, sans cible à choisir.";case'summon':return'🐾 Fait apparaître un allié, sans cible à choisir.';case'self':return'🧍 Agit sur le héros lui-même.'}return''}
+const skCd=sk=>sk.cd>1?'Se recharge en '+sk.cd+' tours.':'Se recharge en 1 tour.';
+let skShow=null;
+function skInfo(){const e=$('#skInfo'),h=G.turnHero,p=G.pending;if(p)skShow=null;const sk=p&&p.id?p:skShow&&skShow.h===h&&skShow.t===G.turnId?skShow.sk:null;
+  if(!h||G.mode!=='combat'||!sk){e.classList.remove('on');return}
+  const cd=h.cds[sk.id]||0,no=cd>0?'⏳ Encore '+cd+' tour'+(cd>1?'s':'')+' de recharge.':h.acted?'Action déjà utilisée ce tour.':'';
+  e.innerHTML=`<div class="nm">${sk.ico} ${sk.nom}</div><div>${sk.desc}</div><div class="how">${skHow(sk)}</div><div class="hint">${no||skCd(sk)}</div>${p?`<div class="center"><button class="btn red" id="bCancel2">✖ Annuler</button>${SK_NOW.includes(sk.type)?' <button class="btn gold" id="bCast">✨ Utiliser</button>':''}</div>`:''}`;if($('#bCancel2'))$('#bCancel2').onclick=cancelPending;
+  if($('#bCast'))$('#bCast').onclick=()=>selectSkill(sk);
+  e.classList.add('on');e.style.bottom=(innerHeight-$('#bar').getBoundingClientRect().top+6)+'px'}
+let spellHero=0;
+function openSpells(){if(!G.heroes.length)return;const a=G.turnHero||leader();spellHero=Math.max(0,G.heroes.indexOf(a));renderSpells();show('sSpell')}
+function renderSpells(){const h=G.heroes[spellHero],C=CLASSES[h.cls],w=h.equip.arme;
+  const card=(ico,nom,desc,how,cd,lock)=>`<div class="spc ${lock?'lock':''}"><div class="i">${ico}</div><div><b>${nom}</b>${lock?' <span class="hint">🔒 niveau '+lock+'</span>':''}<br>${desc}<div class="how">${how}</div><div class="hint">${cd}</div></div></div>`;
+  $('#spellC').innerHTML=`<div class="sptabs">${G.heroes.map((x,i)=>`<button class="${i===spellHero?'on':''}" data-i="${i}"><img src="${getSpr(x.cls).url}">${x.nom}</button>`).join('')}</div><p class="hint">${C.nom}, niveau ${h.lvl}. En combat : une seule action par tour (attaque, sort ou potion).</p>`
+   +card('⚔️','Attaque',`Attaque avec l'arme : ${w?w.dice:'1d4'} ${sgn(dmgBonus(h,wStat(h)))} dégâts.`,skHow({type:'basic',range:basicRange(h)}),'Toujours disponible.')
+   +[...C.sk.map(id=>[id,0]),...(C.sk2||[]).map((id,i)=>[id,SK_LV[i]])].map(([id,lv])=>{const s=SK[id];return card(s.ico,s.nom,s.desc,skHow(s),skCd(s),lv&&h.lvl<lv?lv:0)}).join('');
+  document.querySelectorAll('.sptabs button').forEach(b=>b.onclick=()=>{spellHero=+b.dataset.i;renderSpells()})}
 function xpPct(h){if(h.lvl>=LVMAX)return 100;const a=XPN[h.lvl]||0,b=XPN[h.lvl+1];return Math.max(0,Math.min(100,Math.round(((h.xp||0)-a)/(b-a)*100)))}
 function xpOf(e){return Math.round((e.hpMax||e.hp||5)*(e.boss?2:1))}
 function levelUp(h){const C=CLASSES[h.cls],r=1+rand(C.hd),gain=Math.max(1,Math.ceil(r/2)+mod(statOf(h,'CON')));h.lvl++;h.hpMax+=gain;if(!h.down)h.hp=Math.min(maxHp(h),h.hp+gain);
@@ -1785,14 +1830,16 @@ function renderMap(cvs,T,big){const M=G.map,P=FLOORS[G.floor].pal;if(cvs.width!=
   const g=cvs.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,cvs.width,cvs.height);
   for(let y=0;y<M.H;y++)for(let x=0;x<M.W;x++){const i=y*M.W+x;if(!M.seen[i])continue;const t=M.t[i],v=M.vis[i];
     if(t===1)g.fillStyle=v?shade(P.floor[0],40):shade(P.floor[0],5);else if(t===2)g.fillStyle=v?shade(P.top,60):shade(P.top,30);else continue;g.fillRect(x*T,y*T,T,T)}
-  for(const c of G.chests)if(M.seen[c.y*M.W+c.x]){g.fillStyle=c.open?'#777':'#f2c14e';g.fillRect(c.x*T+1,c.y*T+1,T-2,T-2)}
+  for(const c of G.chests)if(M.seen[c.y*M.W+c.x]){g.fillStyle=c.open?'#777':'#d98aff';g.fillRect(c.x*T+1,c.y*T+1,T-2,T-2)}
   if(G.stairs&&M.seen[G.stairs.y*M.W+G.stairs.x]){g.fillStyle=Math.sin(TIME*5)>0?'#fff':'#7ab8ff';g.fillRect(G.stairs.x*T,G.stairs.y*T,T,T)}
   for(const m of G.monsters)if(!m.dead&&M.vis[m.y*M.W+m.x]){g.fillStyle='#ff4a3a';const s=m.boss?T*1.6:T;g.fillRect(m.x*T+T/2-s/2,m.y*T+T/2-s/2,s,s)}
   const L=leader();for(const hh of G.heroes){if(hh.down)continue;g.fillStyle=hh===L?'#ffd75a':'#5fd3ff';g.fillRect(hh.x*T-(big?1:0),hh.y*T-(big?1:0),T+(big?2:0),T+(big?2:0))}
   g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;g.strokeRect(Math.round(G.cam.x/16*T)+.5,Math.round(G.cam.y/16*T)+.5,Math.round(VW/16*T),Math.round(VH/16*T))}
 function drawMini(dt){if(!G.map)return;miniT-=dt;if(miniT>0)return;miniT=.2;const st=mapStats(),txt=`Exploré <b>${st.pct} %</b> · Salles <b>${st.rs}/${st.rn}</b>`;
-  if($('#miniW').style.display!=='none'){renderMap($('#mini'),4,false);const e=$('#miniW .mi');if(e.innerHTML!==txt)e.innerHTML=txt}
+  if($('#miniW').style.display!=='none'){renderMap($('#mini'),4,false);placeMini();const e=$('#miniW .mi');if(e.innerHTML!==txt)e.innerHTML=txt}
   if($('#bigMap').classList.contains('on')){const T=Math.max(6,Math.min(16,Math.floor(Math.min(innerWidth*.92/G.map.W,innerHeight*.78/G.map.H))));renderMap($('#bigC'),T,true);$('#bigMap .mi').innerHTML=txt}}
+function placeMini(){const e=$('#miniW');if(!matchMedia('(max-width:700px),(max-height:500px)').matches){if(e.style.top){e.style.top='';e.style.left=''}return}
+  const p=$('#party').getBoundingClientRect(),land=innerWidth>innerHeight,t=$('#top').getBoundingClientRect();e.style.left=(land?p.right+4:4)+'px';e.style.top=(land?t.bottom+4:p.bottom+5)+'px'}
 function toggleMini(){if(!G.map||G.mode==='title')return;$('#bigMap').classList.toggle('on');miniT=0}
 $('#miniW').addEventListener('click',toggleMini);$('#bigMap').addEventListener('click',toggleMini);$('#tMap').addEventListener('click',toggleMini);
 
@@ -1813,7 +1860,7 @@ let toastT;function toast(html,ms=2600){const t=$('#toast');t.innerHTML=html;t.s
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 function hideScreens(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'))}
 const screenOpen=()=>!!document.querySelector('.screen.on');
-function setHud(on){['#top','#tools','#log','#bar','#party','#miniW'].forEach(s=>$(s).style.display=on?'':'none')}
+function setHud(on){['#top','#tools','#log','#bar','#party','#miniW','#skInfo'].forEach(s=>$(s).style.display=on?'':'none')}
 function itemTag(it,extra=''){return `<span class="it bor${it.rar} ${extra}" data-id="${it.id}"><span>${icoOf(it)}</span><span class="rar${it.rar}">${it.nom}</span></span>`}
 
 function refreshUI(){
@@ -1828,14 +1875,14 @@ function refreshUI(){
   $('#initStrip').innerHTML=G.mode==='combat'?G.order.filter(e=>!e.dead).map(e=>`<img src="${getSpr(e.kind==='hero'?e.cls:e.key).url}" class="${e.side==='M'?'m':''} ${e===G.active?'cur':''} ${e.down?'dn':''}" title="${e.nom} (init. ${e.init})">`).join(''):'';
   renderBar();
 }
-function renderBar(){renderBar0();const b=$('#bar');if(G.pending&&b.innerHTML){b.insertAdjacentHTML('afterbegin',`<button class="btn red" id="bCancel" title="Annuler (Échap / clic droit)">✖ Annuler</button>`);$('#bCancel').onclick=cancelPending}}
+function renderBar(){renderBar0();const b=$('#bar');if(G.pending&&!(G.pending.id&&G.mode==='combat')&&b.innerHTML){b.insertAdjacentHTML('afterbegin',`<button class="btn red" id="bCancel" title="Annuler (Échap / clic droit)">✖ Annuler</button>`);$('#bCancel').onclick=cancelPending}if($('#bSpells'))$('#bSpells').onclick=openSpells;skInfo()}
 function renderBar0(){
   const b=$('#bar');
   if(G.mode==='explore'){const L=leader();
     b.innerHTML=`<div class="who"><img src="${getSpr(L.cls).url}"><div><b>Exploration</b><small>Meneur : ${L.nom}</small></div></div>
     <button class="btn gold" id="bRoll" title="Espace">🎲 Avancer (2d6+3)</button><span class="mv">${G.moves} pas</span>
     <button class="btn" id="bPot" ${G.potions?'':'disabled'} title="Boire hors combat ne coûte rien">🧪 Potion (${G.potions})</button>
-    <button class="btn" id="bBag">🎒 Sac${G.bag.length?' ('+G.bag.length+')':''}</button><span class="mv gold-t" title="Or de l'équipe">💰 ${G.gold}</span>`;
+    <button class="btn" id="bBag">🎒 Sac${G.bag.length?' ('+G.bag.length+')':''}</button><button class="btn" id="bSpells" title="À quoi servent les sorts">📖 Sorts</button><span class="mv gold-t" title="Or de l'équipe">💰 ${G.gold}</span>`;
     $('#bRoll').onclick=rollMove;$('#bPot').onclick=()=>{G.pending=G.pending&&G.pending.type==='potion'?null:{type:'potion',nom:'Potion'};if(G.pending)toast('Cliquez sur le héros à soigner');refreshUI()};$('#bBag').onclick=openInv;return}
   const h=G.turnHero;
   if(!h){const a=G.active;b.innerHTML=a?`<div class="who"><img src="${getSpr(a.kind==='hero'?a.cls:a.key).url}"><div><b>${a.nom}</b><small>${a.side==='M'?'tour de l\'ennemi…':'allié'}</small></div></div>`:'';return}
@@ -1843,8 +1890,9 @@ function renderBar0(){
   b.innerHTML=`<div class="who"><img src="${getSpr(h.cls).url}"><div><b>${h.nom}</b><small>${C.nom} · ${h.acted?'action utilisée':'1 action disponible'}</small></div></div>
    <button class="btn ${h.rolled?'':'gold'}" id="bRoll" ${h.rolled?'disabled':''} title="Espace">🎲 Déplacement (1d6+2)</button><span class="mv">${h.rolled?G.moves+' pas':'—'}</span>
    <button class="sk ${G.pending&&G.pending.type==='basic'?'sel':''}" id="bAtk" ${h.acted?'disabled':''} title="Attaque de base (A) : ${h.equip.arme?h.equip.arme.dice:'1d4'} ${sgn(dmgBonus(h,wStat(h)))}, portée ${basicRange(h)}"><span class="k">A</span>⚔️</button>
-   ${heroSk(h).map((id,i)=>{const sk=SK[id],cd=h.cds[id]||0;return `<button class="sk ${G.pending&&G.pending.id===id?'sel':''}" data-sk="${id}" ${h.acted||cd>0?'disabled':''} title="${sk.nom} — ${sk.desc} (recharge ${sk.cd} t.)"><span class="k">${i+1}</span>${sk.ico}${cd>0?`<span class="cd">${cd}</span>`:''}</button>`}).join('')}
+   ${heroSk(h).map((id,i)=>{const sk=SK[id],cd=h.cds[id]||0;return `<button class="sk ${G.pending&&G.pending.id===id?'sel':''} ${h.acted||cd>0?'off':''}" data-sk="${id}" title="${sk.nom} — ${sk.desc} (recharge ${sk.cd} t.)"><span class="k">${i+1}</span>${sk.ico}${cd>0?`<span class="cd">${cd}</span>`:''}</button>`}).join('')}
    <button class="btn" id="bPot" ${G.potions&&!h.acted?'':'disabled'}>🧪 ${G.potions}</button>
+   <button class="btn" id="bSpells" title="À quoi servent les sorts">📖 Sorts</button>
    <button class="btn red" id="bEnd" title="Entrée">Fin du tour ⏎</button>`;
   $('#bRoll').onclick=rollMove;$('#bEnd').onclick=endTurn;
   $('#bAtk').onclick=()=>selectSkill({type:'basic',nom:'Attaque',range:basicRange(h)});
@@ -1856,13 +1904,14 @@ function cardClick(h){
   openSheet(h);
 }
 function selectSkill(sk){
-  const h=G.turnHero;if(!h||G.busy||h.acted)return;
-  if(sk.id&&(h.cds[sk.id]||0)>0)return;
+  const h=G.turnHero;if(!h||G.busy)return;
+  if(sk.id&&(h.acted||(h.cds[sk.id]||0)>0)){const o=skShow&&skShow.sk===sk&&skShow.t===G.turnId;G.pending=null;skShow=o?null:{h,sk,t:G.turnId};refreshUI();return}
+  if(h.acted)return;skShow=null;
+  if(SK_NOW.includes(sk.type)){if(TOUCH.active&&G.pending!==sk){G.pending=sk;refreshUI();return}execSkill(h,sk,null);return}
   if(G.pending&&(G.pending===sk||(sk.id&&G.pending.id===sk.id)||(sk.type===G.pending.type&&!sk.id))){G.pending=null;refreshUI();return}
   if(sk.type==='potion'&&!G.potions)return;
-  if(['self','aroundSelf','allAllies','summon'].includes(sk.type)){execSkill(h,sk,null);return}
   G.pending=sk;refreshUI();
-  toast(sk.type==='potion'?'Cliquez sur vous-même ou un allié adjacent':sk.type==='ally'?'Choisissez un allié à soigner':sk.type==='area'?'Choisissez la zone visée':'Choisissez une cible',1600);
+  if(!sk.id)toast(sk.type==='potion'?'Cliquez sur vous-même ou un allié adjacent':sk.type==='ally'?'Choisissez un allié à soigner':sk.type==='area'?'Choisissez la zone visée':'Choisissez une cible',1600);
 }
 
 /* ===================== Actions héros ===================== */
@@ -1892,6 +1941,7 @@ async function rollMove(){
 }
 async function onTile(t){
   if(G.busy||!G.map||screenOpen()||G.mode==='title')return;
+  if(skShow){skShow=null;skInfo()}
   if(G.mode==='explore')return exploreClick(t);
   const h=G.turnHero;if(!h)return;
   if(G.pending){const sk=G.pending;if(!validTarget(h,sk,t)){G.pending=null;refreshUI();return}
@@ -2242,12 +2292,12 @@ function renderCreate(){
       <h3>Caractéristiques (4d6, on garde les 3 meilleurs)</h3>
       ${d.stats?`<div class="stats">${STATS.map(k=>{const s=[...d.dice[k]].sort((a,b)=>a-b);let dropped=false;return `<div class="st ${d.swap===k?'sel':''} ${C.prim===k||C.atk===k||C.spell===k?'prim':''}" data-k="${k}"><div class="lb">${STN[k]}</div><b>${d.stats[k]}</b><div class="md">${sgn(mod(d.stats[k]))}</div><div class="dd">${d.dice[k].map(v=>{const x=!dropped&&v===s[0];if(x)dropped=true;return `<span class="${x?'x':''}">${v}</span>`}).join('')}</div></div>`}).join('')}</div>
         <p class="hint">Cliquez sur deux caractéristiques pour les échanger. Les cases surlignées sont utiles à cette classe.</p>
-        <button class="btn" id="bReroll" ${d.rerolls?'':'disabled'}>🎲 Relancer tous les dés (${d.rerolls} restant${d.rerolls>1?'s':''})</button>`
-      :`<div class="center" style="margin:14px"><button class="btn gold big" id="bRollSt">🎲 Lancer les dés de caractéristiques</button></div>`}
+        <button class="btn" id="bReroll" ${d.rerolls?'':'disabled'}>🎲 Relancer tous les dés (${d.rerolls} restant${d.rerolls>1?'s':''})</button>${statHelpHtml(C)}`
+      :`<div class="center" style="margin:14px"><button class="btn gold big" id="bRollSt">🎲 Lancer les dés de caractéristiques</button></div>${statHelpHtml(C)}`}
       <h3>Compétences</h3><div class="skl">${skListHtml(C,1)}</div>`;
     $('#nmIn').oninput=e=>{d.name=e.target.value.trim()||'Sans-nom';$('#slots .slot.on b')&&($('#slots .slot.on b').textContent=d.name)};
     $('#bRn').onclick=()=>{d.name=rname();renderCreate()};
-    const anim=async()=>{rollStats(d);sfx.dice();renderCreate();const els=document.querySelectorAll('.st b');const fin=[...els].map(e=>e.textContent);for(let k=0;k<8;k++){els.forEach(e=>e.textContent=3+rand(16));await new Promise(r=>setTimeout(r,45))}els.forEach((e,i)=>e.textContent=fin[i])};
+    const anim=async()=>{rollStats(d);sfx.dice();renderCreate();{const b=$('#sCreate .box'),s=$('#cdet .stats');if(b.scrollHeight>b.clientHeight)b.scrollTop+=s.getBoundingClientRect().top-b.getBoundingClientRect().top-44}const els=document.querySelectorAll('.st b');const fin=[...els].map(e=>e.textContent);for(let k=0;k<8;k++){els.forEach(e=>e.textContent=3+rand(16));await new Promise(r=>setTimeout(r,45))}els.forEach((e,i)=>e.textContent=fin[i])};
     if($('#bRollSt'))$('#bRollSt').onclick=anim;
     if($('#bReroll'))$('#bReroll').onclick=()=>{if(d.rerolls>0){d.rerolls--;anim()}};
     document.querySelectorAll('.st').forEach(s=>s.onclick=()=>{const k=s.dataset.k;if(!d.swap){d.swap=k}else if(d.swap===k){d.swap=null}else{const a=d.swap;[d.stats[a],d.stats[k]]=[d.stats[k],d.stats[a]];[d.dice[a],d.dice[k]]=[d.dice[k],d.dice[a]];d.swap=null;sfx.step()}renderCreate()});
@@ -2302,7 +2352,7 @@ function openSheet(h){sheetHero=h;const C=CLASSES[h.cls],w=h.equip.arme,ws=wStat
   <div><table class="kv">${STATS.map(k=>`<tr><td>${STN[k]}</td><td><b>${statOf(h,k)}</b> (${sgn(mod(statOf(h,k)))})${statOf(h,k)!==h.stats[k]?` <span class="hint">base ${h.stats[k]}</span>`:''}</td></tr>`).join('')}
    <tr><td>Expérience</td><td><b>${h.xp||0}</b>${h.lvl<LVMAX?` / ${XPN[h.lvl+1]} XP <span class="hint">(niveau ${h.lvl+1})</span>`:' XP <span class="hint">(niveau max)</span>'}<div class="bar xpb"><i style="width:${xpPct(h)}%"></i></div></td></tr><tr><td>Points de vie</td><td><b>${h.hp} / ${maxHp(h)}</b></td></tr><tr><td>Classe d'armure</td><td><b>${caOf(h)}</b></td></tr>
    <tr><td>Attaque</td><td><b>${sgn(atkBonus(h,ws))}</b> pour toucher</td></tr><tr><td>Dégâts</td><td>${w?w.dice:'1d4'} ${sgn(dmgBonus(h,ws))} · portée ${basicRange(h)}</td></tr>
-   <tr><td>Soins</td><td>${sgn(healBonus(h))}</td></tr><tr><td>Déplacement</td><td>1d6+2 par tour</td></tr></table></div>
+   <tr><td>Soins</td><td>${sgn(healBonus(h))}</td></tr><tr><td>Déplacement</td><td>1d6+2 par tour</td></tr></table>${statHelpHtml(C)}</div>
   <div><h3>Équipement</h3>${setLinesHtml(h)}${SLOTS.map(k=>h.equip[k]).filter(Boolean).map(it=>`<div style="margin:4px 0">${itemTag(it)}<div class="ilines">${itemLines(it).join(' · ')}</div></div>`).join('')}
   <h3>Compétences</h3><div class="skl">${skListHtml(C,h.lvl)}</div></div></div>`;
   $('#bLead').style.display=G.mode==='explore'&&!h.down?'':'none';show('sSheet')}
@@ -2351,7 +2401,7 @@ cv.addEventListener('touchend',e=>{e.preventDefault();clearTimeout(TOUCH.timer);
 cv.addEventListener('touchcancel',()=>{clearTimeout(TOUCH.timer);TOUCH.t0=null});
 $('#tZin').onclick=()=>setZoom(1);$('#tZout').onclick=()=>setZoom(-1);$('#tCenter').onclick=()=>{G.camOff.x=G.camOff.y=0};
 addEventListener('keydown',e=>{
-  if(screenOpen()){if(e.key==='Escape'&&($('#sInv').classList.contains('on')||$('#sSheet').classList.contains('on')||$('#sHelp').classList.contains('on'))&&G.map&&G.mode!=='over'&&G.mode!=='camp')hideScreens();return}
+  if(screenOpen()){if(e.key==='Escape'&&($('#sInv').classList.contains('on')||$('#sSheet').classList.contains('on')||$('#sHelp').classList.contains('on')||$('#sSpell').classList.contains('on'))&&G.map&&G.mode!=='over'&&G.mode!=='camp')hideScreens();return}
   if(!G.map)return;
   if(e.key===' '||e.key==='Enter'){e.preventDefault();if(document.activeElement&&document.activeElement.tagName==='BUTTON')document.activeElement.blur();if(e.repeat)return}
   if(e.key===' ')rollMove();
@@ -2363,6 +2413,7 @@ addEventListener('keydown',e=>{
   else if(G.turnHero&&'123456'.includes(e.key)){const id=heroSk(G.turnHero)[+e.key-1];if(id)selectSkill(SK[id])}
 });
 $('#bNew').onclick=()=>openCreate();$('#bNew2').onclick=()=>{G.map=null;setHud(false);openCreate()};
+$('#bSpellClose').onclick=hideScreens;$('#helpSt').innerHTML=statHelpHtml();
 $('#bBack').onclick=()=>show('sTitle');
 $('#bGo').onclick=()=>{G.heroes=DRAFT.map((d,i)=>newHero(d,i));G.bag=[];G.potions=3;G.gold=0;G.leaderIdx=0;saveGame(0);showIntro(0)};
 $('#bCont').onclick=()=>{const f=loadGame();showIntro(f)};
