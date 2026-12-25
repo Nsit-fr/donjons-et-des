@@ -141,6 +141,9 @@ h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 
 .sthelp>div{margin:3px 0}.sthelp b{color:#ffe9a8}.sthelp .ok{color:#8fe08a;font-weight:bold;white-space:nowrap}
 #skInfo{display:none;left:50%;transform:translateX(-50%);bottom:90px;width:max-content;max-width:min(440px,96vw);padding:8px 12px;font-size:14px;line-height:1.35;z-index:8;border-color:var(--gold)}
 #skInfo.on{display:block}#skInfo .nm{color:var(--gold);font-weight:bold;font-size:15px}#skInfo .how{color:#8fe08a;margin-top:3px}#skInfo .btn{margin-top:6px}
+.gast{display:flex;gap:14px;align-items:center;line-height:1.45}.gast>div{flex:1;min-width:0}.gast p{margin:6px 0}.gast img{width:150px;flex:none;transform-origin:50% 90%;animation:tangue 3s ease-in-out infinite}@keyframes tangue{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.gq{background:#0004;border:1px solid var(--gold);border-radius:6px;padding:10px;font-size:16px}.gmsg{color:#ffb0a0}.gastb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+@media (max-width:700px),(max-height:500px){.gast{gap:8px;font-size:14px}.gast img{width:84px}.gq{font-size:14px;padding:7px}.gastb{gap:6px}}
 .sptabs{display:flex;gap:6px;margin-bottom:8px}.sptabs button{flex:1 1 0;min-width:0;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;color:var(--tx);font:inherit;font-size:12px;padding:4px 2px;cursor:pointer;overflow:hidden}
 .sptabs button.on{border-color:var(--gold)}.sptabs img{display:block;margin:0 auto;width:34px;height:37px}
 .spc{display:flex;gap:10px;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;padding:8px;margin:6px 0;font-size:13px;line-height:1.35}.spc.lock{opacity:.5}
@@ -259,8 +262,8 @@ table.kv td:first-child{color:var(--mut)}
 
 <!-- Camp -->
 <section class="screen" id="sCamp"><div class="box camp" style="max-width:760px">
-  <h2>🔥 Campement — étage vaincu !</h2>
-  <p class="hint">Vos héros se reposent et soignent leurs blessures. Ils gagnent des niveaux grâce à l'expérience des combats.</p>
+  <h2 id="campTi">🔥 Campement — étage vaincu !</h2>
+  <p class="hint" id="campTx">Vos héros se reposent et soignent leurs blessures. Ils gagnent des niveaux grâce à l'expérience des combats.</p>
   <div id="campList"></div>
   <div class="center" style="margin-top:12px"><button class="btn" id="bCampShop">🛒 Marchand</button> <button class="btn" id="bCampInv">🎒 Gérer l'équipement</button> <button class="btn gold big" id="bNext">Étage suivant ▶</button></div>
 </div></section>
@@ -290,6 +293,9 @@ table.kv td:first-child{color:var(--mut)}
 <section class="screen" id="sSheet"><div class="box" style="max-width:900px"><div id="sheetC"></div>
   <div class="center" style="margin-top:12px"><button class="btn" id="bLead">👑 Prendre la tête</button> <button class="btn" id="bSheetInv">🎒 Équipement</button> <button class="btn gold" id="bSheetClose">Fermer</button></div>
 </div></section>
+
+<!-- Frère Gaston -->
+<section class="screen" id="sGaston"><div class="box" style="max-width:680px" id="gastC"></div></section>
 
 <!-- Sorts -->
 <section class="screen" id="sSpell"><div class="box" style="max-width:640px"><h2>📖 Sorts et compétences</h2><div id="spellC"></div>
@@ -697,6 +703,7 @@ const LOOKS={
  sorcier:{t:'hum',skin:'#f1c7a0',beard:'#e8e8e8',helm:'wizard',hat:'#3a4fc9',hatBand:'#f2d060',body:'#3a4fc9',body2:'#f2d060',arm:'#3a4fc9',robe:'#3a4fc9',robe2:'#2a3aa0',feet:'#2a1a3a',weapon:'staff',orb:'#ff8a3a'},
  necromancien:{t:'hum',skin:'#c9c4b8',eye:'#9bff8a',helm:'hood',hood:'#2a2230',body:'#2a2230',body2:'#7a3aa0',arm:'#2a2230',robe:'#2a2230',robe2:'#4a2a6a',feet:'#151018',weapon:'scythe'},
  rodeur:{t:'hum',skin:'#e8b890',helm:'hood',hood:'#3f6b3a',body:'#5a7a3a',body2:'#6b4a2b',arm:'#4a6a32',legs:'#5a4a32',feet:'#3a2a1a',cape:'#3f6b3a',weapon:'bow',quiver:1},
+ gaston:{t:'hum',skin:'#f0b890',hairStyle:'bald',beard:'#b8a894',ivre:1,body:'#7a4e2c',body2:'#e8dcc0',arm:'#7a4e2c',robe:'#7a4e2c',robe2:'#5a3820',feet:'#4a2e1a',weapon:'chope'},
  moine:{t:'hum',skin:'#e0b48c',hairStyle:'bald',body:'#e07a2a',body2:'#8a3a1a',arm:'#e0b48c',legs:'#e07a2a',feet:'#6b4a2b',weapon:'fists',sash:1},
  rat:{t:'rat',body:'#7a6a5a',belly:'#a89080',eye:'#ff4a4a',tail:'#d09aa0',dark:'#4a3a2a'},
  gobelin:GOB,
@@ -829,6 +836,7 @@ function headI(I,L){
     p('M-3.6 .5 C-4.5 -4.9 4.3 -5.3 3.6 .4 C3.4 -.7 3.1 -1.3 2.5 -1.8 C1.8 -1.3 .9 -1.4 .2 -1.9 C-.4 -1.2 -1.4 -1.3 -2 -1.8 C-2.7 -1.2 -3.2 -.6 -3.6 .5Z',L.hair);
     d('M-2.4 -2.9 Q-1 -4.1 .8 -3.9',lum(L.hair,.5),.35,.8)}
   if(L.beard)beardI(I,L);
+  if(L.ivre){p('M-3.5 .3 C-4.3 -1.3 -3.7 -2.6 -2.9 -2.7 C-3 -1.6 -3 -.6 -3.5 .3Z','#8a6a4a');p('M3.5 .3 C4.3 -1.3 3.7 -2.6 2.9 -2.7 C3 -1.6 3 -.6 3.5 .3Z','#8a6a4a');o(-2.2,1.2,.9,.6,'#e0403a',.6);o(2.5,1.2,.8,.6,'#e0403a',.6);e(.2,1.1,.85,.75,'#e8463a');o(-.05,.85,.25,.2,'#fff',.8)}
   const H=L.helm;
   if(H==='helm'||H==='horned'){
     if(H==='horned')mir(()=>{p('M2.9 -3.9 C4 -3.9 4.7 -4.9 4.7 -6.4 C6.3 -4.6 5.8 -1.7 3.3 -1.7Z',L.horn);d('M4.2 -2.4 L4.5 -3.7 M5 -2.9 L5.1 -4',lum(L.horn,-.4),.22)});
@@ -863,6 +871,7 @@ function weaponI(I,L,x,y,big){
     case'rapier':at(x,y,.24,s,()=>{p('M-.3 -1 L-.22 -8 L0 -9.2 L.22 -8 L.3 -1Z',ST);l('M0 -.4 L0 1.1',W,.5);p('M-1.3 -.5 C-1.2 -1.7 1.2 -1.7 1.3 -.5 Q0 0 -1.3 -.5Z',GO);d('M1.1 -.5 Q1.7 .8 .1 1.3',GO,.35)});break;
     case'axe':at(big?x-.4:x,y,big?.02:.12,big?1.05:1,()=>{l('M0 3.2 L0 -6.8',W,.6);p('M.3 -6.6 C1.6 -7 2.4 -7.9 2.7 -8.4 C3.8 -6.3 3.8 -4 2.7 -2.2 C2.4 -2.9 1.6 -3.6 .3 -3.9Z',ST);d('M3 -7.4 Q3.7 -5.2 2.9 -3','#ffffff',.3);p('M-.3 -6.3 L-1.9 -7 L-1.9 -3.6 L-.3 -4.2Z',ST);d('M-.4 -1 L.4 -1.4 M-.4 0 L.4 -.4','#e8d8b8',.22)});break;
     case'staff':l(`M${x-.2} 18.8 L${x+.3} 4.6`,W,.62);glow(x+.35,3,3,L.orb,.6);p(`M${x-1} 5 C${x-1.9} 3.6 ${x-1.5} 1.9 ${x-.3} 1.4 C${x-1} 2.8 ${x-.6} 3.8 ${x+.3} 4.4 C${x+1.4} 3.8 ${x+1.7} 2.8 ${x+1.1} 1.4 C${x+2.2} 1.9 ${x+2.6} 3.6 ${x+1.6} 5 Q${x+.3} 5.8 ${x-1} 5Z`,W);e(x+.35,2.9,1.25,1.25,L.orb);o(x,2.45,.4,.35,'#fff',.9);break;
+    case'chope':at(x,y,.12,s,()=>{d('M1.5 -2.4 Q3.2 -2.2 3 -.9 Q2.8 .3 1.4 .2','#6e4a2a',.8);p('M-1.7 -3 L1.7 -3 L1.4 1.2 L-1.4 1.2Z','#c98a3a');d('M-1.55 -1.9 L1.55 -1.9 M-1.4 .3 L1.4 .3','#5a4a3a',.4);for(const a of[-1.1,0,1.1])e(a,-3.3,.8,.65,'#fff6e0')});break;
     case'mace':at(x,y,.16,s,()=>{l('M0 2.4 L0 -4',W,.6);for(const a of[0,1.05,2.1])at(0,-5.2,a,1,()=>p('M-.45 -2 L.45 -2 L.7 0 L.45 2 L-.45 2 L-.7 0Z','#aeb9c6'));e(0,-5.2,1.15,1.15,'#c4ced9');o(-.35,-5.6,.3,.3,'#fff',.9);p('M-.7 -3.6 L.7 -3.6 L.6 -2.9 L-.6 -2.9Z',GO)});break;
     case'hammer':at(x,y,.12,s,()=>{l('M0 3 L0 -4',W,.7);p('M-2.6 -7 L2 -7 L2.4 -6.4 L2.4 -4.2 L2 -3.6 L-2.6 -3.6Z','#6e6e7a');d('M-1.6 -6.8 L-1.6 -3.9 M1.2 -6.8 L1.2 -3.9','#3a3a44',.3);if(L.lava)d('M-.9 -6.4 L-.2 -5.4 L-.7 -4.4 L.4 -4',L.lava,.4)});break;
     case'dagger':{const D=(a,b,r)=>at(a,b,r,s,()=>{p('M-.5 -.7 L-.45 -3.6 L.1 -4.7 L.5 -3.4 L.5 -.7Z',ST);d('M-.15 -1 L-.1 -3.7','#fff',.22);l('M0 -.2 L0 .9',W,.5);p('M-1 -.9 L1 -.9 L.9 -.35 L-.9 -.35Z',GO)});D(x,y,.5);break}
@@ -1189,7 +1198,41 @@ function placeContent(M,fi){
     const n=1+rand(2)+(fi>=1?1:0)+(r.w*r.h>40?1:0);
     for(const s of spots(r).slice(0,n*3)){if(G.monsters.filter(m=>m.room===r.i).length>=n)break;if(free(s.x,s.y))G.monsters.push(makeMonster(rnd(F.mons),s.x,s.y,r.i))}
   }
+  if(fi===2)placeGaston(M,free);
 }
+/* --- Frère Gaston : l'énigme de l'étage 3, raccourci vers l'étage 8 --- */
+const GAST={to:7,xp:8800,gold:2100,pot:22,loot:18,q:"J'ai un long cou, mais pas de tête.<br>J'ai un gros ventre, mais jamais faim.<br>Et plus je suis vide… plus le moine est plein !<br><b>Qui suis-je ?</b>",
+ r:[['Une bouteille',1],['Une girafe au régime',"« Hic ! Une girafe ? J'en ai vu trois ce matin. Elles étaient roses. Mais ce n'est pas ça. »"],["Papa après le repas de Noël","« Ho ho ! Le ventre, d'accord… mais lui, il a TOUJOURS faim ! Raté. »"],["Un cygne qui a perdu son chapeau","« Pauvre bête… » Gaston pleure pendant une minute. « Mais non. Hic ! »"],['Le Wyrm de Givre',"« Chuuut ! Il dort au fond. Et il boit de l'eau, lui. Beurk. Non ! »"]]};
+function placeGaston(M,free){const s=M.start,pass=()=>1,base=bfs(s.cx,s.cy,999,pass).dist.filter(d=>d>=0).length;const c=[];
+  for(let y=s.y;y<s.y+s.h;y++)for(let x=s.x;x<s.x+s.w;x++){const d=Math.max(Math.abs(x-s.cx),Math.abs(y-s.cy));if(d>=2&&free(x,y)&&los(s.cx,s.cy,x,y))c.push({x,y,d:d+(x<=s.cx?4:0)+(y<s.cy?1:0)+Math.random()})}
+  c.sort((a,b)=>a.d-b.d);for(const p of c){const n={x:p.x,y:p.y,rx:p.x,ry:p.y,open:false,gaston:1,nom:'Frère Gaston'};G.chests.push(n);if(bfs(s.cx,s.cy,999,pass).dist.filter(d=>d>=0).length===base-1){M.lights.push({x:p.x,y:p.y,r:3});return}G.chests.pop()}}
+function gastonHello(){const c=G.chests.find(c=>c.gaston),M=G.map;if(!c)return;setTimeout(()=>{if(G.map===M&&G.mode==='explore'&&!screenOpen())say(c,'Hic ! Psst… vous, là ! Venez que je vous pose une énigme !')},2800)}
+function drawGaston(c){const X=c.x*16,Y=c.y*16,SD=S*DPR,sp=getSpr('gaston',20*SD);
+  drawProp('tonneau',X+5,Y-5,g=>{const{p,d,e,f}=mkI(g);softShadow(g,8,14,6,2.2,.5);p('M3.4 2.4 Q1.8 8 3.4 13.8 L12.6 13.8 Q14.2 8 12.6 2.4Z','#a8682e');d('M5.6 2.6 Q4.6 8 5.6 13.6 M8 2.6 L8 13.6 M10.4 2.6 Q11.4 8 10.4 13.6','#5a3414',.3,.7);d('M2.8 5 Q8 6 13.2 5 M2.8 11 Q8 12 13.2 11','#4a4650',1);e(8,2.6,4.6,1.4,'#6a3e1a');f('M4.6 2.7 Q8 4 11.4 2.7 Q8 1.7 4.6 2.7Z','#e8b03a')});
+  const a=Math.sin(TIME*1.7)*.09,hic=Math.max(0,Math.sin(TIME*2.3)-.93)*18;ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ellipse(X+8,Y+14,5,2,0,0,7);ctx.fill();
+  ctx.save();ctx.translate(X+7,Y+14);ctx.rotate(a);ctx.drawImage(sp.c,-10,-19-hic,20,22);ctx.restore();
+  for(let i=0;i<3;i++){const t=(TIME*.45+i/3)%1;ctx.globalAlpha=(1-t)*.8;ctx.strokeStyle='#ffe9a8';ctx.lineWidth=.5;ctx.beginPath();ctx.arc(X+11+Math.sin(TIME*2+i*2)*2,Y-3-t*11,.7+t*1.3,0,7);ctx.stroke()}ctx.globalAlpha=1}
+let gastC=null;
+function openGaston(c){gastC=c;c.bad=c.bad||[];c.ord=c.ord||shuffle(GAST.r.map((_,i)=>i));renderGaston('');show('sGaston')}
+function renderGaston(msg){const c=gastC,top=`<h2>🍺 Frère Gaston, moine (très) assoiffé</h2><div class="gast"><img src="${getSpr('gaston',240).url}">`;
+  if(c.ok){$('#gastC').innerHTML=top+`<div><p>« <b>Une bouteille !</b> Hic ! Bravo ! Personne n'avait jamais trouvé. Il faut dire que personne n'était jamais venu. »</p><p>« Pour la peine, sautez dans mon <b>tonneau-toboggan</b> ! Il descend tout droit jusqu'à l'<b>étage 8</b>. On raconte qu'une certaine demoiselle à moustaches vous y attend… »</p><p class="hint">Vous sauterez les étages 3 à 7. En chemin, chaque héros gagnera de l'expérience et recevra un équipement neuf, plus de l'or et des potions. On ne peut pas remonter !</p></div></div>
+    <div class="gastb"><button class="btn gold big" id="gGo">🍺 Sauter dans le tonneau !</button><button class="btn" id="gNo">Non merci, on descend à pied</button></div>`;$('#gGo').onclick=gastonSlide;$('#gNo').onclick=closeGaston;return}
+  $('#gastC').innerHTML=top+`<div>${msg?`<p class="gmsg">${msg}</p>`:"<p>« Hic ! Halte-là, les cinq… non, les dix aventuriers ! Répondez à mon énigme, et je vous montre un <b>passage secret</b>. »</p>"}<p class="gq">${GAST.q}</p></div></div>
+    <div class="gastb">${c.ord.map(i=>`<button class="btn" data-g="${i}" ${c.bad.includes(i)?'disabled':''}>${GAST.r[i][0]}</button>`).join('')}<button class="btn red" id="gNo">Laisser Gaston cuver</button></div>`;
+  $('#gNo').onclick=closeGaston;document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;if(GAST.r[i][1]===1){c.ok=1;sfx.win();renderGaston('')}else{c.bad.push(i);tone(120,.35,'sawtooth',.06,0,50);renderGaston(GAST.r[i][1])}})}
+function closeGaston(){hideScreens();refreshUI()}
+function itScore(h,it){if(!it)return-1;const C=CLASSES[h.cls];let v=it.ca*3+it.hit*3+it.dmg*3+it.hp*.5+it.soin*(C.role==='soin'?3:0);for(const k in it.stats)v+=it.stats[k]*(k===C.prim||k===C.atk?2.5:k==='CON'?2:.5);if(it.slot==='arme')v+=dAvg(it.dice)*1.5+(it.fx?4:0)+(h.cls==='rodeur'&&it.cat==='arc'?12:0);return v}
+/* rattrapage : même niveau, même équipement et même bourse qu'une équipe arrivée à pied */
+function gastonBoost(){const neuf=new Set();
+  for(const h of G.heroes){h.down=false;h.st=[];h.cds={};h.xp=Math.max(h.xp||0,GAST.xp);while(h.lvl<LVMAX&&h.xp>=XPN[h.lvl+1])levelUp(h)}
+  for(let f=G.floor;f<GAST.to;f++)for(let i=0;i<GAST.loot;i++){const it=randomLoot(f);neuf.add(it);let bh=null,bk=null,bg=.01;
+    for(const h of G.heroes)if(canEquip(h,it))for(const k of it.slot==='anneau'?['anneau1','anneau2']:[it.slot]){const g=itScore(h,it)-Math.max(0,itScore(h,h.equip[k]));if(g>bg)bg=g,bh=h,bk=k}
+    if(bh){const o=bh.equip[bk];bh.equip[bk]=it;if(o&&!neuf.has(o))G.bag.push(o)}}
+  for(const h of G.heroes)if(!neuf.has(h.equip.arme)){const w=CLASSES[h.cls].weap,o=h.equip.arme,it=makeItem('arme',GAST.to-1,2,o&&w.includes(o.cat)?o.cat:w[0]);neuf.add(it);h.equip.arme=it;if(o)G.bag.push(o)}
+  G.gold=Math.max(G.gold,GAST.gold);G.potions=Math.max(G.potions,GAST.pot);G.heroes.forEach(h=>h.hp=maxHp(h));G.fx=[];G.texts=[];return neuf}
+function gastonSlide(){if(G.floor>=GAST.to||G.mode!=='explore')return;const neuf=gastonBoost();sfx.level();G.floor=GAST.to-1;G.moves=0;G.reachRes=null;saveGame(GAST.to);descend();
+  $('#campTi').textContent='🍺 Quelle glissade ! Vous voilà juste avant l’étage 8';$('#campTx').textContent='Cinq étages en tonneau, ça secoue, mais ça forme : vos héros sont montés au niveau '+Math.max(...G.heroes.map(h=>h.lvl))+' et portent un nouvel équipement. Un détour chez le marchand, et en avant !';
+  document.querySelectorAll('#campList .l>div').forEach((e,i)=>e.insertAdjacentHTML('beforeend','<div style="font-size:12px;line-height:1.5;margin-top:3px">🎁 <b>Cadeaux de Gaston :</b> '+Object.values(G.heroes[i].equip).filter(it=>neuf.has(it)).map(it=>icoOf(it)+' <span class="rar'+it.rar+'">'+it.nom+'</span>').join(', ')+'</div>'))}
 function makeMonster(key,x,y,room){const d=MON[key];return{id:'m'+(++UID),kind:'monster',side:'M',key,def:d,nom:d.nom,x,y,rx:x,ry:y,hp:d.hp,hpMax:d.hp,ca:d.ca,atk:d.atk,st:[],room,awake:false,boss:!!d.boss,used:[],cdl:d.abil?d.abil.map((a,i)=>i===0?2:(a.cd||0)):[],ph:Math.random()*6,flip:Math.random()<.5}}
 
 /* ===================== Décor illustré (dessin vectoriel) ===================== */
@@ -1491,7 +1534,7 @@ function drawMarkers(){
   const a=G.active&&G.mode==='combat'?G.active:null;if(!a||a.dead||(a.kind!=='hero'&&!isVisTile(a.x,a.y)))return;
   const X=Math.round(a.rx*16+8),Y=Math.round(a.ry*16-(a.boss?30:12)+Math.sin(TIME*5)*2);ctx.fillStyle=a.side==='M'?'#ff5a4a':'#f2c14e';ctx.strokeStyle='#1a1122';ctx.lineWidth=1;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(X-3.4,Y);ctx.lineTo(X+3.4,Y);ctx.lineTo(X,Y+4);ctx.closePath();ctx.stroke();ctx.fill();
 }
-function drawChest(c){const X=c.x*16,Y=c.y*16;
+function drawChest(c){if(c.gaston)return drawGaston(c);const X=c.x*16,Y=c.y*16;
   if(!c.open){drawProp('coffre',X,Y,g=>{const{p,l,d,o,f}=mkI(g);softShadow(g,8,14.4,8,2.6,.6);p(box(2,7.4,12,7.2,.7),'#8a5a2a');d('M2.4 9.8 L13.6 9.8 M2.4 12.2 L13.6 12.2','#4a2a12',.3,.8);p('M1.7 8 C1.7 3.6 3.4 2.6 5 2.6 L11 2.6 C12.6 2.6 14.3 3.6 14.3 8Z','#a86c34');d('M2.6 5.2 L13.4 5.2','#5a3618',.3,.8);
       for(const x of[3.6,10.8]){p(box(x,7.8,1.6,6.8,.2),'#d8a83c');p(box(x,2.8,1.6,5,.4),'#ecc050')}l('M1.9 7.9 L14.1 7.9','#d8a83c',.8);p('M6.6 6.8 L9.4 6.8 L9.4 9.2 Q8 11 6.6 9.2Z','#f6d468');o(8,8.2,.5,.5,'#2a1a0a');f('M7.75 8.3 L8.25 8.3 L8.4 9.6 L7.6 9.6Z','#2a1a0a')});
     const k=Math.sin(TIME*3+c.x);if(k>.7){const s=(k-.7)*7,x=X+12.6,y=Y+4;ctx.fillStyle='#fffbe0';ctx.beginPath();ctx.moveTo(x,y-s);ctx.quadraticCurveTo(x,y,x+s,y);ctx.quadraticCurveTo(x,y,x,y+s);ctx.quadraticCurveTo(x,y,x-s,y);ctx.quadraticCurveTo(x,y,x,y-s);ctx.fill()}}
@@ -1830,7 +1873,7 @@ function renderMap(cvs,T,big){const M=G.map,P=FLOORS[G.floor].pal;if(cvs.width!=
   const g=cvs.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,cvs.width,cvs.height);
   for(let y=0;y<M.H;y++)for(let x=0;x<M.W;x++){const i=y*M.W+x;if(!M.seen[i])continue;const t=M.t[i],v=M.vis[i];
     if(t===1)g.fillStyle=v?shade(P.floor[0],40):shade(P.floor[0],5);else if(t===2)g.fillStyle=v?shade(P.top,60):shade(P.top,30);else continue;g.fillRect(x*T,y*T,T,T)}
-  for(const c of G.chests)if(M.seen[c.y*M.W+c.x]){g.fillStyle=c.open?'#777':'#d98aff';g.fillRect(c.x*T+1,c.y*T+1,T-2,T-2)}
+  for(const c of G.chests)if(M.seen[c.y*M.W+c.x]){g.fillStyle=c.gaston?(Math.sin(TIME*5)>0?'#7aff8a':'#2a8a3a'):c.open?'#777':'#d98aff';g.fillRect(c.x*T+1,c.y*T+1,T-2,T-2)}
   if(G.stairs&&M.seen[G.stairs.y*M.W+G.stairs.x]){g.fillStyle=Math.sin(TIME*5)>0?'#fff':'#7ab8ff';g.fillRect(G.stairs.x*T,G.stairs.y*T,T,T)}
   for(const m of G.monsters)if(!m.dead&&M.vis[m.y*M.W+m.x]){g.fillStyle='#ff4a3a';const s=m.boss?T*1.6:T;g.fillRect(m.x*T+T/2-s/2,m.y*T+T/2-s/2,s,s)}
   const L=leader();for(const hh of G.heroes){if(hh.down)continue;g.fillStyle=hh===L?'#ffd75a':'#5fd3ff';g.fillRect(hh.x*T-(big?1:0),hh.y*T-(big?1:0),T+(big?2:0),T+(big?2:0))}
@@ -1955,6 +1998,7 @@ async function onTile(t){
     else if(!h.rolled)toast('Trop loin : lancez votre dé de déplacement (Espace)');
     return}
   const c=chestAt(t.x,t.y);
+  if(c&&c.gaston){toast('« Hic ! Finissez votre bagarre, je garde le tonneau ! »');return}
   if(c&&!c.open){if(h.acted){toast('Action déjà utilisée ce tour');return}if(cheb(h,c)<=1){h.acted=true;await openChest(c);afterAction(h)}else toast('Approchez-vous du coffre');return}
   if(reachable(t.x,t.y))await heroMove(h,pathTo(G.reachRes,t.x,t.y));
   else if(!h.rolled&&walkable(t.x,t.y))toast('Lancez d\'abord votre dé de déplacement 🎲 (Espace)',1800);
@@ -2021,6 +2065,7 @@ async function kill(e,src){
 }
 function lootMsg(loot,pot,gold=0){const parts=loot.map(it=>itemTag(it));if(gold)parts.unshift(`<span class="it bor4">💰 <span class="gold-t">${gold} or</span></span>`);if(gold)log(`💰 +${gold} pièces d'or`,'loot');if(pot)parts.push(`<span class="it bor1">🧪 <span class="rar1">${pot} potion${pot>1?'s':''}</span></span>`);toast('<b>Butin !</b><br>'+parts.join(''),3200);loot.forEach(it=>log(`🎁 Butin : <span class="rar${it.rar}">${it.nom}</span> (${RAR[it.rar].n})`,'loot'));if(pot)log(`🧪 +${pot} potion(s)`,'loot')}
 async function openChest(c){
+  if(c.gaston){openGaston(c);return}
   c.open=true;sfx.chest();burst(c,'#f2d060',14,50);
   const loot=[randomLoot(G.floor,0)];if(rand(100)<35)loot.push(randomLoot(G.floor));const pot=rand(100)<30?1:0,gold=10+rand(15)+G.floor*8;
   G.bag.push(...loot);G.potions+=pot;G.gold+=gold;log('📦 Coffre ouvert !','loot');lootMsg(loot,pot,gold);refreshUI();await sleep(300);
@@ -2141,7 +2186,7 @@ async function exploreClick(t){
   const L=leader();if(!L)return;
   if(G.pending&&G.pending.type==='potion'){const a=G.heroes.find(x=>x.x===t.x&&x.y===t.y);G.pending=null;if(a)await usePotion(L,a);else refreshUI();return}
   const c=chestAt(t.x,t.y);
-  if(c&&!c.open){if(G.heroes.some(h=>!h.down&&cheb(h,c)<=1))return openChest(c);const p=pathAdjacent(L,c,G.moves);if(p&&p.length<=G.moves&&G.moves>0){await partyMove(p);if(G.mode==='explore'&&cheb(leader(),c)<=1)await openChest(c)}else toast('🎲 Lancez le dé pour vous approcher du coffre');return}
+  if(c&&!c.open){if(G.heroes.some(h=>!h.down&&cheb(h,c)<=1))return openChest(c);const p=pathAdjacent(L,c,G.moves);if(p&&p.length<=G.moves&&G.moves>0){await partyMove(p);if(G.mode==='explore'&&cheb(leader(),c)<=1)await openChest(c)}else toast('🎲 Lancez le dé pour vous approcher '+(c.gaston?'de Frère Gaston':'du coffre'));return}
   const onSt=G.stairs&&t.x===G.stairs.x&&t.y===G.stairs.y;
   if(onSt&&(cheb(L,t)<=1||G.heroes.some(h=>!h.down&&h.x===t.x&&h.y===t.y))){G.moves=0;G.reachRes=null;descend();return}
   if(G.moves<=0){toast(onSt?'🎲 Lancez le dé pour rejoindre l\'escalier (Espace)':'🎲 Lancez le dé pour avancer (Espace)',1600);return}
@@ -2231,6 +2276,7 @@ function descend(){if(G.floor>=FLOORS.length-1){setHud(false);victory();return}G
 
 /* ===================== Écrans ===================== */
 function openCamp(){
+  $('#campTi').textContent='🔥 Campement — étage vaincu !';$('#campTx').textContent="Vos héros se reposent et soignent leurs blessures. Ils gagnent des niveaux grâce à l'expérience des combats.";
   const rows=[];
   for(const h of G.heroes){const C=CLASSES[h.cls];h.down=false;h.st=[];h.cds={};h.hp=maxHp(h);const i=SK_LV.findIndex(l=>l>h.lvl),nx=i>=0&&C.sk2?SK[C.sk2[i]]:null;
     rows.push(`<div class="l"><img src="${getSpr(h.cls).url}"><div style="flex:1"><b>${h.nom}</b> · <b style="color:var(--gold)">niveau ${h.lvl}</b> <span class="hint">· ${h.xp||0}${h.lvl<LVMAX?' / '+XPN[h.lvl+1]:''} XP · PV restaurés (${h.hp}) · maîtrise ${sgn(prof(h))}</span><div class="bar xpb" style="height:5px"><i style="width:${xpPct(h)}%"></i></div>${nx?`<span class="hint">Prochaine compétence au niveau ${SK_LV[i]} : ${nx.ico} ${nx.nom}</span>`:''}</div></div>`)}
@@ -2270,7 +2316,7 @@ function startFloor(fi){
   placeContent(G.map,fi);
   buildMapCanvas();updateFOV();const L=leader();G.camOff.x=G.camOff.y=0;G.cam.x=L.x*16+8-VW/2;G.cam.y=L.y*16+8-VH/2;
   $('#log').innerHTML='';log(`📜 ${FLOORS[fi].sous} : <b>${FLOORS[fi].nom}</b>. Lancez le dé pour explorer.`,'sys');
-  hideScreens();setHud(true);refreshUI();banner(FLOORS[fi].nom,FLOORS[fi].sous);
+  hideScreens();setHud(true);refreshUI();banner(FLOORS[fi].nom,FLOORS[fi].sous);if(fi===2)gastonHello();
 }
 /* --- Création d'équipe --- */
 const SLOT_ROLE=['tank','soin','dps','dps','dps'];let DRAFT=[],curSlot=0;
@@ -2371,6 +2417,7 @@ function tipAt(cx,cy,touch){const e={clientX:cx,clientY:cy};
   if(isVisTile(t.x,t.y)){const m=monsterAt(t.x,t.y),f=friendAt(t.x,t.y),c=chestAt(t.x,t.y);
     if(m)html=`<b>${m.nom}</b>${m.boss?' <span style="color:#ff8a7a">BOSS</span>':''}<br>PV ${m.hp}/${m.hpMax} · CA ${caOf(m)}<br>Attaque ${sgn(m.atk)} (${m.def.dmg})${(m.def.rng||1)>1?' · portée '+m.def.rng:''}${m.def.undead?'<br>Mort-vivant':''}${m.st.length?'<br>'+m.st.map(s=>ST_ICO[s.k]+' '+ST_NOM[s.k]).join(', '):''}${!m.awake?'<br><i>endormi</i>':''}`;
     else if(f)html=`<b>${f.nom}</b><br>PV ${f.hp}/${maxHp(f)} · CA ${caOf(f)}${f.st.length?'<br>'+f.st.map(s=>ST_ICO[s.k]+' '+ST_NOM[s.k]+' ('+s.t+')').join(', '):''}`;
+    else if(c&&c.gaston)html='<b>Frère Gaston</b><br>Un moine qui a beaucoup… prié. Approchez-vous et touchez-le pour lui parler.';
     else if(c)html=c.open?'Coffre vide':'<b>Coffre</b><br>Placez un héros à côté et cliquez pour l\'ouvrir.';
     else if(G.stairs&&t.x===G.stairs.x&&t.y===G.stairs.y)html='<b>Escalier</b><br>Cliquez ici pour descendre à l\'étage suivant.';}
   if(touch&&!html)html='<span class="hint">Rien de particulier ici.</span>';
