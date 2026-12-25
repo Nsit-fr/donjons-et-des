@@ -2525,14 +2525,14 @@ function gouter(fi){pnjC={pnj:'papa'};setHud(false);const T='🥞 Le goûter de 
    ['🍫 Au chocolat',()=>fin(1,0,"Toute l'équipe en a jusqu'aux oreilles : <b>+6 PV max</b> pour chaque héros.")],['🍋 Au sucre',()=>fin(0,3,"Légères et énergisantes. Papa glisse aussi <b>3 potions</b> dans le sac, « au cas où ».")],
    ['😇 Une de chaque ?',()=>fin(1,3,"« Une de chaque ?! … Bon. Mais vous ne le dites pas aux filles. » <b>+6 PV max</b> pour chaque héros et <b>3 potions</b> !")]]),
   fin=(pv,pot,t)=>{G.q.gouter=1;G.q.bisou=1;if(pv)G.heroes.forEach(h=>{h.hpMax+=6});G.heroes.forEach(h=>{h.hp=maxHp(h)});G.potions+=pot;saveGame(fi);sfx.win();
-   ecranPnj(T,p_(t,"Avant de partir, Papa vous confie une arme secrète : le <b>💋 Bisou de Papa</b>.",'<span class="hint">Pendant le combat contre une de ses filles, touchez 💋 : elle rougit et passe son tour. Une seule fois ! Cela ne coûte pas votre action.</span>'),[['Merci Papa !',()=>showIntro(fi),'gold big']])};
+   ecranPnj(T,p_(t,"Avant de partir, Papa vous confie une arme secrète : le <b>💋 Bisou de Papa</b>.",'<span class="hint">Pendant le combat contre une de ses filles, touchez 💋 : toute l’équipe récupère un quart de ses PV et se bat mieux pendant 3 tours. Votre adversaire, elle, continue de se battre ! Une seule fois, et cela ne coûte pas votre action.</span>'),[['Merci Papa !',()=>showIntro(fi),'gold big']])};
   ecranPnj(T,p_("Derrière une petite porte : une cuisine. Ça sent la crêpe chaude.","« Ah, vous voilà ! Asseyez-vous. <b>ET ON SE LAVE LES MAINS !</b> »"),[['🧼 Se laver les mains',()=>{sfx.heal();mains()},'gold'],
    ['Montrer ses mains (vite)',()=>{honte('mains');ecranPnj(T,p_("« L'autre main. »","…","« Voilà. C'est bien ce que je pensais. <b>Au lavabo.</b> Tous les cinq. Même le casque. »"),[['🧼 Oui, Papa…',()=>{sfx.heal();mains()},'gold']])}]])}
 const ciblesBisou=()=>G.monsters.find(m=>m.awake&&!m.dead&&quiSoeur(m)&&isVisTile(m.x,m.y));
 const peutBisou=()=>!!(G.q&&G.q.bisou&&ciblesBisou());
 async function bisou(){const b=ciblesBisou();if(!b||G.busy||!G.q.bisou)return;G.busy=true;G.q.bisou=0;G.pending=null;refreshUI();const s=quiSoeur(b);dernierMot=performance.now()+5000;
-  banner('💋 Bisou de Papa !',b.nom.split(',')[0]+' rougit et passera son tour');sfx.heal();burst(b,'#ff6aa8',30,70);sparkle(b,'#ff9ac8');addSt(b,'stun',1);float(b,'❤️','#ff6aa8',true);
-  plusTard(1500,()=>say(b,{juliette:"Papaaa ! Pas devant les monstres !",anastasia:"Papa ! Tu vas abîmer mon maquillage !",desiree:"Encore ! ENCORE ! … Euh, non. Je suis très méchante."}[s]));log(`💋 Le Bisou de Papa fait rougir <b>${b.nom}</b>.`,'heal');await sleep(1400);G.busy=false;refreshUI()}
+  banner('💋 Bisou de Papa !','L’équipe reprend courage… '+b.nom.split(',')[0]+' ne vous fera pas de cadeau !');sfx.heal();burst(b,'#ff6aa8',30,70);sparkle(b,'#ff9ac8');G.heroes.forEach(h=>{if(h.down)return;healEnt(h,Math.ceil(maxHp(h)*.25));addSt(h,'inspire',3);sparkle(h,'#ff9ac8')});float(b,'❤️','#ff6aa8',true);
+  plusTard(1500,()=>say(b,{juliette:"Papaaa ! Pas devant les monstres ! … Bon. On reprend le combat !",anastasia:"Papa ! Mon maquillage ! … Ils vont me le payer !",desiree:"Encore ! ENCORE ! … Euh, non. Je suis très méchante."}[s]));log(`💋 Le Bisou de Papa redonne courage à toute l’équipe. <b>${b.nom}</b> se bat toujours !`,'heal');await sleep(1400);G.busy=false;refreshUI()}
 Object.assign(ECRANS,{kevin:ecKevin,levier:ecLevier,porte:ecPorte,wc:ecWc});
 
 /* ===================== IA ===================== */
