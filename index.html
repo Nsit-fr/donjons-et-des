@@ -142,6 +142,9 @@ h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 
 #skInfo{display:none;left:50%;transform:translateX(-50%);bottom:90px;width:max-content;max-width:min(440px,96vw);padding:8px 12px;font-size:14px;line-height:1.35;z-index:8;border-color:var(--gold)}
 #skInfo.on{display:block}#skInfo .nm{color:var(--gold);font-weight:bold;font-size:15px}#skInfo .how{color:#8fe08a;margin-top:3px}#skInfo .btn{margin-top:6px}
 .gast{display:flex;gap:14px;align-items:center;line-height:1.45}.gast>div{flex:1;min-width:0}.gast p{margin:6px 0}.gast img{width:150px;flex:none;transform-origin:50% 90%;animation:tangue 3s ease-in-out infinite}@keyframes tangue{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.gast.fixe img{animation:none}
+#trof{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);opacity:0;transition:transform .35s,opacity .35s;z-index:60;display:flex;gap:10px;align-items:center;padding:8px 16px;border-color:var(--gold);pointer-events:none;max-width:92vw}#trof.on{transform:translate(-50%,0);opacity:1}#trof span{font-size:30px}#trof small{display:block;color:#cbb98a}
+#trC{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}#trC .hint{grid-column:1/-1;margin:0}.tr{display:flex;gap:10px;align-items:center;background:#0004;border:1px solid var(--gold);border-radius:6px;padding:8px}.tr span{font-size:26px}.tr small{opacity:.85}.tr.non{border-color:#5555;opacity:.6}
 .gq{background:#0004;border:1px solid var(--gold);border-radius:6px;padding:10px;font-size:16px}.gmsg{color:#ffb0a0}.gastb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 @media (max-width:700px),(max-height:500px){.gast{gap:8px;font-size:14px}.gast img{width:84px}.gq{font-size:14px;padding:7px}.gastb{gap:6px}}
 .sptabs{display:flex;gap:6px;margin-bottom:8px}.sptabs button{flex:1 1 0;min-width:0;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;color:var(--tx);font:inherit;font-size:12px;padding:4px 2px;cursor:pointer;overflow:hidden}
@@ -232,6 +235,7 @@ table.kv td:first-child{color:var(--mut)}
 <div id="tip" class="pnl"></div>
 <div id="banner"><div></div></div>
 <div id="toast" class="ui pnl"></div>
+<div id="trof" class="pnl"></div>
 
 <!-- Titre -->
 <section class="screen on" id="sTitle"><div class="box center" style="max-width:760px">
@@ -242,6 +246,7 @@ table.kv td:first-child{color:var(--mut)}
   <button class="btn gold big" id="bNew">⚔️ Nouvelle partie</button>
   <button class="btn big" id="bCont" style="display:none">▶ Continuer</button>
   <button class="btn big" id="bHelp0">❔ Règles</button>
+  <button class="btn big" id="bTro">🏆 Trophées</button>
 </div></section>
 
 <!-- Création -->
@@ -297,6 +302,14 @@ table.kv td:first-child{color:var(--mut)}
 <!-- Frère Gaston -->
 <section class="screen" id="sGaston"><div class="box" style="max-width:680px" id="gastC"></div></section>
 
+<!-- Rencontres -->
+<section class="screen" id="sPnj"><div class="box" style="max-width:680px" id="pnjC"></div></section>
+
+<!-- Trophées -->
+<section class="screen" id="sTroph"><div class="box" style="max-width:720px"><h2>🏆 Trophées de la honte</h2><div id="trC"></div>
+  <div class="center" style="margin-top:12px"><button class="btn gold" id="bTrClose">Fermer</button></div>
+</div></section>
+
 <!-- Sorts -->
 <section class="screen" id="sSpell"><div class="box" style="max-width:640px"><h2>📖 Sorts et compétences</h2><div id="spellC"></div>
   <div class="center" style="margin-top:12px"><button class="btn gold" id="bSpellClose">Fermer</button></div>
@@ -318,6 +331,8 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Boss :</b> chaque étage a son seigneur. Battez-le pour faire apparaître l'escalier, puis montez dessus pour descendre.</li>
     <li>La partie est sauvegardée au début de chaque étage.</li>
     <li><b>Sur téléphone :</b> touchez une case pour agir, glissez un doigt pour déplacer la vue (🎯 pour recentrer), pincez avec deux doigts ou utilisez ➕ ➖ pour zoomer, <b>appui long</b> sur une case pour voir les infos d'un monstre ou d'un héros, bouton <b>✖ Annuler</b> pour annuler une compétence.</li>
+    <li><b>Un 1 au dé d'attaque :</b> c'est la bourde. Casque coincé, flèche perdue, monstre changé en poule… Les plus belles hontes sont gardées dans 🏆 <b>Trophées</b>.</li>
+    <li><b>Rencontres :</b> guichet, gobelins en grève, coffre trop poli… Approchez-vous et touchez-les.</li>
     <li><b>Carte :</b> la petite carte montre ce que vous avez déjà exploré. Touchez-la, ou le bouton 🗺️, pour l'agrandir.</li>
     <li><b>Sorts :</b> touchez un sort pour lire ce qu'il fait, puis touchez la cible. Le bouton <b>📖 Sorts</b> donne la liste complète de chaque héros.</li>
   </ul>
@@ -332,6 +347,7 @@ table.kv td:first-child{color:var(--mut)}
   <div class="tparty" id="ovParty"></div>
   <button class="btn gold big" id="bRetry">↻ Réessayer l'étage</button>
   <button class="btn big" id="bNew2">Nouvelle partie</button>
+  <button class="btn big" id="bTro2">🏆 Trophées de la honte</button>
 </div></section>
 
 <script>
@@ -509,6 +525,7 @@ const ST_ICO={taunt:'😠',ca:'🛡',rage:'💢',invis:'👻',inspire:'🎵',roo
 const ST_NOM={taunt:'Provoqué',ca:'Protégé',rage:'Rage',invis:'Invisible',inspire:'Inspiré',root:'Immobilisé',stun:'Étourdi',slow:'Ralenti',weak:'Affaibli',curse:'Maudit',mark:'Marqué',ambush:'Embuscade'};
 
 const MON={
+ poule:{f:1,nom:'Poule de combat',hp:10,ca:12,atk:4,dmg:'1d6',spd:6,poule:1,mots:['Cot.','Cot cot cot… CODEC !','Cot ? COT !','…cot.']},
  rat:{nom:'Rat géant',hp:7,ca:11,atk:3,dmg:'1d4+1',spd:5,init:3},
  gobelin:{nom:'Gobelin',hp:9,ca:12,atk:3,dmg:'1d6',spd:4,init:2},
  gobArcher:{nom:'Gobelin archer',hp:7,ca:12,atk:3,dmg:'1d6',spd:4,rng:6,init:2,proj:'#c9a46a'},
@@ -649,7 +666,7 @@ function makeSetItem(cls,slot,fl){const C=CLASSES[cls],S=SETS[cls];const it=make
 function keysFor(h,it){if(it.slot!=='anneau')return[it.slot];const e=['anneau1','anneau2'].find(k=>!h.equip[k]);return e?[e]:['anneau1','anneau2']}
 function migrateEquip(e){e={...e};if('anneau' in e){if(!e.anneau1)e.anneau1=e.anneau;delete e.anneau}for(const k of SLOTS)if(!(k in e))e[k]=null;return e}
 const FXN={vampire:'Vol de vie : soigne 25 % des dégâts infligés',crit:'Critique sur 18-20',feu:'+1d6 dégâts de feu'};
-function icoOf(it){if(it.slot==='arme')return{lourde:'⚔️',legere:'🗡️',arcane:'🪄',sacree:'🔱',arc:'🏹'}[it.cat];return{armure:'🥋',tete:'⛑️',bras:'🧤',jambes:'👢',anneau:'💍',amulette:'📿'}[it.slot]}
+function icoOf(it){if(it.drole)return DROLE[it.drole].i;if(it.slot==='arme')return{lourde:'⚔️',legere:'🗡️',arcane:'🪄',sacree:'🔱',arc:'🏹'}[it.cat];return{armure:'🥋',tete:'⛑️',bras:'🧤',jambes:'👢',anneau:'💍',amulette:'📿'}[it.slot]}
 function makeItem(slot,fl,rar,cat,base){
   const p=fl+rar,it={id:++UID,slot,rar,lvl:fl+1,stats:{},hit:0,dmg:0,ca:0,hp:0,soin:0};
   if(slot==='arme'){cat=cat||rnd(Object.keys(WEAP));const b=(base&&WEAP[cat].find(w=>w[0]===base))||rnd(WEAP[cat]);it.cat=cat;it.dice=b[1];it.base=b[0];it.hit=Math.floor(p*.6);it.dmg=Math.floor(p*.8);if(rar>=2)it.stats[{lourde:'FOR',legere:'DEX',arcane:'INT',sacree:'SAG',arc:'DEX'}[cat]]=rar-1}
@@ -682,7 +699,7 @@ function itemLines(it){
   if(it.slot!=='arme'&&it.hit)L.push(`${sgn(it.hit)} pour toucher`);
   for(const k in it.stats)L.push(`${sgn(it.stats[k])} ${STN[k]}`);
   if(it.hp)L.push(`+${it.hp} PV max`);if(it.soin)L.push(`+${it.soin} aux soins`);
-  if(it.fx)L.push('★ '+FXN[it.fx]);
+  if(it.fx)L.push('★ '+FXN[it.fx]);if(it.drole)L.push('<i style="color:#ffe9a8">'+DROLE[it.drole].d+'</i>');
   if(!it.set&&(it.slot==='arme'||ARMSLOTS.includes(it.slot))){const ok=Object.keys(CLASSES).filter(k=>canEquip({cls:k},it));const team=(G.heroes||[]).some(h=>canEquip(h,it));L.push(`<span style="color:${team?'#9fc59a':'#e07a6a'}">Équipable par : ${ok.map(k=>CLASSES[k].nom).join(', ')}${team?'':' — aucun héros de votre équipe'}</span>`)}
   if(it.set){const S=SETS[it.set];L.push(`<span class="setc">◆ Ensemble « ${S.nom} » (${CLASSES[it.set].nom} uniquement) — 2 pièces : ${bonusTxt(setBonus(it.set,2))} · 4 pièces : ${bonusTxt(setBonus(it.set,4))}</span>`)}
   return L;
@@ -704,6 +721,7 @@ const LOOKS={
  necromancien:{t:'hum',skin:'#c9c4b8',eye:'#9bff8a',helm:'hood',hood:'#2a2230',body:'#2a2230',body2:'#7a3aa0',arm:'#2a2230',robe:'#2a2230',robe2:'#4a2a6a',feet:'#151018',weapon:'scythe'},
  rodeur:{t:'hum',skin:'#e8b890',helm:'hood',hood:'#3f6b3a',body:'#5a7a3a',body2:'#6b4a2b',arm:'#4a6a32',legs:'#5a4a32',feet:'#3a2a1a',cape:'#3f6b3a',weapon:'bow',quiver:1},
  gaston:{t:'hum',skin:'#f0b890',hairStyle:'bald',beard:'#b8a894',ivre:1,body:'#7a4e2c',body2:'#e8dcc0',arm:'#7a4e2c',robe:'#7a4e2c',robe2:'#5a3820',feet:'#4a2e1a',weapon:'chope'},
+ poule:{t:'poule',c:'#fdf6ee'},guichet:{...SKEL,t:'guichet',shield:null,weapon:'none',body:'#3a4660',arm:'#3a4660',robe:'#3a4660'},greviste:{...GOB,t:'greve',weapon:'none'},coffrePoli:{t:'poli'},formb12:{t:'form'},
  moine:{t:'hum',skin:'#e0b48c',hairStyle:'bald',body:'#e07a2a',body2:'#8a3a1a',arm:'#e0b48c',legs:'#e07a2a',feet:'#6b4a2b',weapon:'fists',sash:1},
  rat:{t:'rat',body:'#7a6a5a',belly:'#a89080',eye:'#ff4a4a',tail:'#d09aa0',dark:'#4a3a2a'},
  gobelin:GOB,
@@ -1102,7 +1120,27 @@ function drawNuage(g,L){const{p,f,d,e,o,glow}=mkI(g);glow(10,10,10,'#b8a0ff',.3)
   p('M7 15 L5.4 18.2 L7 18 L6 21 L9.6 17 L8 17.1 L9.4 15Z','#ffe04a');p('M13 15 L12 17.6 L13.4 17.4 L12.8 19.8 L15.6 16.6 L14.2 16.7 L15 15Z','#ffe04a');
   p('M4 15.4 C.2 15.4 .2 10.4 3.4 10.2 C2.6 6 7 4.4 8.6 6.6 C10 2.6 16 3.6 15.6 8.2 C20 7.8 20.4 15.4 16 15.4Z',L.c);f('M4.4 14.6 C1.8 14.4 1.6 11.4 4 11 C5 13.4 12 14.6 17.8 12.6 C17.8 14 17 14.6 15.8 14.6Z',L.c2,.6);
   for(const s of[-1,1]){o(10+s*2.2,10,1.1,1.25,'#fff');o(10+s*1.9,10.2,.5,.65,'#1a1122');d(`M${10+s*3.8} 8 L${10+s*.9} 9.2`,'#1a1122',.6);o(10+s*4.2,12,.8,.5,'#ff8ab0',.7)}d('M8 13.4 Q10 11.8 12 13.4','#1a1122',.5)}
-const DRAW={ours:drawOurs,licorne:drawLicorne,nuage:drawNuage,anara:drawAnara,papillon:drawPapillon,chat:drawChat,botte:drawBotte,souris:drawSouris,pelote:drawPelote,slime:drawSlime,beetle:drawBeetle,hydra:drawHydra,hum:drawHum,rat:drawRat,wolf:drawWolf,spider:drawSpider,crystal:drawCrystal,bat:drawBat,ghost:drawGhost,eye:drawEye,dragon:drawDragon};
+/* ---- humour : poule, guichet, grève, coffre poli, formulaire ---- */
+function txtI(g,t,x,y,s,c){g.save();g.fillStyle=c;g.font=`bold ${s*10}px Trebuchet MS`;g.textAlign='center';g.translate(x,y);g.scale(.1,.1);g.fillText(t,0,0);g.restore()}
+function drawPoule(g,L){const{p,f,l,d,e,o}=mkI(g);
+  for(const x of[8.4,11.4]){l(`M${x} 15.6 L${x} 18.6`,'#f0a02a',.6);l(`M${x-1} 19.1 L${x} 18.5 L${x+1.3} 19.1`,'#f0a02a',.5)}
+  p('M4.6 11 C2 10.4 1 7.6 2 5.6 C3 6.6 3.6 6.4 3.8 5 C5 5.8 6 7.6 6.8 9.6Z','#e0d2cc');
+  p('M4 11.4 C4.4 8.6 8 9.6 10.4 8.6 C11.2 7.6 11 4.4 13.4 3.8 C16 3.4 17 5.6 16.4 7.6 C16 9.4 16.6 10.4 16 12.4 C15 16 11.4 16.8 9 16.6 C6 16.4 3.6 14.4 4 11.4Z',L.c);
+  p('M6.4 11.8 C8 10.4 11 10.6 12.4 11.6 C11.8 14 9.4 15 7 13.8 Q7.6 13 6.4 11.8Z','#ded0ca');d('M8 12.4 Q9.6 13 11 12.2 M8.4 13.6 Q9.4 13.8 10.4 13.4','#8a7a8a',.25,.7);
+  p('M12.2 4.4 C11.6 2.8 12.4 2 13 2.8 C13.2 1.4 14.4 1.4 14.6 2.6 C15.4 1.8 16.2 2.6 15.6 4.2 Q13.8 3.4 12.2 4.4Z','#e0343a');
+  p('M16.3 5.8 L18.9 6.8 L16.2 7.7Z','#f0a02a');p('M15.6 8 C16.6 8 16.8 9.8 15.9 10.2 C15 9.8 15 8.4 15.6 8Z','#e0343a');
+  o(14.7,5.9,.85,.9,'#fff');o(14.9,6,.42,.5,'#1a1122');d('M13.4 4.7 L15.7 5.4','#1a1122',.45);
+  p('M10.6 9.2 Q13.6 11.6 16.6 9.6 L16.4 10.6 Q13.6 12.4 10.8 10.4Z','#c02a4a')}
+function drawGuichet(g,L){drawHum(g,L);const{p,d,e,o,l}=mkI(g);for(const x of[8.85,11.45])d(`M${x-1.15} 7.45 a1.15 1.15 0 1 0 2.3 0 a1.15 1.15 0 1 0 -2.3 0`,'#d8a83c',.35);d('M10 7.4 L10.3 7.4','#d8a83c',.35);
+  p('M9.2 11 L10.8 11 L10.5 12 L11 14.4 L10 15.2 L9 14.4 L9.5 12Z','#b02a3a');p(box(1.4,14.6,17.2,5,.4),'#7a4e28');p(box(.8,13.4,18.4,1.6,.4),'#a8703a');p(box(4.2,15.6,11.6,3,.3),'#f4ecd0');txtI(g,'GUICHET',10,17.9,2.3,'#5a1a22');
+  p('M2.4 13.4 Q2.6 11.6 4 11.6 Q5.4 11.6 5.6 13.4Z','#e8b84a');e(4,11.4,.35,.3,'#e8b84a');p(box(13.8,12.2,3.8,.5,.1),'#fff8e4');p(box(13.6,12.7,4.2,.6,.1),'#f0e4c4')}
+function drawGreve(g,L){drawHum(g,L);const{p,l}=mkI(g);l('M15.4 15.6 L15.4 4','#8a5a2a',.8);p(box(10.2,.7,9.4,4.6,.4),'#fff4dc');txtI(g,'GRÈVE !',14.9,3.8,2.2,'#c01a2a')}
+function drawPoli(g,L){const{p,d,l,o,e,f}=mkI(g);p(box(3,11,14,8.2,.8),'#8a5a2a');d('M3.4 16.4 L16.6 16.4','#4a2a12',.3,.8);p('M2.6 11.6 C2.6 7 4.4 5.8 6 5.8 L14 5.8 C15.6 5.8 17.4 7 17.4 11.6Z','#a86c34');for(const x of[4.2,14.2]){p(box(x,11.4,1.6,7.6,.2),'#d8a83c');p(box(x,6,1.6,5.4,.4),'#ecc050')}l('M2.8 11.5 L17.2 11.5','#d8a83c',.8);
+  p('M7 5.6 L7 1.4 L13 1.4 L13 5.6Z','#2a2434');p(box(5.4,5,9.2,1.1,.4),'#2a2434');d('M7.1 4.4 L12.9 4.4','#c02a4a',.8);
+  for(const x of[8.2,11.9]){o(x,9,1,1.1,'#fff');o(x+.15,9.1,.5,.6,'#1a1122')}d('M10.5 9 a1.45 1.45 0 1 0 2.9 0 a1.45 1.45 0 1 0 -2.9 0 M13.3 9.6 Q14.4 12 13.8 14.6','#ffe08a',.35);
+  p('M10 12.7 C9 12 7.4 12.2 6.6 13.6 C5.8 14 5.4 13.4 5.4 13 C5.2 14.8 7.8 15.6 10 13.9 C12.2 15.6 14.8 14.8 14.6 13 C14.6 13.4 14.2 14 13.4 13.6 C12.6 12.2 11 12 10 12.7Z','#2a1a1a')}
+function drawForm(g,L){const{p,d,glow,e}=mkI(g);glow(10,10,10,'#ffe9a8',.7);p('M4.6 2.6 L13 2.6 L16 5.6 L16 18.4 L4.6 18.4Z','#fbf4e0');p('M13 2.6 L13 5.6 L16 5.6Z','#d8ccb0');txtI(g,'B-12',9.4,7.4,3.2,'#a01a2a');d('M6 9.4 L14.4 9.4 M6 11 L14.4 11 M6 12.6 L14.4 12.6 M6 14.2 L11 14.2','#6a6478',.3);for(const y of[15.4,16.7])d(`M6 ${y} h.9 v.9 h-.9 Z M7.6 ${y+.5} L10 ${y+.5}`,'#6a6478',.25);d('M12.4 15.4 L14.6 17.4 M14.6 15.4 L12.4 17.4','#a01a2a',.3,.5)}
+const DRAW={poule:drawPoule,guichet:drawGuichet,greve:drawGreve,poli:drawPoli,form:drawForm,ours:drawOurs,licorne:drawLicorne,nuage:drawNuage,anara:drawAnara,papillon:drawPapillon,chat:drawChat,botte:drawBotte,souris:drawSouris,pelote:drawPelote,slime:drawSlime,beetle:drawBeetle,hydra:drawHydra,hum:drawHum,rat:drawRat,wolf:drawWolf,spider:drawSpider,crystal:drawCrystal,bat:drawBat,ghost:drawGhost,eye:drawEye,dragon:drawDragon};
 const SPR={};
 /* dessine le personnage à la taille exacte demandée (w pixels de large) : net à tous les zooms */
 function getSpr(key,w=160){
@@ -1124,7 +1162,7 @@ const friendAt=(x,y)=>G.heroes.find(h=>h.x===x&&h.y===y)||G.allies.find(a=>!a.de
 const chestAt=(x,y)=>G.chests.find(c=>c.x===x&&c.y===y)||null;
 function leader(){const l=G.heroes[G.leaderIdx];if(l&&!l.down)return l;return G.heroes.find(h=>!h.down)}
 const items=h=>Object.values(h.equip).filter(Boolean).concat(setBonusObjs(h));
-const isum=(h,k)=>items(h).reduce((s,i)=>s+(i[k]||0),0);
+const isum=(h,k)=>items(h).reduce((s,i)=>s+(i.drole&&trempe(i,k)?0:i[k]||0),0);
 const statOf=(h,k)=>h.stats[k]+items(h).reduce((s,i)=>s+((i.stats&&i.stats[k])||0),0);
 const maxHp=h=>h.kind==='hero'?h.hpMax+isum(h,'hp'):h.hpMax;
 const prof=h=>2+Math.floor((h.lvl-1)/4);
@@ -1203,6 +1241,7 @@ function placeContent(M,fi){
     for(const s of spots(r).slice(0,n*3)){if(G.monsters.filter(m=>m.room===r.i).length>=n)break;if(free(s.x,s.y))G.monsters.push(makeMonster(rnd(F.mons),s.x,s.y,r.i))}
   }
   if(fi===2)placeGaston(M,free);
+  placeHumour(M,fi,free);
 }
 /* --- Frère Gaston : l'énigme de l'étage 3, raccourci vers l'étage 8 --- */
 const GAST={to:7,xp:8800,gold:2100,pot:22,loot:18,q:"J'ai un long cou, mais pas de tête.<br>J'ai un gros ventre, mais jamais faim.<br>Et plus je suis vide… plus le moine est plein !<br><b>Qui suis-je ?</b>",
@@ -1223,7 +1262,7 @@ function renderGaston(msg){const c=gastC,top=`<h2>🍺 Frère Gaston, moine (tr�
     <div class="gastb"><button class="btn gold big" id="gGo">🍺 Sauter dans le tonneau !</button><button class="btn" id="gNo">Non merci, on descend à pied</button></div>`;$('#gGo').onclick=gastonSlide;$('#gNo').onclick=closeGaston;return}
   $('#gastC').innerHTML=top+`<div>${msg?`<p class="gmsg">${msg}</p>`:"<p>« Hic ! Halte-là, les cinq… non, les dix aventuriers ! Répondez à mon énigme, et je vous montre un <b>passage secret</b>. »</p>"}<p class="gq">${GAST.q}</p></div></div>
     <div class="gastb">${c.ord.map(i=>`<button class="btn" data-g="${i}" ${c.bad.includes(i)?'disabled':''}>${GAST.r[i][0]}</button>`).join('')}<button class="btn red" id="gNo">Laisser Gaston cuver</button></div>`;
-  $('#gNo').onclick=closeGaston;document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;if(GAST.r[i][1]===1){c.ok=1;sfx.win();renderGaston('')}else{c.bad.push(i);tone(120,.35,'sawtooth',.06,0,50);renderGaston(GAST.r[i][1])}})}
+  $('#gNo').onclick=closeGaston;document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;if(GAST.r[i][1]===1){c.ok=1;sfx.win();renderGaston('')}else{c.bad.push(i);if(c.bad.length>=4)honte('gaston');tone(120,.35,'sawtooth',.06,0,50);renderGaston(GAST.r[i][1])}})}
 function closeGaston(){hideScreens();refreshUI()}
 function itScore(h,it){if(!it)return-1;const C=CLASSES[h.cls];let v=it.ca*3+it.hit*3+it.dmg*3+it.hp*.5+it.soin*(C.role==='soin'?3:0);for(const k in it.stats)v+=it.stats[k]*(k===C.prim||k===C.atk?2.5:k==='CON'?2:.5);if(it.slot==='arme')v+=dAvg(it.dice)*1.5+(it.fx?4:0)+(h.cls==='rodeur'&&it.cat==='arc'?12:0);return v}
 /* rattrapage : même niveau, même équipement et même bourse qu'une équipe arrivée à pied */
@@ -1531,6 +1570,7 @@ function drawEnt(e){
   const sx=Math.round((X-10*big+(e.ox||0))*SD)/SD,sy=Math.round((Y-19*big-(fly?5:0)+bob+(e.oy||0))*SD)/SD;
   if(e.def&&e.def.ghost)ctx.globalAlpha=.78;if(hasSt(e,'invis'))ctx.globalAlpha=.4;
   ctx.drawImage(img,sx,sy,sp.W/SD,sp.H/SD);ctx.globalAlpha=1;
+  if(e.stag){ctx.fillStyle='#fffbe8';ctx.strokeStyle='#1a1122';ctx.lineWidth=.5;ctx.beginPath();ctx.roundRect(X-9.5,Y+1,19,4.6,1);ctx.stroke();ctx.fill();ctx.fillStyle='#b01a2a';ctx.font='bold 3.4px Trebuchet MS';ctx.textAlign='center';ctx.fillText('STAGIAIRE',X,Y+4.6)}
   if(e.kind!=='hero'&&e.hp<e.hpMax){const w=12*big;ctx.fillStyle='#000';ctx.fillRect(Math.round(X-w/2)-1,sy-3,w+2,3);ctx.fillStyle=e.side==='M'?'#e0524a':'#5fd35f';ctx.fillRect(Math.round(X-w/2),sy-2,Math.max(0,Math.round(w*e.hp/e.hpMax)),1)}
   if(e.st.some(s=>s.k==='stun'||s.k==='root')){ctx.fillStyle=hasSt(e,'stun')?'#ffd24a':'#6ad04a';const t=TIME*4;const sc=ctx.fillStyle;for(let i=0;i<3;i++){const ax=X+Math.cos(t+i*2.1)*7*big,ay=sy+1+Math.sin(t+i*2.1)*2.4;ctx.beginPath();for(let j=0;j<10;j++){const an=j*Math.PI/5+t,q=j%2?.95:2.2;ctx.lineTo(ax+Math.cos(an)*q,ay+Math.sin(an)*q)}ctx.closePath();ctx.lineWidth=.9;ctx.strokeStyle='#1a1122';ctx.stroke();ctx.fillStyle=sc;ctx.fill()}}
 }
@@ -1538,7 +1578,7 @@ function drawMarkers(){
   const a=G.active&&G.mode==='combat'?G.active:null;if(!a||a.dead||(a.kind!=='hero'&&!isVisTile(a.x,a.y)))return;
   const X=Math.round(a.rx*16+8),Y=Math.round(a.ry*16-(a.boss?30:12)+Math.sin(TIME*5)*2);ctx.fillStyle=a.side==='M'?'#ff5a4a':'#f2c14e';ctx.strokeStyle='#1a1122';ctx.lineWidth=1;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(X-3.4,Y);ctx.lineTo(X+3.4,Y);ctx.lineTo(X,Y+4);ctx.closePath();ctx.stroke();ctx.fill();
 }
-function drawChest(c){if(c.gaston)return drawGaston(c);const X=c.x*16,Y=c.y*16;
+function drawChest(c){if(c.gaston)return drawGaston(c);if(c.pnj)return drawPnj(c);const X=c.x*16,Y=c.y*16;
   if(!c.open){drawProp('coffre',X,Y,g=>{const{p,l,d,o,f}=mkI(g);softShadow(g,8,14.4,8,2.6,.6);p(box(2,7.4,12,7.2,.7),'#8a5a2a');d('M2.4 9.8 L13.6 9.8 M2.4 12.2 L13.6 12.2','#4a2a12',.3,.8);p('M1.7 8 C1.7 3.6 3.4 2.6 5 2.6 L11 2.6 C12.6 2.6 14.3 3.6 14.3 8Z','#a86c34');d('M2.6 5.2 L13.4 5.2','#5a3618',.3,.8);
       for(const x of[3.6,10.8]){p(box(x,7.8,1.6,6.8,.2),'#d8a83c');p(box(x,2.8,1.6,5,.4),'#ecc050')}l('M1.9 7.9 L14.1 7.9','#d8a83c',.8);p('M6.6 6.8 L9.4 6.8 L9.4 9.2 Q8 11 6.6 9.2Z','#f6d468');o(8,8.2,.5,.5,'#2a1a0a');f('M7.75 8.3 L8.25 8.3 L8.4 9.6 L7.6 9.6Z','#2a1a0a')});
     const k=Math.sin(TIME*3+c.x);if(k>.7){const s=(k-.7)*7,x=X+12.6,y=Y+4;ctx.fillStyle='#fffbe0';ctx.beginPath();ctx.moveTo(x,y-s);ctx.quadraticCurveTo(x,y,x+s,y);ctx.quadraticCurveTo(x,y,x,y+s);ctx.quadraticCurveTo(x,y,x-s,y);ctx.quadraticCurveTo(x,y,x,y-s);ctx.fill()}}
@@ -1877,7 +1917,7 @@ function renderMap(cvs,T,big){const M=G.map,P=FLOORS[G.floor].pal;if(cvs.width!=
   const g=cvs.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,cvs.width,cvs.height);
   for(let y=0;y<M.H;y++)for(let x=0;x<M.W;x++){const i=y*M.W+x;if(!M.seen[i])continue;const t=M.t[i],v=M.vis[i];
     if(t===1)g.fillStyle=v?shade(P.floor[0],40):shade(P.floor[0],5);else if(t===2)g.fillStyle=v?shade(P.top,60):shade(P.top,30);else continue;g.fillRect(x*T,y*T,T,T)}
-  for(const c of G.chests)if(M.seen[c.y*M.W+c.x]){g.fillStyle=c.gaston?(Math.sin(TIME*5)>0?'#7aff8a':'#2a8a3a'):c.open?'#777':'#d98aff';g.fillRect(c.x*T+1,c.y*T+1,T-2,T-2)}
+  for(const c of G.chests)if(M.seen[c.y*M.W+c.x]){g.fillStyle=c.gaston||c.pnj?(Math.sin(TIME*5)>0?'#7aff8a':'#2a8a3a'):c.open?'#777':'#d98aff';g.fillRect(c.x*T+1,c.y*T+1,T-2,T-2)}
   if(G.stairs&&M.seen[G.stairs.y*M.W+G.stairs.x]){g.fillStyle=Math.sin(TIME*5)>0?'#fff':'#7ab8ff';g.fillRect(G.stairs.x*T,G.stairs.y*T,T,T)}
   for(const m of G.monsters)if(!m.dead&&M.vis[m.y*M.W+m.x]){g.fillStyle='#ff4a3a';const s=m.boss?T*1.6:T;g.fillRect(m.x*T+T/2-s/2,m.y*T+T/2-s/2,s,s)}
   const L=leader();for(const hh of G.heroes){if(hh.down)continue;g.fillStyle=hh===L?'#ffd75a':'#5fd3ff';g.fillRect(hh.x*T-(big?1:0),hh.y*T-(big?1:0),T+(big?2:0),T+(big?2:0))}
@@ -2003,6 +2043,7 @@ async function onTile(t){
     return}
   const c=chestAt(t.x,t.y);
   if(c&&c.gaston){toast('« Hic ! Finissez votre bagarre, je garde le tonneau ! »');return}
+  if(c&&c.pnj){toast(PNJ[c.pnj].stop);return}
   if(c&&!c.open){if(h.acted){toast('Action déjà utilisée ce tour');return}if(cheb(h,c)<=1){h.acted=true;await openChest(c);afterAction(h)}else toast('Approchez-vous du coffre');return}
   if(reachable(t.x,t.y))await heroMove(h,pathTo(G.reachRes,t.x,t.y));
   else if(!h.rolled&&walkable(t.x,t.y))toast('Lancez d\'abord votre dé de déplacement 🎲 (Espace)',1800);
@@ -2029,7 +2070,7 @@ async function attackRoll(src,tgt,bonus,cmin=20){
 }
 async function heroStrike(h,tgt,o){
   let crit=false;
-  if(!o.auto){const r=await attackRoll(h,tgt,atkBonus(h,o.stat)+(o.bonusHit||0),critMin(h));if(!r.hit){float(tgt,'Raté','#bbb');sfx.miss();missFx(h,tgt);log(`${h.nom} rate ${tgt.nom} (${r.r}${sgn(r.tot-r.r)})`,'miss');return 0}crit=r.crit}
+  if(!o.auto){const r=await attackRoll(h,tgt,atkBonus(h,o.stat)+(o.bonusHit||0),critMin(h));if(!r.hit){float(tgt,'Raté','#bbb');sfx.miss();missFx(h,tgt);log(`${h.nom} rate ${tgt.nom} (${r.r}${sgn(r.tot-r.r)})`,'miss');if(r.r===1)await bourde(h,tgt);else if(h.equip.arme&&h.equip.arme.drole==='maudite'&&rand(2))armeParle(h,h.equip.arme,'rate');else bavard('rate',h,.4);return 0}crit=r.crit}
   const w=h.equip.arme;let expr=o.dice.replace('W',w?w.dice:'1d4');
   if(o.flank&&G.heroes.some(x=>x!==h&&!x.down&&cheb(x,tgt)<=1)){expr+='+'+o.flank;float(tgt,'Prise en tenaille !','#ffd24a')}
   if(hasSt(h,'ambush')){expr+='+2d6';remSt(h,'ambush');remSt(h,'invis')}
@@ -2039,6 +2080,7 @@ async function heroStrike(h,tgt,o){
   await showDice(r.dice,`Dégâts : ${r.txt} = ${dmg}`);
   log(`<b>${h.nom}</b> → ${tgt.nom} : ${r.txt} = <b>${dmg}</b>${crit?' 💥 CRITIQUE':''}`,'hit');
   const dealt=await dealDamage(h,tgt,dmg,crit);
+  if(w&&w.drole==='maudite'&&rand(100)<35)armeParle(h,w,crit?'crit':'ok');else if(crit)bavard('crit',h,.4);
   if(o.st&&!tgt.dead)for(const s of o.st)addSt(tgt,s.k,s.t,s.v);
   if(o.drain)healEnt(h,Math.max(1,Math.floor(dealt*o.drain)));
   if(w&&w.fx==='vampire')healEnt(h,Math.ceil(dealt*.25));
@@ -2053,9 +2095,9 @@ async function dealDamage(src,tgt,dmg,crit){
 }
 function healEnt(e,amt){if(e.dead)return;const mh=maxHp(e);if(e.down){e.down=false;e.hp=0;float(e,'Relevé !','#8ef08e');log(`✨ ${e.nom} se relève !`,'heal')}e.hp=Math.min(mh,e.hp+amt);float(e,'+'+amt,'#8ef08e');SPELL.heal(e);sfx.heal();refreshUI()}
 async function kill(e,src){
-  if(e.kind==='hero'){e.hp=0;e.down=true;e.st=[];sfx.death();log(`💀 <b>${e.nom}</b> est à terre !`,'hit');float(e,'À terre !','#ff5a4a',true);return}
+  if(e.kind==='hero'){chuteHonte(e,src);bavard('chute',null,.45);e.hp=0;e.down=true;e.st=[];sfx.death();log(`💀 <b>${e.nom}</b> est à terre !`,'hit');float(e,'À terre !','#ff5a4a',true);return}
   if(e.def.vies&&!e.neuf){e.neuf=1;e.hp=Math.ceil(e.hpMax*.25);e.st=[];sfx.boss();banner('Les chats ont neuf vies !','Et de une…');say(e,'Vous croyiez vraiment que c\'était fini ?');SPELL.heal(e);refreshUI();await sleep(700);return}
-  if(e.def.fin)say(e,e.def.fin);
+  if(e.def.fin)say(e,e.def.fin);else if(e.stag)say(e,rnd(['Je vais mettre ça dans mon rapport de stage…','Je n\'aurai jamais ma validation…','Finalement, je vais faire du commerce.']));else if(e.def.poule)say(e,'Cooooot…');
   e.dead=true;sfx.death();burst(e,e.side==='M'?'#a02a2a':'#e8e2cc',16,60);
   if(e.kind==='ally'){G.allies=G.allies.filter(a=>a!==e);log(`${e.nom} retombe en poussière.`);return}
   G.monsters=G.monsters.filter(m=>m!==e);log(`☠️ ${e.nom} est vaincu${e.def.f?'e':''}.`,'sys');gainXp(xpOf(e),e);
@@ -2070,8 +2112,9 @@ async function kill(e,src){
 function lootMsg(loot,pot,gold=0){const parts=loot.map(it=>itemTag(it));if(gold)parts.unshift(`<span class="it bor4">💰 <span class="gold-t">${gold} or</span></span>`);if(gold)log(`💰 +${gold} pièces d'or`,'loot');if(pot)parts.push(`<span class="it bor1">🧪 <span class="rar1">${pot} potion${pot>1?'s':''}</span></span>`);toast('<b>Butin !</b><br>'+parts.join(''),3200);loot.forEach(it=>log(`🎁 Butin : <span class="rar${it.rar}">${it.nom}</span> (${RAR[it.rar].n})`,'loot'));if(pot)log(`🧪 +${pot} potion(s)`,'loot')}
 async function openChest(c){
   if(c.gaston){openGaston(c);return}
+  if(c.pnj){openPnj(c);return}
   c.open=true;sfx.chest();burst(c,'#f2d060',14,50);
-  const loot=[randomLoot(G.floor,0)];if(rand(100)<35)loot.push(randomLoot(G.floor));const pot=rand(100)<30?1:0,gold=10+rand(15)+G.floor*8;
+  const loot=[randomLoot(G.floor,0)];if(rand(100)<35)loot.push(randomLoot(G.floor));if(rand(100)<22){const d=nouveauDrole(G.floor);if(d)loot.push(d)}const pot=rand(100)<30?1:0,gold=10+rand(15)+G.floor*8;
   G.bag.push(...loot);G.potions+=pot;G.gold+=gold;log('📦 Coffre ouvert !','loot');lootMsg(loot,pot,gold);refreshUI();await sleep(300);
 }
 async function usePotion(h,t){
@@ -2098,7 +2141,7 @@ async function execSkill(h,sk,t){
     case 'chain':{let cur=monsterAt(t.x,t.y),src=h;const done=[];for(let k=0;k<3&&cur;k++){await bolt(src,cur,sk.col);done.push(cur);await heroStrike(h,cur,{dice:sk.dice,stat:st,auto:k>0});src=cur;cur=foes().filter(m=>!done.includes(m)&&cheb(src,m)<=2).sort((a,b)=>cheb(src,a)-cheb(src,b))[0]}break}
     case 'area':{if(SPELL.SKY[sk.id])await SPELL.cast(h,sk,t);else await projectile(h,t,sk.col,undefined,2.2);await explosion(t,sk.r,sk.col,sk.id);const tg=foes().filter(m=>cheb(m,t)<=sk.r);const r=rollExpr(sk.dice+'+'+dmgBonus(h,st));await showDice(r.dice,`${sk.nom} : ${r.txt} = ${r.total}`);
       log(`${sk.nom} : ${r.txt} = <b>${r.total}</b> sur ${tg.length} ennemi(s)`,'hit');for(const m of tg){await dealDamage(h,m,r.total,false);if(sk.st&&!m.dead)for(const s of sk.st)addSt(m,s.k,s.t,s.v)}break}
-    case 'ally':{const a=friendAt(t.x,t.y);const r=rollExpr(sk.dice+'+'+healBonus(h));await showDice(r.dice,`${sk.nom} : ${r.txt} = ${r.total} PV`);await SPELL.ally(h,a,sk);healEnt(a,r.total);log(`${sk.nom} : ${a.nom} +${r.total} PV`,'heal');break}
+    case 'ally':{const a=friendAt(t.x,t.y);bavard('soin',h,.4);const r=rollExpr(sk.dice+'+'+healBonus(h));await showDice(r.dice,`${sk.nom} : ${r.txt} = ${r.total} PV`);await SPELL.ally(h,a,sk);healEnt(a,r.total);log(`${sk.nom} : ${a.nom} +${r.total} PV`,'heal');break}
     case 'allAllies':{const tg=[...G.heroes,...G.allies.filter(a=>!a.dead)].filter(a=>cheb(a,h)<=sk.r);await SPELL.group(h,tg,sk);
       if(sk.heal){const r=rollExpr(sk.dice+'+'+healBonus(h));await showDice(r.dice,`${sk.nom} : ${r.txt} = ${r.total} PV chacun`);for(const a of tg)healEnt(a,r.total);log(`${sk.nom} : +${r.total} PV à ${tg.length} allié(s)`,'heal')}
       if(sk.st)for(const a of tg){for(const s of sk.st)addSt(a,s.k,s.t,s.v);sparkle(a,'#ffe9a8')}break}
@@ -2113,6 +2156,253 @@ async function execSkill(h,sk,t){
   }
   G.busy=false;afterAction(h);
 }
+
+/* ===================== Humour : chamailleries, bourdes, objets, administration, trophées ===================== */
+const plusTard=(ms,fn)=>{const M=G.map;setTimeout(()=>{if(G.map===M&&!G.over)fn()},ms)};
+/* --- Chamailleries : [moment, [qui, réplique], ...]. qui = une classe, ou a/b/c = n'importe quel héros --- */
+const DIAL=[
+ ['debut',['chevalier','Je charge !'],['voleur','Il est où, le monstre ?'],['chevalier','… Derrière nous.']],
+ ['debut',['a','On a un plan ?'],['b','Oui : ne pas mourir.'],['a','C\'était déjà le plan la dernière fois.']],
+ ['debut',['paladin','Au nom de la Lumière !'],['a','Elle a un nom, au moins, sur le contrat ?']],
+ ['debut',['barbare','MOI TAPER !'],['a','On avait dit : d\'abord on discute.'],['barbare','MOI DISCUTER FORT !']],
+ ['debut',['barde','Attendez, je n\'ai pas accordé mon luth !'],['a','Justement, profitons-en.']],
+ ['debut',['necromancien','Ne les abîmez pas trop, je les réutilise.'],['a','C\'est dégoûtant.'],['necromancien','C\'est du recyclage.']],
+ ['debut',['druide','Et si on leur parlait avec bienveillance ?'],['a','Vas-y, on te regarde.']],
+ ['debut',['voleur','Je passe par derrière.'],['a','Pour les surprendre ?'],['voleur','… Oui. Voilà. Pour ça.']],
+ ['debut',['moine','La violence n\'est jamais la solution.'],['a','Tu viens de casser la porte.'],['moine','C\'était une question.']],
+ ['debut',['a','Qui a marché sur la dalle qui grince ?'],['b','Ce n\'est pas la dalle. C\'est mon genou.']],
+ ['debut',['sorcier','Reculez, je vais lancer un sort !'],['a','Sur eux, cette fois ?']],
+ ['debut',['clerc','Vérifiez que vos vaccins sont à jour.']],
+ ['boss',['a','Il est plus grand que sur l\'affiche.'],['b','Il y avait une affiche ?!']],
+ ['boss',['a','On peut encore faire demi-tour ?'],['b','J\'ai jeté le plan.'],['a','Tu as QUOI ?']],
+ ['boss',['voleur','Je garde les sacs. Dehors.'],['a','Reviens ici.']],
+ ['explore',['rodeur','Je connais ce couloir.'],['a','Tu as dit ça aux quatre derniers.']],
+ ['explore',['a','On est bientôt arrivés ?'],['b','Non.'],['a','Et maintenant ?']],
+ ['explore',['a','J\'ai faim.'],['b','Tu as mangé les provisions de la semaine.'],['a','C\'était l\'entrée.']],
+ ['explore',['chevalier','Mon armure me gratte.'],['a','Où ça ?'],['chevalier','Dedans.']],
+ ['explore',['sorcier','Je sens une présence magique.'],['a','C\'est ton chapeau.']],
+ ['explore',['barde','♪ Dans le donjooon, y a des champignooons ♪'],['a','On a dit : une chanson par étage.']],
+ ['explore',['a','Qui a la carte ?'],['b','Je l\'ai prise pour emballer mon sandwich.']],
+ ['explore',['voleur','Regardez, une bourse par terre !'],['a','C\'est la mienne.'],['voleur','C\'était. Le français, c\'est précis.']],
+ ['explore',['druide','J\'ai demandé notre chemin à une mousse.'],['a','Et alors ?'],['druide','Elle est très croissance personnelle.']],
+ ['explore',['moine','Le chemin compte plus que la destination.'],['a','Donc, tu nous as perdus.']],
+ ['explore',['necromancien','Joli carrelage. On enterre bien, ici.']],
+ ['explore',['paladin','Je n\'ai peur de rien.'],['a','Araignée.'],['paladin','OÙ ÇA ?!']],
+ ['explore',['barbare','Moi avoir trouvé raccourci !'],['a','C\'est un mur.'],['barbare','Plus pour longtemps.']],
+ ['rate',['sorcier','C\'était un tir de sommation.']],
+ ['rate',['sorcier','La baguette était en mode avion.']],
+ ['rate',['chevalier','Il a bougé ! C\'est interdit, ça ?']],
+ ['rate',['paladin','Je lui laisse une chance de se repentir.']],
+ ['rate',['barbare','AIR MORT ! MOI AVOIR TUÉ AIR !']],
+ ['rate',['voleur','Je visais son ombre. Elle a eu mal.']],
+ ['rate',['rodeur','C\'est le vent.'],['a','On est sous terre.']],
+ ['rate',['clerc','Je l\'ai béni très près de l\'oreille.']],
+ ['rate',['barde','Fausse note.']],
+ ['rate',['moine','J\'ai frappé son ego.']],
+ ['rate',['druide','Je ne voulais pas le vexer.']],
+ ['rate',['necromancien','Il mourra bien un jour. Je patiente.']],
+ ['rate',['a','Personne n\'a vu ?'],['b','Si. Tout le monde.']],
+ ['soin',['clerc','Je peux te soigner, mais il me faut ta carte Vitale.']],
+ ['soin',['clerc','Ça pique ? C\'est que ça marche. Ou que ça ne marche pas.']],
+ ['soin',['druide','C\'est 100 % naturel. Comme les champignons mortels.']],
+ ['soin',['barde','Ma chanson soigne.'],['a','Je me sens mieux depuis qu\'elle est finie.']],
+ ['soin',['paladin','Voilà, comme neuf. Évite de t\'en resservir.']],
+ ['chute',['a','Il reste sa part de butin, du coup ?'],['b','Il bouge encore.'],['a','Je demande, c\'est tout.']],
+ ['chute',['a','Homme à terre ! Ou femme ! Ou sac !']],
+ ['chute',['a','Quelqu\'un a une potion ?'],['b','Goût fraise ou goût potion ?']],
+ ['crit',['a','VOUS AVEZ VU ÇA ?!'],['b','Non, je refaisais mon lacet.']],
+ ['crit',['a','Tout était calculé !'],['b','Tu avais les yeux fermés.']],
+ ['fin',['a','On a gagné ! Quelqu\'un a compris comment ?']],
+ ['fin',['a','C\'était facile.'],['b','Tu étais caché derrière moi.'],['a','Donc, facile.']],
+ ['fin',['voleur','J\'ai déjà fouillé les poches.'],['a','Celles des monstres ?'],['voleur','… Aussi.']],
+ ['fin',['clerc','Personne n\'est mort. Je suis déçu, j\'avais préparé un discours.']],
+ ['fin',['chevalier','Une statue à mon effigie serait la moindre des choses.'],['a','Elle bougerait plus que toi.']],
+ ['fin',['a','Je propose une pause goûter.'],['b','Enfin un vrai chef.']]
+];
+const DVU=new Set();let dernierMot=-1e9;
+function joueScene(L){let t=0;for(const[e,txt]of L){plusTard(t,()=>{if(e.voix||e.kind!=='hero'||!e.down)say(e,txt)});t+=1300+txt.length*36}dernierMot=performance.now()+t}
+function bavard(quand,qui,p=1,pause=6000){
+  if(Math.random()>p||performance.now()-dernierMot<pause)return;
+  const debout=G.heroes.filter(h=>!h.down&&(!qui||h!==qui)),ok=[];
+  for(const D of DIAL){if(D[0]!==quand||DVU.has(D))continue;const R={},pris=[];let bon=true;
+    D.slice(1).forEach(([w],i)=>{if(!bon||R[w])return;let h;
+      if(i===0&&qui)h=w.length===1||w===qui.cls?qui:null;
+      else if(w.length>1)h=debout.find(x=>x.cls===w&&!pris.includes(x));
+      else h=rnd(debout.filter(x=>!pris.includes(x)));
+      if(h){R[w]=h;pris.push(h)}else bon=false});
+    if(bon)ok.push([D,R])}
+  if(!ok.length){for(const D of DIAL)if(D[0]===quand)DVU.delete(D);return}
+  /* les répliques propres à une classe passent avant les répliques générales */
+  const propres=ok.filter(([D])=>D[1][0].length>1),[D,R]=rnd(propres.length&&Math.random()<.65?propres:ok);
+  DVU.add(D);joueScene(D.slice(1).map(([w,t])=>[R[w],t]));
+}
+/* --- Bourdes : un 1 naturel --- */
+async function bourde(h,m){
+  dernierMot=performance.now();G.uns=(G.uns||0)+1;if(G.uns>=3)honte('troisun');
+  const fin=(t,s)=>{banner('🎲 '+t,s);log(`🤦 <b>${h.nom}</b> : ${t} ${s}`,'miss');tone(180,.4,'sawtooth',.05,0,-120)};
+  const poule=()=>{if(m.boss||m.dead||m.def.poule||m.kind!=='monster')return false;const nom=m.nom;
+    m.def={...m.def,poule:1,fly:0,ghost:0,undead:0,rng:1,spd:6,mots:MON.poule.mots,f:1};m.key='poule';m.nom='Poule de combat';m.stag=0;m.atk+=1;m.hp=Math.min(m.hpMax,m.hp+Math.ceil(m.hpMax*.2));
+    burst(m,'#ffffff',22,70);say(m,'Cot ?');fin('Sort raté !',`${nom} devient une poule. Elle est plus forte.`);honte('poulet');return true};
+  const casque=()=>{addSt(h,'stun',2);say(h,'Mmmpf ! Mmmmpf !!');fin('Coincé dans son casque !',h.nom+' passera son prochain tour à tirer dessus.');honte('casque')};
+  const C=h.cls;
+  if(C==='chevalier'||C==='paladin'||C==='barbare')casque();
+  else if(C==='sorcier'||C==='druide'){if(!poule()){addSt(h,'weak',2);say(h,'C\'était… un tir de sommation.');fin('Pouf !','Le sort sort par le mauvais bout : sourcils brûlés, attaque affaiblie.')}}
+  else if(C==='voleur'){const v=Math.min(G.gold,4+rand(6)+G.floor*4);G.gold-=v;say(h,'Belle prise ! … Attendez, c\'est ma bourse.');fin('Se vole tout seul !',v?`${v} or disparaissent dans la manœuvre.`:'Heureusement, la bourse était vide.');honte('voleur')}
+  else if(C==='rodeur'){const a=rnd(G.heroes.filter(x=>x!==h&&!x.down));if(a){const v=Math.min(a.hp-1,2+G.floor);if(v>0){a.hp-=v;a.flash=.15;float(a,'-'+v,'#ff6a5a')}say(a,'AÏE ! Mon derrière !');fin('Tir ami !',`La flèche finit dans le postérieur de ${a.nom}.`);honte('fleche')}}
+  else if(C==='clerc'){const v=Math.ceil(m.hpMax*.1);if(!m.dead)healEnt(m,v);say(h,'Oups. L\'habitude.');fin('Mauvais patient !',`${h.nom} vient de soigner ${m.nom}.`);honte('soin')}
+  else if(C==='barde'){addSt(h,'weak',2);say(h,'♪ …SCROUITCH ♪');fin('Corde cassée !','Même les monstres ont grimacé. Attaque affaiblie.')}
+  else if(C==='moine'){addSt(h,'stun',2);say(h,'Aïe. Mon dos.');fin('Tour de reins !','Le grand écart était de trop : prochain tour perdu.')}
+  else{addSt(h,'weak',2);say(h,'Je me suis maudit tout seul…');fin('Malédiction à l\'envers !','Il fallait lire l\'étiquette dans l\'autre sens. Attaque affaiblie.')}
+  refreshUI();await sleep(900);
+}
+async function bourdeMonstre(e){
+  if(e.boss){say(e,rnd(['Ne riez pas.','C\'était pour vous faire peur.','Mon assurance ne couvre pas ça.']));return}
+  if(e.def.mots&&!e.def.poule&&Math.random()<.5)return;
+  say(e,rnd(e.def.poule?['Cot… oups.']:['Euh… on la refait ?','J\'ai glissé !','C\'est l\'arme, elle est neuve.','Vous n\'avez rien vu.']));
+  if(Math.random()<.4&&!hasSt(e,'stun')){addSt(e,'stun',2);float(e,'S\'est assommé !','#ffd24a')}
+}
+/* --- Le monstre stagiaire --- */
+function placeStagiaire(M,fi){if(fi>0&&Math.random()>.4)return;const c=G.monsters.filter(m=>!m.boss&&!M.rooms.some(r=>r.boss&&r.i===m.room));if(!c.length)return;
+  const m=rnd(c);m.stag=1;m.nom+=' stagiaire';m.atk-=2;m.hp=m.hpMax=Math.max(4,Math.round(m.hpMax*.75))}
+async function stagiaire(e){
+  const n=e.stag++;
+  if(n===1){say(e,'Bonjour ! C\'est mon premier jour. Je dois vous mordre où ?');float(e,'Cherche sa fiche de poste','#ffe9a8');await sleep(1500);return true}
+  if(Math.random()>.45)return false;
+  say(e,rnd(['Attendez, je prends des notes.','Mon tuteur est en réunion.','C\'est payé, ça ? Non ? Ah.','On m\'avait parlé d\'un stage « découverte ».','Pardon, je peux recommencer ? C\'est pour mon rapport.','Vous me signerez ma convention, après ?']));
+  float(e,'Consulte son manuel','#ffe9a8');await sleep(1000);return true}
+/* --- Objets nuls mais utiles --- */
+const DROLE={
+ maudite:{i:'🗡️',d:'Légèrement maudite : +3 pour toucher, mais elle commente chacun de vos coups.'},
+ chaussettes:{i:'🧦',d:'Jamais lavées. 1 fois sur 5, un ennemi collé à vous s\'enfuit à cause de l\'odeur (sauf les boss).'},
+ carton:{i:'📦',d:'Très solide ! Sauf à l\'étage 6, le marais : le carton n\'aime pas l\'humidité.'},
+ notice:{i:'📜',d:'Notice de montage en suédois. Au début du combat, elle inspire son porteur… ou l\'embrouille complètement. Il manque une vis.'}};
+function makeDrole(k,fl){let it;
+  if(k==='maudite'){it=makeItem('arme',fl,2,partyCat('arme')||'lourde');it.hit+=3;it.nom={lourde:'Épée légèrement maudite',legere:'Dague légèrement maudite',arcane:'Baguette légèrement maudite',sacree:'Masse légèrement maudite',arc:'Arbalète légèrement maudite'}[it.cat]}
+  else if(k==='chaussettes'){it=makeItem('jambes',fl,2,'tissu');it.nom='Chaussettes du Destin'}
+  else if(k==='carton'){it=makeItem('bras',fl,2,'tissu');it.ca+=3;it.nom='Bouclier en carton'}
+  else{it=makeItem('amulette',fl,2);it.nom='Notice de montage KLÖNKÅ'}
+  it.drole=k;return it}
+function nouveauDrole(fl){const a=new Set([...G.bag,...G.shop,...G.heroes.flatMap(h=>Object.values(h.equip))].filter(i=>i&&i.drole).map(i=>i.drole)),k=Object.keys(DROLE).filter(k=>!a.has(k));return k.length?makeDrole(rnd(k),fl):null}
+const porte=(h,k)=>h.kind==='hero'&&!h.down&&Object.values(h.equip).some(i=>i&&i.drole===k);
+const trempe=(i,k)=>k==='ca'&&i.drole==='carton'&&G.floor===5;
+function armeParle(h,w,etat){if(performance.now()-dernierMot<3500)return;dernierMot=performance.now()+1500;
+  const v={voix:1,nom:w.nom,get rx(){return h.rx+.6},get ry(){return h.ry}};
+  say(v,rnd(etat==='rate'?['Bravo. Même moi, j\'ai honte.','L\'ennemi, c\'est le truc qui bouge.','Mon ancien porteur est mort. Je comprends mieux pourquoi il me manque.']:etat==='crit'?['Ah ! C\'était moi, ça. Pas toi.','Pas mal. Pour un accident.']:['C\'était ça, ton coup ? Ah.','Six sur dix. Et je suis gentille.','Le poignet ! Souple, le poignet !','Essuie-moi, maintenant. C\'est sale.','J\'ai connu des cuillères plus agressives.']))}
+function lisNotice(){for(const h of G.heroes)if(porte(h,'notice')){const r=rand(100);
+  if(r<55){addSt(h,'inspire',3);float(h,'Notice comprise !','#8ef08e');say(h,'« Skruva fast hjälten »… Ah ! J\'ai compris !')}
+  else if(r<75){addSt(h,'weak',2);float(h,'Embrouillé','#ff9a7a');say(h,'Je tenais la notice à l\'envers.')}
+  else say(h,'Il manque une vis. Il manque TOUJOURS une vis.')}}
+async function fuitOdeur(e){if(e.boss||hasSt(e,'root'))return false;const h=G.heroes.find(h=>cheb(h,e)<=1&&porte(h,'chaussettes'));if(!h||rand(100)>=20)return false;
+  say(e,rnd(['Pouah ! C\'est quoi, cette odeur ?!','Mes yeux ! Ça pique !','Je démissionne.']));float(e,'Fuit l\'odeur !','#b8e07a');await sleep(500);
+  const M=G.map,res=bfs(e.x,e.y,e.def.spd,passFor(e));let b=null,bd=cheb(e,h);for(let i=0;i<M.W*M.H;i++)if(res.dist[i]>0){const x=i%M.W,y=(i-x)/M.W,d=cheb({x,y},h);if(d>bd&&!occupantAt(x,y)){bd=d;b={x,y}}}
+  if(b)await walkEnt(e,pathTo(res,b.x,b.y),70);return true}
+/* --- Les trois sœurs se disputent --- */
+const SOEURS={juliette:'Juliette',anastasia:'Anastasia',desiree:'Désirée-Lee',papa:'Papa'};
+const quiSoeur=b=>b.boss&&['juliette','anastasia','desiree'].find(k=>MON[k]===b.def);
+const DISPUTE={
+ juliette:[[['juliette','C\'est MON étage !'],['anastasia','Il sent la litière, ton étage !'],['juliette','Je vais le dire à Papa !']],
+  [['desiree','Juliette, tu perds ? Tu veux un câlin ?'],['juliette','NON. Je les laisse gagner. Par politesse.'],['papa','On ne crie pas dans le donjon !']]],
+ anastasia:[[['anastasia','Qui a pris mon étage, hier ? Il y a des poils PARTOUT.'],['juliette','Miaou.'],['anastasia','C\'est elle ! Papaaa !']],
+  [['desiree','Moi, j\'aurais mis plus de rose.'],['anastasia','Tu mets TOUJOURS plus de rose !'],['papa','Je ne veux pas savoir qui a commencé !']]],
+ desiree:[[['desiree','Le dernier étage est à moi, parce que c\'est moi la plus gentille !'],['juliette','Tu as mordu un chevalier.'],['desiree','GENTIMENT !']],
+  [['anastasia','Elle triche ! Elle a pris le rose ET l\'arc-en-ciel !'],['desiree','Je vais le dire à Papa !'],['papa','Encore cinq minutes, et tout le monde au lit !']]]};
+function dispute(b,n){const s=quiSoeur(b);if(!s)return;let c=0;joueScene(DISPUTE[s][n].map(([k,t])=>{if(k===s)return[b,t];const dx=c++%2?-4:4;return[{voix:1,nom:SOEURS[k]+' (au loin)',get rx(){return b.rx+dx},get ry(){return b.ry+.4}},'📣 '+SOEURS[k]+' : '+t]}))}
+async function rangeChambre(b){
+  if(!quiSoeur(b)||b.used.includes('chambre')||b.hp/b.hpMax>.6)return false;b.used.push('chambre');
+  banner('🧹 « RANGE TA CHAMBRE ! »','Toute l\'équipe est étourdie… et vexée (attaques renforcées ensuite)');say(b,'RANGE ! TA ! CHAMBRE !');sfx.boss();SPELL.shock(b.x*16+8,b.y*16+8,'#ffd24a',70);SPELL.shake(6);
+  for(const h of G.heroes)if(!h.down){addSt(h,'stun',1);addSt(h,'inspire',5);float(h,rnd(['Mais euuuh…','Deux minutes !','C\'est pas moi !','Elle EST rangée !','Pourquoi moi ?']),'#ffd24a')}
+  honte('chambre');refreshUI();await sleep(1500);plusTard(1500,()=>dispute(b,1));return true}
+/* --- Personnages et événements --- */
+const PNJ={guichet:{nom:'Monsieur Tibia, guichetier',s:'guichet',cri:'Numéro suivant ! … Le 4 812.',stop:'« Le guichet est fermé pendant les bagarres. »'},
+ b12:{nom:'Formulaire B-12',s:'formb12',cri:'',stop:'Finissez d\'abord la bagarre : un formulaire ne se remplit pas dans le sang.'},
+ greve:{nom:'Gobelins en grève',s:'greviste',cri:'TOUS ENSEMBLE ! TOUS ENSEMBLE ! OUAIS ! OUAIS !',stop:'« On ne négocie pas pendant une bagarre, camarade ! »'},
+ poli:{nom:'Coffre très poli',s:'coffrePoli',cri:'Hum, hum. Bonjour. Auriez-vous un instant ?',stop:'« Je vous en prie, finissez de vous battre. J\'attendrai. »'}};
+function placePnj(M,free,k,fi){const s=M.start,pass=()=>1,nb=()=>bfs(s.cx,s.cy,999,pass).dist.filter(d=>d>=0).length,base=nb();
+  const L=shuffle(M.rooms.filter(r=>!r.boss&&!r.start&&!G.chests.some(c=>c.pnj&&c.room===r.i)));
+  for(const r of [...L,s]){const c=[];for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)if(free(x,y)&&(r!==s||cheb({x,y},{x:s.cx,y:s.cy})>=2))c.push({x,y});
+    for(const p of shuffle(c)){const n={x:p.x,y:p.y,rx:p.x,ry:p.y,open:false,pnj:k,nom:PNJ[k].nom,room:r.i,fl:fi};G.chests.push(n);if(nb()===base-1){M.lights.push({x:p.x,y:p.y,r:2.5});return}G.chests.pop()}}}
+function placeHumour(M,fi,free){const q=G.q=G.q||{};placeStagiaire(M,fi);G.uns=0;
+  if(q.b12===1){if(fi<LASTF)placePnj(M,free,'b12',fi)}else if(!q.b12&&fi<LASTF-1||q.b12===2)placePnj(M,free,'guichet',fi);
+  if(!q.greve&&(fi===3||fi>=7))placePnj(M,free,'greve',fi);
+  if([1,4,7,9].includes(fi))placePnj(M,free,'poli',fi)}
+function saluePnj(){for(const c of G.chests)if(c.pnj&&!c.vu&&isVisTile(c.x,c.y)&&los(leader().x,leader().y,c.x,c.y)){c.vu=1;const t=PNJ[c.pnj].cri;if(t){dernierMot=performance.now()+2500;plusTard(400,()=>say(c,t))}}}
+function drawPnj(c){const X=c.x*16,Y=c.y*16,SD=S*DPR,img=(k,dx,dy,w)=>{const sp=getSpr(k,w*SD);ctx.drawImage(sp.c,X+8-w/2+dx,Y+14-w*.95+dy,w,w*1.1)};
+  ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ellipse(X+8,Y+14,c.pnj==='greve'?11:6,2.4,0,0,7);ctx.fill();
+  const b=Math.sin(TIME*4);
+  if(c.pnj==='greve'){img('gobelin',-7,-2+Math.max(0,b)*-2,15);img('gobelin',7,-2+Math.max(0,-b)*-2,15);img('greviste',0,Math.abs(b)*-1.2,20)}
+  else if(c.pnj==='b12')img('formb12',0,-2+b,14);
+  else if(c.pnj==='poli')img('coffrePoli',0,Math.max(0,Math.sin(TIME*2))*-.8,19);
+  else img('guichet',0,1,21)}
+let pnjC=null;
+function ecranPnj(titre,html,btns){const c=pnjC;$('#pnjC').innerHTML=`<h2>${titre}</h2><div class="gast fixe"><img src="${getSpr(PNJ[c.pnj].s,240).url}"><div>${html}</div></div><div class="gastb">${btns.map((b,i)=>`<button class="btn ${b[2]||''}" data-p="${i}" ${b[3]?'disabled':''}>${b[0]}</button>`).join('')}</div>`;
+  document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>btns[+e.dataset.p][1]());show('sPnj')}
+const p_=(...L)=>L.map(t=>`<p>${t}</p>`).join('');
+function partPnj(c){if(c)G.chests=G.chests.filter(x=>x!==c);closeGaston();computeReach()}
+function donne(loot,pot,gold){loot=loot.filter(Boolean);G.bag.push(...loot);G.potions+=pot;G.gold+=gold;closeGaston();sfx.chest();lootMsg(loot,pot,gold);refreshUI()}
+function openPnj(c){pnjC=c;({guichet:ecGuichet,b12:ecB12,greve:ecGreve,poli:ecPoli})[c.pnj](c)}
+function ecGuichet(c){const T='🏛️ Guichet n° 1 (et unique)',q=G.q,bye=['Au revoir (prendre un ticket)',closeGaston,'red'];
+  if(q.b12===3)return ecranPnj(T,p_('« Votre dossier est <b>complet</b>. C\'est la première fois en 600 ans. »','« Je ne sais plus quoi faire de ma journée. »'),[['Bon courage, Monsieur Tibia',closeGaston,'gold']]);
+  if(q.b12===2)return ecranPnj(T,p_('« Encore vous ? Oui, c\'est toujours moi. J\'ai pris l\'escalier de service. »','« Le formulaire B-12 ! Rempli ! Et sans tache de sang ! » Une larme coule… enfin, coulerait s\'il avait des yeux.'),[['📄 Donner le formulaire',()=>tampon(1),'gold'],bye]);
+  if(q.b12===1)return ecranPnj(T,p_('« Le B-12 est <b>à l\'étage du dessous</b>. Je ne peux rien faire sans le B-12. »','« Et non, je n\'ai pas de stylo. »'),[['On y va…',closeGaston,'gold']]);
+  ecranPnj(T,p_('« Halte. Pour descendre, il me faut le <b>formulaire B-12</b>. »','« Où est-ce qu\'on le trouve ? »','« À l\'étage du dessous. »'),[
+    ['Mais… il faut descendre pour l\'avoir !',()=>{q.b12=1;log('📄 Quête : rapporter le <b>formulaire B-12</b> à Monsieur Tibia.','sys');ecranPnj(T,p_('« Exactement. Vous commencez à comprendre l\'administration. »','« L\'escalier est ouvert, notez bien. Mais <b>officiellement</b>, vous n\'êtes pas passés. »','<span class="hint">📄 Quête : trouvez le formulaire B-12 à l\'étage suivant, puis rapportez-le à un guichet. Récompense à la clé !</span>'),[['On revient (peut-être)',closeGaston,'gold']])}],bye])}
+function tampon(n){const T='🏛️ Guichet n° 1 (et unique)';sfx.hit();
+  if(n===1)return ecranPnj(T,p_('« Voyons… Nom du donjon, oui… Cause du décès, "pas encore", parfait… »','« Ah. Il manque le <b>tampon</b>. »','« Et il est où, le tampon ? »'),[['Au guichet n° 2 ?',()=>tampon(2)],['Dans votre main ?',()=>tampon(3)],['On vous tamponne, vous ?',()=>tampon(4)]]);
+  G.q.b12=3;honte('b12');sfx.win();const it=makeItem(rnd(ARMSLOTS),G.floor,4,partyCat('armure')),d=nouveauDrole(G.floor),or=80+G.floor*40;
+  ecranPnj(T,p_(n===2?'« Il n\'y a pas de guichet n° 2. Il n\'y a jamais eu de guichet n° 2. » Il regarde derrière lui, inquiet.':n===3?'« Oh. Oui. Dans ma main. Depuis 1412. »':'« Personne ne m\'avait parlé comme ça depuis ma mort. C\'est rafraîchissant. »','<b>TCHAK !</b> « Dossier complet. Vous êtes autorisés à passer là où vous êtes déjà passés. »','<b>Remboursement de vos frais :</b> un objet légendaire, '+or+' or et 3 potions.'),[['🎁 Signer ici, ici, et là',()=>donne([it,d],3,or),'gold big']])}
+function ecB12(c){ecranPnj('📄 Le formulaire B-12',p_('Il est là, sous une vitrine, éclairé par un rayon de lumière. On entend presque un chœur.','<i>« À remplir en majuscules, en trois exemplaires, de la main gauche. Ne pas cocher la case 7. »</i>'),[
+  ['Prendre le formulaire',()=>{G.q.b12=2;sfx.chest();log('📄 Formulaire B-12 obtenu ! Rapportez-le à un guichet, à l\'étage suivant.','loot');toast('📄 <b>Formulaire B-12 obtenu !</b><br>Un guichet vous attend plus bas.',3600);partPnj(c)},'gold'],
+  ['Cocher la case 7',()=>{honte('case7');ecranPnj('📄 Le formulaire B-12',p_('Un grondement parcourt le donjon. Très loin, quelqu\'un soupire : « Il a coché la case 7… »','Rien d\'autre ne se passe. C\'est presque pire.'),[['Prendre le formulaire quand même',()=>{G.q.b12=2;sfx.chest();partPnj(c);toast('📄 <b>Formulaire B-12 obtenu !</b> (case 7 cochée)<br>Un guichet vous attend plus bas.',3600)},'gold']])}]])}
+function ecGreve(c,msg){const T='✊ Piquet de grève',q=G.q,prix=30+G.floor*25,h=G.heroes.filter(h=>!h.down).sort((a,b)=>statOf(b,'SAG')-statOf(a,'SAG'))[0],b=mod(statOf(h,'SAG'));
+  const gardes=()=>{const r=G.map.rooms.find(r=>r.boss),g=G.monsters.filter(m=>r&&m.room===r.i&&!m.boss&&!m.awake);G.monsters=G.monsters.filter(m=>!g.includes(m));return g.length};
+  const fini=(html,btn,fn)=>{q.greve=1;ecranPnj(T,html,[[btn,()=>{G.chests=G.chests.filter(x=>x!==c);fn();computeReach()},'gold']])};
+  ecranPnj(T,(msg||p_('« On ne passe pas, camarades ! »','« Nos revendications : des <b>massues ergonomiques</b>, une pause entre deux aventuriers, et qu\'on arrête de nous appeler "petite vermine" dans les mails. »')),[
+   [`🎲 Négocier (d20 ${sgn(b)}, il faut 12)`,()=>{const r=1+rand(20),ok=r!==1&&r+b>=12;c.nego=1;sfx.dice();if(!ok)return ecGreve(c,p_(`🎲 ${r} ${sgn(b)} = ${r+b}. Raté !`,'« Votre proposition est une <b>insulte</b>. On l\'a encadrée, d\'ailleurs. »','Il va falloir payer, ou chanter avec eux.'));
+     sfx.win();const it=randomLoot(G.floor,2),or=40+G.floor*30;fini(p_(`🎲 ${r} ${sgn(b)} = ${r+b}. Réussi !`,`${h.nom} obtient un <b>goûter obligatoire à 16 h</b>. Les gobelins pleurent de joie.`,`Ils vous offrent la caisse de grève : ${or} or, un objet et 2 potions.`),'🎁 Accepter',()=>donne([it],2,or))},'',c.nego],
+   [`💰 Payer (${prix} or)`,()=>{G.gold-=prix;const it=nouveauDrole(G.floor)||randomLoot(G.floor,3);fini(p_('« Avec ça, on s\'achète une <b>machine à café</b> ! »','En échange, ils vous donnent quatre potions et un objet « tombé du chariot ».'),'🎁 Merci, les gars',()=>donne([it],4,0))},'',G.gold<prix],
+   ['✊ Rejoindre le piquet',()=>{const n=gardes();honte('greve');G.heroes.forEach(h=>{if(!h.down)h.hp=maxHp(h)});fini(p_('Vous passez deux heures à chanter autour d\'un brasero. Les <b>merguez</b> sont excellentes : toute l\'équipe retrouve ses PV.',n?'Émus, les <b>gardes du boss débrayent aussi</b> et rentrent chez eux. Il est tout seul, maintenant.':'Les gardes du boss auraient bien débrayé aussi, mais vous les avez déjà assommés. Gênant.'),'Camarades, au revoir !',()=>{closeGaston();toast('✊ '+(n?'Les gardes du boss sont en grève !':'Équipe soignée aux merguez !'),3500)})}],
+   ['Plus tard',closeGaston,'red']])}
+const CGU=['<b>Article 1.</b> Le Coffre (ci-après « Moi ») accepte d\'être ouvert par l\'Aventurier (ci-après « Vous, avec vos mains sales »).',
+ '<b>Article 47 bis.</b> Le Coffre n\'est pas responsable des doigts perdus, coincés ou mangés. <b>Article 48.</b> Surtout mangés.',
+ '<b>Article 312.</b> Si vous lisez ceci, vous êtes le premier. Merci. Vraiment. Je me sentais très seul. <b>Article 313.</b> Le piège est désactivé pour les gens bien.'];
+function ecPoli(c){const T='🎩 Un coffre très poli',fl=G.floor;
+  const ouvre=()=>{c.pnj=null;c.open=true;burst(c,'#f2d060',14,50)};
+  const lire=n=>ecranPnj('📜 Conditions générales ('+(n+1)+'/3)',p_(CGU[n]),n<2?[['Page suivante',()=>lire(n+1),'gold'],['Bon, j\'accepte, j\'accepte !',piege]]:[['✅ J\'ai tout lu, et j\'accepte',()=>{honte('cgu');ouvre();donne([randomLoot(fl,2),nouveauDrole(fl)||randomLoot(fl,1)],2,30+fl*20)},'gold big']]);
+  const piege=()=>{honte('cguNon');const v=G.heroes.filter(h=>!h.down);for(const h of v){const d=Math.min(h.hp-1,Math.ceil(maxHp(h)*.2));if(d>0){h.hp-=d;h.flash=.15;float(h,'-'+d,'#ff6a5a')}}sfx.boss();
+    ecranPnj(T,p_('<b>CLAC !</b> « Article 47 bis. Il <b>fallait</b> lire l\'article 47 bis. »','Toute l\'équipe se fait pincer les doigts et perd 20 % de ses PV. « Je suis confus. Tenez, servez-vous. »'),[['Aïe. Merci.',()=>{ouvre();donne([randomLoot(fl,0)],0,10+fl*8)},'gold']])};
+  ecranPnj(T,p_('« Bonjour ! Avant de m\'ouvrir, avez-vous lu mes <b>conditions générales</b> ? »','« Il n\'y a que 313 articles. »'),[['📜 Les lire',()=>lire(0)],['✅ Accepter sans lire',piege],
+   ['🍪 Refuser les cookies',()=>{ecranPnj(T,p_('« Vous refusez les <b>cookies</b> ?! Ils étaient au chocolat… » Le coffre renifle.','Pris de remords, vous en mangez un chacun. Toute l\'équipe retrouve la moitié de ses PV perdus. Le coffre, vexé, se referme à jamais.'),[['Désolé…',()=>{for(const h of G.heroes)if(!h.down)h.hp+=Math.ceil((maxHp(h)-h.hp)/2);sfx.heal();partPnj(c)},'gold']])}],['Plus tard',closeGaston,'red']])}
+/* --- Trophées de la honte (gardés d'une partie à l'autre) --- */
+const HONTES={porte:['🚪','Mort devant la porte de sortie','Boss vaincu, escalier ouvert… et équipe au tapis.','L\'escalier était pourtant juste là.'],
+ soif:['🧪','10 potions en stock, mort de soif','Perdre avec au moins 10 potions dans le sac.','Boire ou mourir, il faut choisir.'],
+ poule:['🐔','A perdu contre une poule','Un héros mis à terre par une poule.','Cot cot… K.-O.'],
+ poulet:['🥚','Éleveur amateur','Transformer un monstre en poule. Par erreur.','Un sort peut en cacher un autre.'],
+ casque:['⛑️','Taille unique','Rester coincé dans son casque.','Ça serre un peu, non ?'],
+ voleur:['👛','L\'arroseur arrosé','Se voler soi-même.','Belle prise !'],
+ fleche:['🏹','Tir ami','Toucher un collègue. Au pire endroit.','Visez l\'ennemi. L\'autre ennemi.'],
+ soin:['💉','Médecin sans frontières','Soigner un ennemi.','Un patient est un patient.'],
+ troisun:['🎲','Dé pipé, mais à l\'envers','Faire trois 1 dans le même étage.','La malchance aussi, ça se travaille.'],
+ stagiaire:['📎','Battu par le stagiaire','Un héros mis à terre par un stagiaire.','C\'était son premier jour.'],
+ cheveu:['💈','À un cheveu','Perdre contre un boss à qui il restait moins de 10 % de PV.','Si près. Si loin.'],
+ cave:['🪜','Demi-tour','Perdre dès le premier étage.','L\'aventure fut courte.'],
+ cgu:['📜','A lu les conditions générales','Oui, toutes. Jusqu\'au bout.','Personne ne le fait jamais.'],
+ cguNon:['✅','« J\'ai lu et j\'accepte »','Mentir à un coffre.','Tout le monde le fait.'],
+ b12:['🏛️','Phobie administrative','Rapporter le formulaire B-12, tamponné.','Un guichet, un formulaire, une vie.'],
+ case7:['☑️','A coché la case 7','Il ne fallait pas.','Il y a une case à ne pas cocher.'],
+ greve:['✊','Camarade !','Rejoindre le piquet de grève des gobelins.','Une histoire de merguez.'],
+ gaston:['🍺','Esprit logique','Donner toutes les mauvaises réponses à Frère Gaston.','Il fallait le faire exprès.'],
+ chambre:['🧹','Range ta chambre','Se faire gronder par un boss.','Et tout de suite.']};
+let TROF={};try{TROF=JSON.parse(localStorage.dd_trophees||'{}')}catch(e){}
+const FILETR=[];
+function honte(k){if(TROF[k])return;TROF[k]=Date.now();try{localStorage.dd_trophees=JSON.stringify(TROF)}catch(e){}
+  log(`🏆 Trophée de la honte : <b>${HONTES[k][1]}</b>`,'loot');FILETR.push(k);if(FILETR.length===1)montreTr()}
+function montreTr(){const k=FILETR[0],t=$('#trof');if(!k){t.classList.remove('on');return}
+  t.innerHTML=`<span>${HONTES[k][0]}</span><div><small>Trophée de la honte</small><b>${HONTES[k][1]}</b></div>`;t.classList.add('on');setTimeout(()=>{t.classList.remove('on');setTimeout(()=>{FILETR.shift();montreTr()},400)},3600)}
+function chuteHonte(h,src){if(!src||!src.def)return;if(src.def.poule)honte('poule');if(src.stag)honte('stagiaire')}
+function defaiteHonte(){if(G.stairs)honte('porte');if(G.potions>=10)honte('soif');if(G.floor===0)honte('cave');const b=G.monsters.find(m=>m.boss&&m.awake&&!m.dead);if(b&&b.hp/b.hpMax<=.1)honte('cheveu')}
+let trRetour='sTitle';
+function openTrophees(r){trRetour=r;const K=Object.keys(HONTES),n=K.filter(k=>TROF[k]).length;
+  $('#trC').innerHTML=`<p class="hint">${n} sur ${K.length}. ${n?n===K.length?'Vous les avez tous. Toutes nos condoléances.':'Continuez comme ça. Ou pas.':'Aucun pour l\'instant. C\'est presque suspect.'}</p>`+K.map(k=>{const t=HONTES[k],o=TROF[k];return`<div class="tr ${o?'':'non'}"><span>${o?t[0]:'❔'}</span><div><b>${o?t[1]:'???'}</b><br><small>${o?t[2]:t[3]}</small></div></div>`}).join('');show('sTroph')}
 
 /* ===================== IA ===================== */
 function enemiesOf(e){return e.side==='M'?[...G.heroes.filter(h=>!h.down),...G.allies.filter(a=>!a.dead)]:G.monsters.filter(m=>m.awake&&!m.dead)}
@@ -2139,7 +2429,7 @@ async function aiAttack(e,tgt){
   face(e,tgt);const rng=e.def.rng||1;
   if(rng>1&&cheb(e,tgt)>1)await projectile(e,tgt,e.def.proj||'#fff');else await lunge(e,tgt);
   const r=await attackRoll(e,tgt,atkBonus(e));
-  if(!r.hit){float(tgt,'Raté','#bbb');sfx.miss();missFx(e,tgt);log(`${e.nom} rate ${tgt.nom}`,'miss');return}
+  if(!r.hit){float(tgt,'Raté','#bbb');sfx.miss();missFx(e,tgt);log(`${e.nom} rate ${tgt.nom}`,'miss');if(r.r===1)await bourdeMonstre(e);return}
   const d=rollExpr(e.def.dmg,r.crit);await showDice(d.dice,`Dégâts : ${d.txt} = ${d.total}`);
   log(`${e.nom} → <b>${tgt.nom}</b> : ${d.txt} = <b>${d.total}</b>${r.crit?' 💥':''}`,'hit');
   await dealDamage(e,tgt,d.total,r.crit);if(e.def.slowHit&&!tgt.down&&!tgt.dead){addSt(tgt,'slow',2);float(tgt,'Ralenti','#9ae0ff')}
@@ -2149,7 +2439,10 @@ async function aiTurn(e){
   if(e.def.regen&&e.hp<e.hpMax){const r=Math.min(e.def.regen,e.hpMax-e.hp);e.hp+=r;if(vis)float(e,'+'+r,'#8ef08e')}
   if(hasSt(e,'stun')){if(vis)float(e,'Étourdi','#ffd24a');log(`💫 ${e.nom} est étourdi.`);await sleep(250);return}
   if(vis&&e.def.mots&&Math.random()<(e.boss?.45:.2))say(e,rnd(e.def.mots));
+  if(e.stag&&await stagiaire(e))return;
+  if(await fuitOdeur(e))return;
   if(e.boss)await bossPre(e);
+  if(e.boss&&await rangeChambre(e))return;
   let tgt=pickTarget(e);if(!tgt)return;
   if(e.boss&&await bossAbility(e,tgt))return;
   const rng=e.def.rng||1;
@@ -2185,12 +2478,12 @@ async function bossAbility(b,tgt){
 
 /* ===================== Déroulement ===================== */
 function wakeCheck(){const M=G.map,nw=[];for(const m of G.monsters)if(!m.awake&&!m.dead&&M.vis[m.y*M.W+m.x])for(const o of G.monsters)if(!o.awake&&!o.dead&&o.room===m.room){o.awake=true;nw.push(o)}
-  if(nw.some(m=>m.boss)){const b=nw.find(m=>m.boss);setTimeout(()=>{banner(b.nom,'⚠️ Boss de l\'étage');sfx.boss();if(b.def.cri)setTimeout(()=>say(b,b.def.cri),900)},300)}return nw}
+  if(nw.some(m=>m.boss)){const b=nw.find(m=>m.boss);setTimeout(()=>{banner(b.nom,'⚠️ Boss de l\'étage');sfx.boss();if(b.def.cri)setTimeout(()=>say(b,b.def.cri),900);if(quiSoeur(b))plusTard(4600,()=>{if(!b.dead)dispute(b,0)});else plusTard(1600,()=>bavard('boss',null,.7,0))},300)}return nw}
 async function exploreClick(t){
   const L=leader();if(!L)return;
   if(G.pending&&G.pending.type==='potion'){const a=G.heroes.find(x=>x.x===t.x&&x.y===t.y);G.pending=null;if(a)await usePotion(L,a);else refreshUI();return}
   const c=chestAt(t.x,t.y);
-  if(c&&!c.open){if(G.heroes.some(h=>!h.down&&cheb(h,c)<=1))return openChest(c);const p=pathAdjacent(L,c,G.moves);if(p&&p.length<=G.moves&&G.moves>0){await partyMove(p);if(G.mode==='explore'&&cheb(leader(),c)<=1)await openChest(c)}else toast('🎲 Lancez le dé pour vous approcher '+(c.gaston?'de Frère Gaston':'du coffre'));return}
+  if(c&&!c.open){if(G.heroes.some(h=>!h.down&&cheb(h,c)<=1))return openChest(c);const p=pathAdjacent(L,c,G.moves);if(p&&p.length<=G.moves&&G.moves>0){await partyMove(p);if(G.mode==='explore'&&cheb(leader(),c)<=1)await openChest(c)}else toast('🎲 Lancez le dé pour vous approcher '+(c.gaston?'de Frère Gaston':c.pnj?'('+c.nom+')':'du coffre'));return}
   const onSt=G.stairs&&t.x===G.stairs.x&&t.y===G.stairs.y;
   if(onSt&&(cheb(L,t)<=1||G.heroes.some(h=>!h.down&&h.x===t.x&&h.y===t.y))){G.moves=0;G.reachRes=null;descend();return}
   if(G.moves<=0){toast(onSt?'🎲 Lancez le dé pour rejoindre l\'escalier (Espace)':'🎲 Lancez le dé pour avancer (Espace)',1600);return}
@@ -2213,7 +2506,7 @@ async function partyMove(path,toStairs=false){
     if(toStairs&&st===path[path.length-1]&&G.stairs&&L.x===G.stairs.x&&L.y===G.stairs.y){G.busy=false;G.moves=0;G.reachRes=null;descend();return}
     const nw=wakeCheck();if(nw.length){G.busy=false;G.moves=0;G.reachRes=null;startCombat();return}
   }
-  G.busy=false;computeReach();refreshUI();
+  G.busy=false;computeReach();refreshUI();saluePnj();bavard('explore',null,.35,20000);
 }
 async function startCombat(){
   G.mode='combat';G.moves=0;G.pending=null;G.round=1;G.pendingJoin=[];G.reachRes=null;
@@ -2222,6 +2515,7 @@ async function startCombat(){
   G.order=ents.sort((a,b)=>b.init-a.init);
   if(!G.monsters.some(m=>m.awake&&m.boss))banner('⚔️ Combat !','Jet d\'initiative : d20 + DEX');
   log('⚔️ <b>Combat !</b> Initiative : '+G.order.map(e=>`${e.nom} ${e.init}`).join(', '),'sys');
+  lisNotice();if(!G.monsters.some(m=>m.awake&&m.boss))bavard('debut',null,.55);
   refreshUI();await sleep(700);combatLoop();
 }
 async function heroTurn(h){
@@ -2259,7 +2553,7 @@ function endCombat(){
   updateFOV();
   if(G.bossDead&&G.floor===LASTF){setTimeout(victory,1800);refreshUI();return}
   if(!G.bossDead||G.stairs)banner('Victoire !',G.bossDead?'Cliquez sur l\'escalier pour descendre':'');
-  log('🏆 Combat terminé.','sys');refreshUI();
+  log('🏆 Combat terminé.','sys');plusTard(1700,()=>bavard('fin',null,.4));refreshUI();
   if(!G.bossDead||G.floor<LASTF)regroup();
 }
 async function regroup(){const L=leader();if(!L)return;G.busy=true;const M=G.map,W=M.W;
@@ -2274,7 +2568,7 @@ async function regroup(){const L=leader();if(!L)return;G.busy=true;const M=G.map
     if(G.mode!=='explore')break;
     const nw=wakeCheck();if(nw.length){G.busy=false;startCombat();return}}
   G.busy=false;if(G.mode==='explore'){computeReach();refreshUI()}}
-function defeat(){G.over=true;G.mode='over';setTimeout(()=>{sfx.death();$('#ovTitle').textContent='DÉFAITE';$('#ovTxt').innerHTML=`Votre équipe est tombée à l'étage ${G.floor+1} : <b>${FLOORS[G.floor].nom}</b>.<br>Vous pouvez reprendre au début de cet étage.`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}" style="filter:grayscale(1);transform:rotate(-90deg)">`).join('');$('#bRetry').style.display='';setHud(false);show('sOver')},1200)}
+function defeat(){defaiteHonte();G.over=true;G.mode='over';setTimeout(()=>{sfx.death();$('#ovTitle').textContent='DÉFAITE';$('#ovTxt').innerHTML=`Votre équipe est tombée à l'étage ${G.floor+1} : <b>${FLOORS[G.floor].nom}</b>.<br>Vous pouvez reprendre au début de cet étage.`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}" style="filter:grayscale(1);transform:rotate(-90deg)">`).join('');$('#bRetry').style.display='';setHud(false);show('sOver')},1200)}
 function victory(){G.over=true;G.mode='over';sfx.win();localStorage.removeItem('dd_save');$('#ovTitle').textContent='VICTOIRE !';$('#ovTxt').innerHTML=`Juliette, Anastasia et Désirée-Lee sont vaincues… jusqu'à la prochaine partie !<br>Vos cinq héros remontent à la surface, couverts de gloire, de poils de chat… et de butin (${G.gold} pièces d'or).<br><span style="display:flex;justify-content:center;gap:14px;margin:16px 0 6px">${['juliette','anastasia','desiree'].map(k=>`<img src="${getSpr(k,240).url}" style="width:min(26vw,120px)">`).join('')}</span><b style="color:#ff9ac8;font-size:1.15em">À Juliette, Anastasia et Désirée-Lee :<br>vous êtes mes plus beaux boss de fin.<br>Avec tout mon amour ❤️</b>`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}">`).join('');$('#bRetry').style.display='none';setHud(false);show('sOver')}
 function descend(){if(G.floor>=FLOORS.length-1){setHud(false);victory();return}G.mode='camp';setHud(false);openCamp()}
 
@@ -2321,6 +2615,7 @@ function startFloor(fi){
   buildMapCanvas();updateFOV();const L=leader();G.camOff.x=G.camOff.y=0;G.cam.x=L.x*16+8-VW/2;G.cam.y=L.y*16+8-VH/2;
   $('#log').innerHTML='';log(`📜 ${FLOORS[fi].sous} : <b>${FLOORS[fi].nom}</b>. Lancez le dé pour explorer.`,'sys');
   hideScreens();setHud(true);refreshUI();banner(FLOORS[fi].nom,FLOORS[fi].sous);if(fi===2)gastonHello();
+  if(fi===5){const h=G.heroes.find(h=>porte(h,'carton'));if(h)plusTard(3000,()=>say(h,'Euh… mon bouclier fait « sploutch ».'))}
 }
 /* --- Création d'équipe --- */
 const SLOT_ROLE=['tank','soin','dps','dps','dps'];let DRAFT=[],curSlot=0;
@@ -2408,8 +2703,8 @@ function openSheet(h){sheetHero=h;const C=CLASSES[h.cls],w=h.equip.arme,ws=wStat
   $('#bLead').style.display=G.mode==='explore'&&!h.down?'':'none';show('sSheet')}
 
 /* ===================== Sauvegarde ===================== */
-function saveGame(fi){localStorage.dd_save=JSON.stringify({floor:fi,potions:G.potions,gold:G.gold,bag:G.bag,uid:UID,heroes:G.heroes.map(h=>({id:h.id,cls:h.cls,nom:h.nom,stats:h.stats,lvl:h.lvl,xp:h.xp||0,hpMax:h.hpMax,equip:h.equip}))})}
-function loadGame(){const s=JSON.parse(localStorage.dd_save);UID=Math.max(UID,s.uid||0);G.potions=s.potions;G.gold=s.gold||0;G.bag=s.bag;G.heroes=s.heroes.map(h=>({...h,xp:h.xp!==undefined?h.xp:(XPN[h.lvl]||0),equip:migrateEquip(h.equip||{}),kind:'hero',side:'H',hp:0,st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}));G.heroes.forEach(h=>h.hp=maxHp(h));G.leaderIdx=0;return s.floor}
+function saveGame(fi){localStorage.dd_save=JSON.stringify({floor:fi,potions:G.potions,gold:G.gold,bag:G.bag,uid:UID,q:G.q||{},heroes:G.heroes.map(h=>({id:h.id,cls:h.cls,nom:h.nom,stats:h.stats,lvl:h.lvl,xp:h.xp||0,hpMax:h.hpMax,equip:h.equip}))})}
+function loadGame(){const s=JSON.parse(localStorage.dd_save);UID=Math.max(UID,s.uid||0);G.potions=s.potions;G.gold=s.gold||0;G.q=s.q||{};G.bag=s.bag;G.heroes=s.heroes.map(h=>({...h,xp:h.xp!==undefined?h.xp:(XPN[h.lvl]||0),equip:migrateEquip(h.equip||{}),kind:'hero',side:'H',hp:0,st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}));G.heroes.forEach(h=>h.hp=maxHp(h));G.leaderIdx=0;return s.floor}
 
 /* ===================== Entrées ===================== */
 function screenToTile(mx,my){return{x:Math.floor((mx/S+camX())/16),y:Math.floor((my/S+camY())/16)}}
@@ -2422,6 +2717,7 @@ function tipAt(cx,cy,touch){const e={clientX:cx,clientY:cy};
     if(m)html=`<b>${m.nom}</b>${m.boss?' <span style="color:#ff8a7a">BOSS</span>':''}<br>PV ${m.hp}/${m.hpMax} · CA ${caOf(m)}<br>Attaque ${sgn(m.atk)} (${m.def.dmg})${(m.def.rng||1)>1?' · portée '+m.def.rng:''}${m.def.undead?'<br>Mort-vivant':''}${m.st.length?'<br>'+m.st.map(s=>ST_ICO[s.k]+' '+ST_NOM[s.k]).join(', '):''}${!m.awake?'<br><i>endormi</i>':''}`;
     else if(f)html=`<b>${f.nom}</b><br>PV ${f.hp}/${maxHp(f)} · CA ${caOf(f)}${f.st.length?'<br>'+f.st.map(s=>ST_ICO[s.k]+' '+ST_NOM[s.k]+' ('+s.t+')').join(', '):''}`;
     else if(c&&c.gaston)html='<b>Frère Gaston</b><br>Un moine qui a beaucoup… prié. Approchez-vous et touchez-le pour lui parler.';
+    else if(c&&c.pnj)html='<b>'+c.nom+'</b><br>Approchez-vous et touchez pour voir.';
     else if(c)html=c.open?'Coffre vide':'<b>Coffre</b><br>Placez un héros à côté et cliquez pour l\'ouvrir.';
     else if(G.stairs&&t.x===G.stairs.x&&t.y===G.stairs.y)html='<b>Escalier</b><br>Cliquez ici pour descendre à l\'étage suivant.';}
   if(touch&&!html)html='<span class="hint">Rien de particulier ici.</span>';
@@ -2464,9 +2760,9 @@ addEventListener('keydown',e=>{
   else if(G.turnHero&&'123456'.includes(e.key)){const id=heroSk(G.turnHero)[+e.key-1];if(id)selectSkill(SK[id])}
 });
 $('#bNew').onclick=()=>openCreate();$('#bNew2').onclick=()=>{G.map=null;setHud(false);openCreate()};
-$('#bSpellClose').onclick=hideScreens;$('#helpSt').innerHTML=statHelpHtml();
+$('#bSpellClose').onclick=hideScreens;$('#bTro').onclick=()=>openTrophees('sTitle');$('#bTro2').onclick=()=>openTrophees('sOver');$('#bTrClose').onclick=()=>show(trRetour);$('#helpSt').innerHTML=statHelpHtml();
 $('#bBack').onclick=()=>show('sTitle');
-$('#bGo').onclick=()=>{G.heroes=DRAFT.map((d,i)=>newHero(d,i));G.bag=[];G.potions=3;G.gold=0;G.leaderIdx=0;saveGame(0);showIntro(0)};
+$('#bGo').onclick=()=>{G.heroes=DRAFT.map((d,i)=>newHero(d,i));G.bag=[];G.potions=3;G.gold=0;G.q={};G.leaderIdx=0;saveGame(0);showIntro(0)};
 $('#bCont').onclick=()=>{const f=loadGame();showIntro(f)};
 $('#bRetry').onclick=()=>{const f=loadGame();showIntro(f)};
 $('#bEnter').onclick=()=>startFloor(G.floor);
