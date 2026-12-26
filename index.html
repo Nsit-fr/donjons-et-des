@@ -165,6 +165,7 @@ h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 
 .bag{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;background:#0004;border-radius:6px;padding:6px}
 .it{border:2px solid;border-radius:6px;padding:4px 8px;background:#0006;cursor:pointer;font-size:12px;display:flex;gap:5px;align-items:center}
 .it.sel{background:#3a2f50}
+.shB{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.shB a{text-decoration:none;color:inherit}
 .bvite{font-size:12px;padding:5px 9px;margin-left:6px}
 .vl{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:#0006;border:2px solid var(--ln);border-radius:6px;padding:7px 9px;margin-bottom:5px;color:inherit;font:inherit;cursor:pointer}
 .vl.on{border-color:var(--gold);background:#5a421066}.vl .vc{font-size:18px;width:22px;flex:none;text-align:center}.vl .vt{flex:1;min-width:0;font-size:13px}.vl .hint{display:block}.vl .vp{flex:none;font-size:13px}
@@ -291,6 +292,14 @@ table.kv td:first-child{color:var(--mut)}
   <div class="center" style="margin-top:10px"><button class="btn" id="bSav">🔧 Service après-vente</button> <button class="btn" id="bShopInv">🎒 Équipement</button> <button class="btn gold" id="bShopClose">Retour au camp</button></div>
 </div></section>
 
+<!-- Partage de la victoire -->
+<section class="screen" id="sPartage"><div class="box center" style="max-width:520px">
+  <h2>📤 Partager ma victoire</h2>
+  <img id="shImg" alt="Carte de victoire" style="width:min(100%,46vh);border-radius:8px;border:2px solid var(--gold)">
+  <div class="shB"><button class="btn gold" id="bShMsg">📤 Envoyer le message</button><a class="btn gold" id="bShWa" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn" id="bShImg" download="ma-victoire-donjons-et-des.png">💾 Enregistrer l'image</a><button class="btn" id="bShCop">📋 Copier le message</button></div>
+  <button class="btn" id="bShX">Retour</button>
+</div></section>
+
 <!-- Vente rapide -->
 <section class="screen" id="sVente"><div class="box" style="max-width:640px">
   <h2>🧹 Vente rapide</h2>
@@ -362,6 +371,7 @@ table.kv td:first-child{color:var(--mut)}
   <h1 class="title" id="ovTitle" style="font-size:48px"></h1>
   <p id="ovTxt" style="margin:16px 0"></p>
   <div class="tparty" id="ovParty"></div>
+  <button class="btn gold big" id="bShare" style="display:none">📤 Partager ma victoire</button>
   <button class="btn gold big" id="bRetry">↻ Réessayer l'étage</button>
   <button class="btn big" id="bNew2">Nouvelle partie</button>
   <button class="btn big" id="bTro2">🏆 Trophées de la honte</button>
@@ -3019,8 +3029,32 @@ async function regroup(){const L=leader();if(!L)return;G.busy=true;const M=G.map
     if(G.mode!=='explore')break;
     const nw=wakeCheck();if(nw.length){G.busy=false;startCombat();return}}
   G.busy=false;if(G.mode==='explore'){computeReach();refreshUI()}}
-function defeat(){defaiteHonte();G.over=true;G.mode='over';setTimeout(()=>{sfx.death();$('#ovTitle').textContent='DÉFAITE';$('#ovTxt').innerHTML=`Votre équipe est tombée à l'étage ${G.floor+1} : <b>${FLOORS[G.floor].nom}</b>.<br>Vous pouvez reprendre au début de cet étage.`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}" style="filter:grayscale(1);transform:rotate(-90deg)">`).join('');$('#bRetry').style.display='';setHud(false);show('sOver')},1200)}
-function victory(){G.over=true;G.mode='over';sfx.win();localStorage.removeItem('dd_save');$('#ovTitle').textContent='VICTOIRE !';$('#ovTxt').innerHTML=`Juliette, Anastasia et Désirée-Lee sont vaincues… jusqu'à la prochaine partie !<br>Vos cinq héros remontent à la surface, couverts de gloire, de poils de chat… et de butin (${G.gold} pièces d'or).<br><span style="display:flex;justify-content:center;gap:14px;margin:16px 0 6px">${['juliette','anastasia','desiree'].map(k=>`<img src="${getSpr(k,240).url}" style="width:min(26vw,120px)">`).join('')}</span><b style="color:#ff9ac8;font-size:1.15em">À Juliette, Anastasia et Désirée-Lee :<br>vous êtes mes plus beaux boss de fin.<br>Avec tout mon amour ❤️</b>`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}">`).join('');$('#bRetry').style.display='none';setHud(false);show('sOver')}
+function defeat(){defaiteHonte();G.over=true;G.mode='over';setTimeout(()=>{sfx.death();$('#ovTitle').textContent='DÉFAITE';$('#ovTxt').innerHTML=`Votre équipe est tombée à l'étage ${G.floor+1} : <b>${FLOORS[G.floor].nom}</b>.<br>Vous pouvez reprendre au début de cet étage.`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}" style="filter:grayscale(1);transform:rotate(-90deg)">`).join('');$('#bRetry').style.display='';$('#bShare').style.display='none';setHud(false);show('sOver')},1200)}
+/* Partage : une carte en image et un message, sans dévoiler les boss surprise */
+const JEU_URL='https://nsit-fr.github.io/donjons-et-des/';let carteV=null;
+function texteVictoire(){return `🏆 J'ai vaincu les ${FLOORS.length} étages de Donjons & Dés avec ${G.heroes.map(h=>h.nom).join(', ')} ! ${G.gold} pièces d'or dans le sac et ${Object.keys(HONTES).filter(k=>TROF[k]).length} trophées de la honte sur ${Object.keys(HONTES).length}. À vous de jouer 🎲`}
+function dessineCarte(){const W=1080,c=document.createElement('canvas');c.width=c.height=W;const g=c.getContext('2d');
+  let d=g.createRadialGradient(W/2,430,60,W/2,480,800);d.addColorStop(0,'#5a3f86');d.addColorStop(.5,'#2a1d46');d.addColorStop(1,'#0c0716');g.fillStyle=d;g.fillRect(0,0,W,W);
+  g.save();g.translate(W/2,520);g.fillStyle='rgba(255,214,110,.08)';for(let i=0;i<14;i++){g.rotate(Math.PI/7);g.beginPath();g.moveTo(0,0);g.lineTo(-85,-900);g.lineTo(85,-900);g.fill()}g.restore();
+  for(let i=0;i<90;i++){g.fillStyle=['#ffd66e','#ff9ac8','#7ad0ff','#9be88a'][i%4];g.save();g.translate((i*397)%W,(i*211)%W);g.rotate(i);g.globalAlpha=.75;g.fillRect(-7,-4,14,8);g.restore()}
+  g.strokeStyle='#f2c14e';g.lineWidth=10;g.strokeRect(22,22,W-44,W-44);g.lineWidth=3;g.strokeRect(40,40,W-80,W-80);
+  g.textAlign='center';g.lineJoin='round';const T=(t,x,y,px,col,mx)=>{g.font='bold '+px+'px Trebuchet MS, sans-serif';while(mx&&px>16&&g.measureText(t).width>mx){px-=2;g.font='bold '+px+'px Trebuchet MS, sans-serif'}g.strokeStyle='#120a20';g.lineWidth=px/6;g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)};
+  T('DONJONS & DÉS',W/2,125,56,'#e8dcff');T('VICTOIRE !',W/2,262,140,'#ffd66e');T('Les '+FLOORS.length+' étages sont vaincus',W/2,335,46,'#ffffff');
+  const H=G.heroes,p=(W-120)/H.length;H.forEach((h,i)=>{const x=60+p*(i+.5),y=i%2?430:465;g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(x,y+205,72,16,0,0,7);g.fill();g.drawImage(getSpr(h.cls,400).c,x-100,y,200,220);
+    T(h.nom,x,y+262,34,'#ffffff',p-12);T(CLASSES[h.cls].nom,x,y+298,26,'#d8c8f4',p-12);T('niveau '+h.lvl,x,y+330,26,'#ffd66e',p-12)});
+  T('💰 '+G.gold+' or   ·   🏆 '+Object.keys(HONTES).filter(k=>TROF[k]).length+'/'+Object.keys(HONTES).length+' trophées',W/2,888,42,'#ffe9a8',W-140);
+  T('À vous de jouer !',W/2,956,44,'#ff9ac8');T(JEU_URL.replace('https://','').replace(/\/$/,''),W/2,1014,32,'#ffffff',W-120);return c}
+function prepareCarte(){carteV=null;const c=dessineCarte();c.toBlob(b=>{if(b)carteV={f:new File([b],'ma-victoire-donjons-et-des.png',{type:'image/png'}),u:URL.createObjectURL(b)}},'image/png')}
+async function copie(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}}
+async function partageVictoire(){const text=texteVictoire(),tout=text+' '+JEU_URL,titre='Ma victoire à Donjons & Dés';
+  for(let i=0;i<25&&!carteV;i++)await new Promise(r=>setTimeout(r,100));
+  if(carteV&&navigator.canShare&&navigator.canShare({files:[carteV.f]})){try{await navigator.share({files:[carteV.f],title:titre,text:tout});return}catch(e){if(e.name==='AbortError')return}}
+  $('#shImg').style.display=$('#bShImg').style.display=carteV?'':'none';if(carteV){$('#shImg').src=carteV.u;$('#bShImg').href=carteV.u}
+  $('#bShWa').href='https://wa.me/?text='+encodeURIComponent(tout);
+  $('#bShMsg').style.display=navigator.share?'':'none';$('#bShMsg').onclick=()=>navigator.share({title:titre,text,url:JEU_URL}).catch(()=>{});
+  $('#bShCop').onclick=async()=>toast(await copie(tout)?'📋 Message copié : collez-le où vous voulez.':'La copie n’a pas marché. Essayez WhatsApp.');
+  $('#bShX').onclick=()=>show('sOver');show('sPartage')}
+function victory(){G.over=true;G.mode='over';sfx.win();localStorage.removeItem('dd_save');$('#ovTitle').textContent='VICTOIRE !';$('#ovTxt').innerHTML=`Juliette, Anastasia et Désirée-Lee sont vaincues… jusqu'à la prochaine partie !<br>Vos cinq héros remontent à la surface, couverts de gloire, de poils de chat… et de butin (${G.gold} pièces d'or).<br><span style="display:flex;justify-content:center;gap:14px;margin:16px 0 6px">${['juliette','anastasia','desiree'].map(k=>`<img src="${getSpr(k,240).url}" style="width:min(26vw,120px)">`).join('')}</span><b style="color:#ff9ac8;font-size:1.15em">À Juliette, Anastasia et Désirée-Lee :<br>vous êtes mes plus beaux boss de fin.<br>Avec tout mon amour ❤️</b>`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}">`).join('');$('#bRetry').style.display='none';$('#bShare').style.display='';$('#bShare').onclick=partageVictoire;try{prepareCarte()}catch(e){}setHud(false);show('sOver')}
 function descend(){if(G.floor>=FLOORS.length-1){setHud(false);victory();return}G.mode='camp';setHud(false);openCamp()}
 
 /* ===================== Écrans ===================== */
