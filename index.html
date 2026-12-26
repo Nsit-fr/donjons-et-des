@@ -165,6 +165,10 @@ h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 
 .bag{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;background:#0004;border-radius:6px;padding:6px}
 .it{border:2px solid;border-radius:6px;padding:4px 8px;background:#0006;cursor:pointer;font-size:12px;display:flex;gap:5px;align-items:center}
 .it.sel{background:#3a2f50}
+.bvite{font-size:12px;padding:5px 9px;margin-left:6px}
+.vl{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:#0006;border:2px solid var(--ln);border-radius:6px;padding:7px 9px;margin-bottom:5px;color:inherit;font:inherit;cursor:pointer}
+.vl.on{border-color:var(--gold);background:#5a421066}.vl .vc{font-size:18px;width:22px;flex:none;text-align:center}.vl .vt{flex:1;min-width:0;font-size:13px}.vl .hint{display:block}.vl .vp{flex:none;font-size:13px}
+.venteB{position:sticky;bottom:-20px;background:var(--pn);padding:10px 0;margin-top:8px}
 .idet{background:#0005;border:2px solid var(--ln);border-radius:6px;padding:10px;margin-top:10px;min-height:60px}
 .idet .eq{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .gold-t{color:var(--gold);font-weight:bold}
@@ -282,9 +286,17 @@ table.kv td:first-child{color:var(--mut)}
   <p class="hint" id="fidC" style="margin:6px 0"></p>
   <div class="shopc"><div><h3>Étal</h3><div class="bag" id="shopStock"></div>
     <div style="margin-top:8px"><button class="btn" id="bBuyPot"></button></div></div>
-    <div><h3>Votre sac</h3><div class="bag" id="shopBag"></div></div></div>
+    <div><h3>Votre sac <button class="btn gold bvite" id="bViteShop"></button></h3><div class="bag" id="shopBag"></div></div></div>
   <div class="idet" id="shopDet"></div>
   <div class="center" style="margin-top:10px"><button class="btn" id="bSav">🔧 Service après-vente</button> <button class="btn" id="bShopInv">🎒 Équipement</button> <button class="btn gold" id="bShopClose">Retour au camp</button></div>
+</div></section>
+
+<!-- Vente rapide -->
+<section class="screen" id="sVente"><div class="box" style="max-width:640px">
+  <h2>🧹 Vente rapide</h2>
+  <p class="hint">Les objets cochés n'apportent rien à l'équipe. Touchez un objet pour le cocher ou le garder.</p>
+  <div id="venteL"></div>
+  <div class="center venteB"><button class="btn gold" id="bVendTout"></button> <button class="btn" id="bVenteX">Retour</button></div>
 </div></section>
 
 <!-- Inventaire -->
@@ -292,7 +304,7 @@ table.kv td:first-child{color:var(--mut)}
   <h2>🎒 Équipement de l'équipe <span class="hint" id="invPot"></span></h2>
   <div class="hint" id="invNote" style="margin-bottom:8px"></div>
   <div class="invh" id="invH"></div>
-  <h3>Sac</h3><div class="bag" id="invBag"></div>
+  <h3>Sac <button class="btn gold bvite" id="bViteInv"></button></h3><div class="bag" id="invBag"></div>
   <div class="idet" id="invDet"><span class="hint">Cliquez sur un objet pour voir ses caractéristiques et l'équiper.</span></div>
   <div class="center" style="margin-top:10px"><button class="btn gold" id="bInvClose">Fermer</button></div>
 </div></section>
@@ -336,6 +348,7 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Sur téléphone :</b> touchez une case pour agir, glissez un doigt pour déplacer la vue (🎯 pour recentrer), pincez avec deux doigts ou utilisez ➕ ➖ pour zoomer, <b>appui long</b> sur une case pour voir les infos d'un monstre ou d'un héros, bouton <b>✖ Annuler</b> pour annuler une compétence.</li>
     <li><b>Un 1 au dé d'attaque :</b> c'est la bourde. Casque coincé, flèche perdue, monstre changé en poule… Les plus belles hontes sont gardées dans 🏆 <b>Trophées</b>.</li>
     <li><b>Kevin :</b> le petit coffre à pattes vous suit partout. Il mange parfois un objet ordinaire du sac, puis le recrache après un combat.</li>
+    <li><b>Vente rapide :</b> le bouton 🧹 du sac et du marchand coche tout seul les objets inutiles à l'équipe. Vérifiez la liste, puis vendez tout d'un coup.</li>
     <li><b>Rencontres :</b> guichet, gobelins en grève, coffre trop poli, levier, toilettes… Approchez-vous et touchez-les.</li>
     <li><b>Carte :</b> la petite carte montre ce que vous avez déjà exploré. Touchez-la, ou le bouton 🗺️, pour l'agrandir.</li>
     <li><b>Sorts :</b> touchez un sort pour lire ce qu'il fait, puis touchez la cible. Le bouton <b>📖 Sorts</b> donne la liste complète de chaque héros.</li>
@@ -1783,7 +1796,9 @@ function draw(dt){
   const pk=(G.mode==='explore'?G.heroes.filter(h=>!h.down):f?[f]:[]).map(h=>h.x+','+h.y).join(';');
   if(pk!==G.camPK){G.camPK=pk;G.camOff.x=G.camOff.y=0;G.camHot=.5}
   G.camHot=Math.max(0,(G.camHot||0)-dt);const ck=Math.min(1,dt*(G.camHot>0?11:6));
-  if(f){const tx=f.rx*16+8-VW/2+G.camOff.x,ty=f.ry*16+8-VH/2+G.camOff.y;G.cam.x+=(tx-G.cam.x)*ck;G.cam.y+=(ty-G.cam.y)*ck}
+  /* première rencontre avec Kevin : la vue glisse vers lui 2,5 s (il pouvait être caché derrière les fiches des héros) */
+  const kv=G.kevVue&&G.kevVue.map===G.map&&TIME<G.kevVue.fin&&G.mode==='explore'&&!TOUCH.moved?G.kevVue.c:null;
+  if(f){const tx=(kv||f).rx*16+8-VW/2+(kv?0:G.camOff.x),ty=(kv||f).ry*16+8-VH/2+(kv?0:G.camOff.y);G.cam.x+=(tx-G.cam.x)*ck;G.cam.y+=(ty-G.cam.y)*ck}
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
   const cx=camX(),cy=camY();const SD=S*DPR;let shx=0,shy=0;if(G.shake>0){shx=(Math.random()-.5)*G.shake*SD;shy=(Math.random()-.5)*G.shake*SD;G.shake=Math.max(0,G.shake-dt*14)}ctx.setTransform(SD,0,0,SD,-Math.round(G.cam.x*SD+shx),-Math.round(G.cam.y*SD+shy));ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   ctx.drawImage(G.mapCanvas,0,0,M.W*16,M.H*16);
@@ -2619,12 +2634,14 @@ function placeHumour(M,fi,free){const q=G.q=G.q||{};placeStagiaire(M,fi);G.uns=0
   placeHumour2(M,fi,free)}
 function saluePnj(){for(const c of G.chests)if(c.pnj&&!c.vu&&isVisTile(c.x,c.y)&&los(leader().x,leader().y,c.x,c.y)){c.vu=1;const t=PNJ[c.pnj].cri;if(t){dernierMot=performance.now()+2500;plusTard(400,()=>say(c,t))}}}
 function drawPnj(c){const X=c.x*16,Y=c.y*16,SD=S*DPR,img=(k,dx,dy,w)=>{const sp=getSpr(k,w*SD);ctx.drawImage(sp.c,X+8-w/2+dx,Y+14-w*.95+dy,w,w*1.1)};
+  if(c.pnj==='kevin'){haloKevin(X,Y);appelKevin(c)}
   ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ellipse(X+8,Y+14,c.pnj==='greve'?11:6,2.4,0,0,7);ctx.fill();
   const b=Math.sin(TIME*4);
   if(c.pnj==='greve'){img('gobelin',-7,-2+Math.max(0,b)*-2,15);img('gobelin',7,-2+Math.max(0,-b)*-2,15);img('greviste',0,Math.abs(b)*-1.2,20)}
   else if(c.pnj==='b12')img('formb12',0,-2+b,14);
   else if(c.pnj==='poli')img('coffrePoli',0,Math.max(0,Math.sin(TIME*2))*-.8,19);
   else if(c.pnj==='guichet')img('guichet',0,1,21);
+  else if(c.pnj==='kevin'){img('kevin',0,-Math.abs(Math.sin(TIME*5))*3,18);flecheKevin(X,Y)}
   else img(PNJ[c.pnj].s,0,c.pnj==='wc'?-Math.max(0,Math.sin(TIME*1.3)-.9)*8:0,PNJ[c.pnj].w)}
 let pnjC=null;
 function ecranPnj(titre,html,btns){const c=pnjC;$('#pnjC').innerHTML=`<h2>${titre}</h2><div class="gast fixe"><img src="${getSpr(PNJ[c.pnj].s,240).url}"><div>${html}</div></div><div class="gastb">${btns.map((b,i)=>`<button class="btn ${b[2]||''}" data-p="${i}" ${b[3]?'disabled':''}>${b[0]}</button>`).join('')}</div>`;
@@ -2702,7 +2719,7 @@ function openTrophees(r){trRetour=r;const K=Object.keys(HONTES),n=K.filter(k=>TR
 Object.assign(ST_ICO,{hoquet:'🫧',chanson:'🎶'});Object.assign(ST_NOM,{hoquet:'Hoquet',chanson:'Chanson dans la tête'});
 DROLE.bottes={i:'👢',d:"Deux bottes gauches. +1 case au dé de déplacement en combat, mais une fois sur cinq, on tourne en rond (2 cases de moins)."};
 Object.assign(PNJ,{
- kevin:{nom:'Petit coffre perdu',s:'kevin',cri:'Grouik ?',w:13,stop:"Le petit coffre se cache derrière son couvercle en attendant la fin de la bagarre."},
+ kevin:{nom:'Petit coffre perdu',s:'kevin',cri:'Grouik ! Grouik !',w:18,stop:"Le petit coffre se cache derrière son couvercle en attendant la fin de la bagarre."},
  levier:{nom:'Levier « NE PAS TIRER »',s:'levier',cri:'',w:17,stop:"Ce n'est vraiment pas le moment de tirer. Ni maintenant, ni jamais."},
  porte:{nom:'Porte philosophe',s:'porte',cri:'Entrer… ou sortir ? Telle est la question.',w:22,stop:"« La violence est une porte fermée. Revenez après. »"},
  wc:{nom:'Toilettes du donjon',s:'wc',cri:'OCCUPÉ !',w:23,stop:"« OCCUPÉ ! Et moins fort, la bagarre ! »"},
@@ -2721,6 +2738,15 @@ function placeHumour2(M,fi,free){const q=G.q;
   if(!q.philo&&[2,6,9].includes(fi))placePnj(M,free,'porte',fi);
   if(!q.wc&&[3,7].includes(fi))placePnj(M,free,'wc',fi)}
 /* --- Kevin le mimic : il suit l'équipe, ne sert à rien et mange le sac --- */
+/* Kevin pas encore adopté : halo, flèche, petits bonds, et il appelle tant qu'on le voit */
+let kevAppel=0;
+function appelKevin(c){if(G.mode!=='explore'||!c.vu||TIME<kevAppel||document.querySelector('.screen.on')||!isVisTile(c.x,c.y))return;
+  if(!c.dit){c.dit=1;G.kevVue={c,map:G.map,fin:TIME+2.5};kevAppel=TIME+7;toast('🐾 <b>Ce petit coffre a des pattes… et il vous regarde !</b><br>Approchez-vous et touchez-le.',5000);return}
+  kevAppel=TIME+7;G.says=(G.says||[]).filter(b=>b.e!==c);G.says.push({e:c,txt:rnd(['Grouik ! Par ici !','Grouik ? (Il agite ses petites pattes.)','GROUIIIK !','(Il vous fait les yeux doux.)']),t:0})}
+function haloKevin(X,Y){const p=.5+.5*Math.sin(TIME*4),r=15+p*4,g=ctx.createRadialGradient(X+8,Y+8,1,X+8,Y+8,r);g.addColorStop(0,'rgba(255,226,110,.75)');g.addColorStop(.5,'rgba(255,200,70,.32)');g.addColorStop(1,'rgba(255,190,60,0)');
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(X+8-r,Y+8-r,r*2,r*2);ctx.restore();
+  ctx.strokeStyle='rgba(255,224,110,'+(.9-p*.5)+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(X+8,Y+14,8+p*3,3+p*1.2,0,0,7);ctx.stroke()}
+function flecheKevin(X,Y){const y=Y-13+Math.sin(TIME*5)*2;ctx.fillStyle='#ffe04a';ctx.strokeStyle='#2a1a08';ctx.lineWidth=1.2;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(X+5.5,y-6);ctx.lineTo(X+10.5,y-6);ctx.lineTo(X+10.5,y);ctx.lineTo(X+14,y);ctx.lineTo(X+8,y+6);ctx.lineTo(X+2,y);ctx.lineTo(X+5.5,y);ctx.closePath();ctx.stroke();ctx.fill()}
 function majKevin(dt){const L=leader();if(!G.q||!G.q.kevin||!L){G.kev=null;return}let k=G.kev;
   if(!k||k.map!==G.map){const t=freeTilesNear(L,2).pop()||L;k=G.kev={map:G.map,nom:'Kevin',voix:1,rx:t.x,ry:t.y,tr:[{x:t.x,y:t.y}]}}
   if(G.mode!=='explore')return;const z=k.tr[k.tr.length-1];if(z.x!==L.x||z.y!==L.y)k.tr.push({x:L.x,y:L.y});while(k.tr.length>6)k.tr.shift();
@@ -3008,7 +3034,36 @@ function openCamp(){
 let shopSel=null;
 function genShop(){const fl=Math.min(G.floor+1,FLOORS.length-1);G.shop=[];for(let i=0;i<6;i++){const it=i===0&&G.heroes.length&&rand(100)<40?makeSetItem(rnd(G.heroes).cls,rnd(ARMSLOTS),fl):randomLoot(fl,1);it.price=itemPrice(it);G.shop.push(it)}G.savOk=0;if(rand(100)<60&&![...G.bag,...G.heroes.flatMap(h=>Object.values(h.equip))].some(i=>i&&i.drole==='bottes')){const it=makeDrole('bottes',fl);it.price=Math.round(itemPrice(it)*1.5);G.shop.push(it)}G.shop.sort((a,b)=>a.rar-b.rar)}
 function openShop(){shopSel=null;renderShop();show('sShop')}
+/* Vente rapide : un objet est inutile si aucun héros ne peut le porter, ou si chacun porte déjà au moins aussi bien */
+function valeurPour(h,it){if(!it)return-1;const C=CLASSES[h.cls],soin=C.role==='soin',tank=C.role==='tank';
+  let v=(it.ca||0)*(tank?2:1.5)+(it.hp||0)*(tank?.35:.25)+(it.dmg||0)*1.3+(it.hit||0)*1.3+(it.soin||0)*(soin?1.6:.2)+(it.fx?4:0);
+  if(it.slot==='arme')v+=dAvg(it.dice)*1.3;
+  for(const k in it.stats||{})v+=it.stats[k]*(k===C.prim?2:k==='CON'?1.2:k==='DEX'?1:.3);
+  return v}
+/* On équipe l'équipe au mieux, pour de faux : ce qui reste au fond du sac est inutile */
+function trieSac(){const P=[],R=new Map(),pris=new Map();
+  for(const h of G.heroes)for(const k of SLOTS){const o=h.equip[k];P.push({h,k,s:k.startsWith('anneau')?'anneau':k,it:o,v:valeurPour(h,o)+(o&&o.set?4:0)})}
+  const L=G.bag.filter(it=>{const H=G.heroes.filter(h=>canEquip(h,it));
+    if(it.drole){R.set(it.id,{t:'Objet amusant, à garder ?'});return false}
+    if(!H.length){R.set(it.id,{x:1,t:'Personne ne peut le porter'});return false}
+    if(it.set&&P.some(p=>p.s===it.slot&&H.includes(p.h)&&!(p.it&&p.it.set===it.set&&p.v>=valeurPour(p.h,it)+4))){R.set(it.id,{t:"Pièce d'ensemble pour "+H[0].nom});return false}
+    if(it.rar===4){R.set(it.id,{t:'Légendaire, à garder ?'});return false}
+    return true});
+  for(;;){let b=null;for(const p of P)for(const it of L)if(it.slot===p.s&&!pris.has(it)&&canEquip(p.h,it)){const g=valeurPour(p.h,it)-p.v;if(g>.01&&(!b||g>b.g))b={g,p,it}}
+    if(!b)break;if(pris.get(b.p.it)===b.p)pris.delete(b.p.it);b.p.it=b.it;b.p.v+=b.g;pris.set(b.it,b.p)}
+  for(const it of L){const p=pris.get(it);R.set(it.id,p?{t:'À équiper sur '+p.h.nom}:{x:1,t:"L'équipe a déjà mieux"})}
+  return R}
+const inutiles=()=>{const R=trieSac();return G.bag.filter(it=>R.get(it.id).x)},orDe=L=>L.reduce((a,it)=>a+sellPrice(it),0);
+let venteSel=null,venteRet=null;
+function boutonVite(b,ret){const L=inutiles();b.style.display=G.bag.length?'':'none';b.disabled=G.mode==='combat';b.innerHTML='🧹 Vente rapide'+(L.length?` (${L.length} · +${orDe(L)} 💰)`:'');b.onclick=()=>{venteRet=ret;venteSel=new Set(inutiles().map(i=>i.id));renderVente();show('sVente')}}
+function renderVente(){const why=trieSac(),L=[...G.bag].sort((a,b)=>(why.get(b.id).x||0)-(why.get(a.id).x||0)||a.rar-b.rar),S=L.filter(i=>venteSel.has(i.id));
+  $('#venteL').innerHTML=L.map(it=>{const on=venteSel.has(it.id);return `<button class="vl ${on?'on':''}" data-v="${it.id}" aria-pressed="${on}"><span class="vc">${on?'✅':'⬜'}</span><span class="vt">${icoOf(it)} <b class="rar${it.rar}">${it.nom}</b><span class="hint">${why.get(it.id).t}</span></span><span class="vp gold-t">+${sellPrice(it)} 💰</span></button>`}).join('')||'<span class="hint">Le sac est vide.</span>';
+  document.querySelectorAll('#venteL .vl').forEach(e=>e.onclick=()=>{const id=+e.dataset.v;venteSel.has(id)?venteSel.delete(id):venteSel.add(id);renderVente()});
+  const b=$('#bVendTout');b.disabled=!S.length;b.innerHTML=S.length?`Vendre ${S.length} objet${S.length>1?'s':''} (+${orDe(S)} 💰)`:'Rien de coché';
+  b.onclick=()=>{const or=orDe(S);G.bag=G.bag.filter(i=>!venteSel.has(i.id));G.gold+=or;invSel=null;shopSel=null;sfx.chest();log(`💰 Vente rapide : ${S.length} objet${S.length>1?'s':''} (+${or} or)`,'loot');venteRet();refreshUI();toast(`💰 <b>+${or} or</b> pour ${S.length} objet${S.length>1?'s':''}`)};
+  $('#bVenteX').onclick=()=>venteRet()}
 function renderShop(){
+  boutonVite($('#bViteShop'),()=>{renderShop();show('sShop')});
   $('#fidC').innerHTML=fidHtml()+(G.shop.some(i=>i.drole==='bottes')?'<br>👢 <b>OFFRE GROUPÉE :</b> deux bottes gauches pour le prix de trois !':'');$('#bSav').onclick=()=>ecSav();
   $('#shopGold').textContent=`· 💰 ${G.gold} or · 🧪 ${G.potions}`;
   $('#shopStock').innerHTML=G.shop.length?G.shop.map(it=>itemTag(it,shopSel&&shopSel.it===it?'sel':'').replace('</span></span>',`</span><span class="pr">${it.price} 💰</span></span>`)).join(''):'<span class="hint">L\'étal est vide.</span>';
@@ -3081,6 +3136,7 @@ function newHero(d,i){const C=CLASSES[d.cls];const hp=Math.max(6,C.hp+mod(d.stat
 let invSel=null;
 function openInv(){if(!G.heroes.length)return;invSel=null;renderInv();show('sInv')}
 function renderInv(){
+  boutonVite($('#bViteInv'),()=>{renderInv();show('sInv')});
   const locked=G.mode==='combat';$('#invPot').textContent=`· 🧪 ${G.potions} potion(s) · 💰 ${G.gold} or`;
   $('#invNote').textContent=locked?'⚠️ Impossible de changer d\'équipement pendant un combat.':'Cliquez sur un objet du sac pour l\'équiper, ou sur un objet porté pour le retirer.';
   $('#invH').innerHTML=G.heroes.map((h,i)=>`<div class="ih"><div class="t"><img src="${getSpr(h.cls).url}"><div><b>${h.nom}</b><br><span class="hint">${CLASSES[h.cls].nom} niv. ${h.lvl} · CA ${caOf(h)} · ${h.hp}/${maxHp(h)} PV</span></div></div>
