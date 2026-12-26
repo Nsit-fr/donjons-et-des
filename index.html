@@ -3032,7 +3032,20 @@ async function regroup(){const L=leader();if(!L)return;G.busy=true;const M=G.map
 function defeat(){defaiteHonte();G.over=true;G.mode='over';setTimeout(()=>{sfx.death();$('#ovTitle').textContent='DÉFAITE';$('#ovTxt').innerHTML=`Votre équipe est tombée à l'étage ${G.floor+1} : <b>${FLOORS[G.floor].nom}</b>.<br>Vous pouvez reprendre au début de cet étage.`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}" style="filter:grayscale(1);transform:rotate(-90deg)">`).join('');$('#bRetry').style.display='';$('#bShare').style.display='none';setHud(false);show('sOver')},1200)}
 /* Partage : une carte en image et un message, sans dévoiler les boss surprise */
 const JEU_URL='https://nsit-fr.github.io/donjons-et-des/';let carteV=null;
-function texteVictoire(){return `🏆 J'ai vaincu les ${FLOORS.length} étages de Donjons & Dés avec ${G.heroes.map(h=>h.nom).join(', ')} ! ${G.gold} pièces d'or dans le sac et ${Object.keys(HONTES).filter(k=>TROF[k]).length} trophées de la honte sur ${Object.keys(HONTES).length}. À vous de jouer 🎲`}
+let blagueV=null;
+/* une blague au hasard par victoire : [message, petite phrase de la carte] */
+function tireBlague(){const H=shuffle([...G.heroes]).map(h=>h.nom),[a,b]=H,n=Object.keys(HONTES).filter(k=>TROF[k]).length,or=G.gold,E=FLOORS.length;
+  const L=[
+   [`🏆 J'ai vaincu les ${E} étages de Donjons & Dés ! ${a} a tout donné, ${b} a surtout donné son avis.`,'Aucun dé n’a été maltraité. Enfin, presque.'],
+   [`🏆 ${E} étages, des dizaines de monstres et une seule question : qui a encore oublié les potions ? (C'est ${a}.) Donjon terminé !`,'C’était pas dans le contrat.'],
+   [`🏆 Donjon terminé ! Bilan comptable : ${or} pièces d'or, zéro facture, et ${a} qui réclame déjà ses heures supplémentaires.`,'Heures supplémentaires non payées.'],
+   [`🏆 J'ai fini Donjons & Dés grâce à une stratégie très fine : foncer dans le tas et accuser ${a}.`,'Stratégie : foncer dans le tas.'],
+   [`🏆 Le donjon est vaincu ! ${a} raconte déjà que c'était facile. ${b} raconte la vérité.`,'C’était facile. (C’est faux.)'],
+   [`🏆 ${E} étages nettoyés, et personne n'a passé la serpillière. Les monstres vont laisser un avis : une étoile.`,'Avis des monstres : une étoile.']];
+  if(n)L.push([`🏆 J'ai vaincu les ${E} étages de Donjons & Dés ! Avec ${n} trophée${n>1?'s':''} de la honte, mais on ne parlera que de la victoire.`,'On ne parlera que de la victoire.']);
+  if(G.q&&G.q.kevin)L.push([`🏆 Donjon terminé ! Merci à ${a}, à ${b}, et surtout à Kevin, le petit coffre à pattes qui a mangé la moitié de mon équipement.`,'Kevin a mangé le reste du butin.']);
+  return rnd(L)}
+function texteVictoire(){return blagueV[0]+' '+"Et vous, vous tiendrez combien d'étages ? 🎲"}
 function dessineCarte(){const W=1080,c=document.createElement('canvas');c.width=c.height=W;const g=c.getContext('2d');
   let d=g.createRadialGradient(W/2,430,60,W/2,480,800);d.addColorStop(0,'#5a3f86');d.addColorStop(.5,'#2a1d46');d.addColorStop(1,'#0c0716');g.fillStyle=d;g.fillRect(0,0,W,W);
   g.save();g.translate(W/2,520);g.fillStyle='rgba(255,214,110,.08)';for(let i=0;i<14;i++){g.rotate(Math.PI/7);g.beginPath();g.moveTo(0,0);g.lineTo(-85,-900);g.lineTo(85,-900);g.fill()}g.restore();
@@ -3043,8 +3056,8 @@ function dessineCarte(){const W=1080,c=document.createElement('canvas');c.width=
   const H=G.heroes,p=(W-120)/H.length;H.forEach((h,i)=>{const x=60+p*(i+.5),y=i%2?430:465;g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(x,y+205,72,16,0,0,7);g.fill();g.drawImage(getSpr(h.cls,400).c,x-100,y,200,220);
     T(h.nom,x,y+262,34,'#ffffff',p-12);T(CLASSES[h.cls].nom,x,y+298,26,'#d8c8f4',p-12);T('niveau '+h.lvl,x,y+330,26,'#ffd66e',p-12)});
   T('💰 '+G.gold+' or   ·   🏆 '+Object.keys(HONTES).filter(k=>TROF[k]).length+'/'+Object.keys(HONTES).length+' trophées',W/2,888,42,'#ffe9a8',W-140);
-  T('À vous de jouer !',W/2,956,44,'#ff9ac8');T(JEU_URL.replace('https://','').replace(/\/$/,''),W/2,1014,32,'#ffffff',W-120);return c}
-function prepareCarte(){carteV=null;const c=dessineCarte();c.toBlob(b=>{if(b)carteV={f:new File([b],'ma-victoire-donjons-et-des.png',{type:'image/png'}),u:URL.createObjectURL(b)}},'image/png')}
+  T('« '+blagueV[1]+' »',W/2,956,40,'#ff9ac8',W-140);T(JEU_URL.replace('https://','').replace(/\/$/,''),W/2,1014,32,'#ffffff',W-120);return c}
+function prepareCarte(){carteV=null;blagueV=tireBlague();const c=dessineCarte();c.toBlob(b=>{if(b)carteV={f:new File([b],'ma-victoire-donjons-et-des.png',{type:'image/png'}),u:URL.createObjectURL(b)}},'image/png')}
 async function copie(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}}
 async function partageVictoire(){const text=texteVictoire(),tout=text+' '+JEU_URL,titre='Ma victoire à Donjons & Dés';
   for(let i=0;i<25&&!carteV;i++)await new Promise(r=>setTimeout(r,100));
