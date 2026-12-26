@@ -254,7 +254,11 @@ table.kv td:first-child{color:var(--mut)}
   <button class="btn big" id="bFini" style="display:none;white-space:normal;max-width:100%">🐾 Équipe victorieuse : retour à l'étage 9</button>
   <button class="btn big" id="bHelp0">❔ Règles</button>
   <button class="btn big" id="bTro">🏆 Trophées</button>
+  <button class="btn big" id="bTransf">💾 Emmener ma partie</button>
 </div></section>
+
+<!-- Emmener sa partie -->
+<section class="screen" id="sTransf"><div class="box center" style="max-width:560px" id="trfC"></div></section>
 
 <!-- Création -->
 <section class="screen" id="sCreate"><div class="box">
@@ -3277,7 +3281,7 @@ function openCamp(){
   const rows=[];
   for(const h of G.heroes){const C=CLASSES[h.cls];h.down=false;h.st=[];h.cds={};h.hp=maxHp(h);const i=SK_LV.findIndex(l=>l>h.lvl),nx=i>=0&&C.sk2?SK[C.sk2[i]]:null;
     rows.push(`<div class="l"><img src="${getSpr(h.cls).url}"><div style="flex:1"><b>${h.nom}</b> · <b style="color:var(--gold)">niveau ${h.lvl}</b> <span class="hint">· ${h.xp||0}${h.lvl<LVMAX?' / '+XPN[h.lvl+1]:''} XP · PV restaurés (${h.hp}) · maîtrise ${sgn(prof(h))}</span><div class="bar xpb" style="height:5px"><i style="width:${xpPct(h)}%"></i></div>${nx?`<span class="hint">Prochaine compétence au niveau ${SK_LV[i]} : ${nx.ico} ${nx.nom}</span>`:''}</div></div>`)}
-  $('#campList').innerHTML=rows.join('');$('#campAvis').innerHTML=avisHtml();genShop();sfx.heal();show('sCamp');
+  $('#campList').innerHTML=rows.join('');$('#campAvis').innerHTML=avisHtml();genShop();sfx.heal();saveGame(G.floor+1);show('sCamp');
 }
 /* --- Marchand --- */
 let shopSel=null;
@@ -3513,11 +3517,45 @@ const spdLbl=()=>$('#tSpeed').title=`Vitesse d'animation : ${SPEED===1?'normale'
 $('#tSpeed').onclick=()=>{SPEED=SPEED===1?.5:SPEED===.5?.25:1;localStorage.dd_speed=SPEED;spdLbl();toast('Vitesse : '+(SPEED===1?'normale':SPEED===.5?'rapide':'très rapide'),1200)};spdLbl();
 $('#titleParty').innerHTML=['chevalier','clerc','voleur','sorcier','rodeur'].map((k,i)=>`<img src="${getSpr(k).url}" style="animation-delay:${i*.2}s">`).join('');
 if(localStorage.dd_save){try{const s=JSON.parse(localStorage.dd_save);$('#bCont').style.display='';$('#bCont').textContent=`▶ Continuer (étage ${s.floor+1})`}catch(e){}}
+/* ===================== Emmener sa partie ailleurs (lien ou code) ===================== */
+/* Tout est contenu dans le lien, après le # : rien n'est envoyé à un serveur. Le contenu reçu est nettoyé avant d'être utilisé. */
+const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+    un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
+    flux=async(u,F)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(F)).arrayBuffer());
+  const net=(v,p=0)=>{if(p>12)throw 0;if(typeof v==='string')return v.slice(0,400).replace(/[<>"`&]/g,'');if(Array.isArray(v))return v.slice(0,500).map(x=>net(x,p+1));
+    if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v).slice(0,200))if(/^[\w-]{1,40}$/.test(k)&&k!=='__proto__')o[k]=net(v[k],p+1);return o}return v};
+  const num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;
+  const partieOk=s=>s&&Number.isInteger(s.floor)&&num(s.floor,0,LASTF)&&num(s.potions,0,1e6)&&num(s.gold,0,1e9)&&num(s.uid,0,1e12)&&Array.isArray(s.bag)&&Array.isArray(s.heroes)&&s.heroes.length===5&&s.heroes.every(h=>h&&Object.hasOwn(CLASSES,h.cls)&&typeof h.nom==='string'&&num(h.lvl,1,99)&&num(h.hpMax,1,1e6)&&h.stats&&STATS.every(k=>num(h.stats[k],1,99)));
+  const lis=k=>{try{return JSON.parse(localStorage[k])}catch(e){return null}};
+  const code=async()=>{const o={s:lis('dd_save'),f:lis('dd_fini'),t:TROF},u=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await flux(u,new CompressionStream('deflate')))}catch(e){return'b'+b64(u)}};
+  const lit=async txt=>{const m=/partie=([\w-]+)/.exec(txt)||/([zb][\w-]{60,})/.exec(txt.replace(/\s+/g,''));if(!m||m[1].length>400000)return null;
+    try{let u=un64(m[1].slice(1));if(m[1][0]==='z')u=await flux(u,new DecompressionStream('deflate'));if(u.length>2e6)return null;const o=net(JSON.parse(new TextDecoder().decode(u)));
+      const r={s:partieOk(o.s)?o.s:null,f:partieOk(o.f)?o.f:null,t:o.t||{}};return r.s||r.f?r:null}catch(e){return null}};
+  const boutons=()=>{const s=lis('dd_save');$('#bCont').style.display=s?'':'none';if(s)$('#bCont').textContent=`▶ Continuer (étage ${s.floor+1})`;$('#bFini').style.display=localStorage.dd_fini?'':'none'};
+  const pose=r=>{const av=[localStorage.dd_save,localStorage.dd_fini];try{
+      if(r.f){localStorage.dd_save=JSON.stringify(r.f);loadGame();localStorage.dd_fini=JSON.stringify(r.f)}
+      if(r.s){localStorage.dd_save=JSON.stringify(r.s);loadGame()}else if(av[0])localStorage.dd_save=av[0];else localStorage.removeItem('dd_save');
+      for(const k in r.t)if(Object.hasOwn(HONTES,k)&&!TROF[k])TROF[k]=+r.t[k]||1;localStorage.dd_trophees=JSON.stringify(TROF);return true}
+    catch(e){['dd_save','dd_fini'].forEach((k,i)=>{if(av[i])localStorage[k]=av[i];else localStorage.removeItem(k)});return false}};
+  const fin=()=>{if(/partie=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);boutons();show('sTitle')};
+  const equipe=s=>`<b>${s.heroes.map(h=>h.nom).join(', ')}</b><br>Étage ${s.floor+1} · niveau ${Math.max(...s.heroes.map(h=>h.lvl))} · ${s.gold} or`;
+  const propose=r=>{const s=r.s||r.f,ici=lis('dd_save'),X=$('#trfC');
+    X.innerHTML=`<h2>📥 Une partie vous attend</h2><p style="margin:12px 0">${equipe(s)}</p>${r.s&&ici?`<p style="color:#ffb0a0;margin:12px 0">⚠️ Elle remplacera la partie déjà présente ici (étage ${+ici.floor+1}).</p>`:''}<div class="shB"><button class="btn gold big" id="tfOk">▶ Reprendre cette partie</button><button class="btn" id="tfNon">Annuler</button></div>`;
+    show('sTransf');$('#tfNon').onclick=fin;$('#tfOk').onclick=()=>{const ok=pose(r);fin();toast(ok?'✅ Partie récupérée ! Touchez « Continuer ».':'Cette partie est abîmée : rien n\'a été changé.',4000)}};
+  const ouvre=async()=>{const X=$('#trfC'),a=localStorage.dd_save||localStorage.dd_fini;let lien='';if(a)lien=JEU_URL+'#partie='+await code();
+    X.innerHTML=`<h2>💾 Emmener ma partie</h2>${a?`<p class="hint">Pour continuer sur un autre téléphone ou un autre navigateur : envoyez-vous ce lien, puis ouvrez-le là-bas. Il contient toute la partie, telle qu'elle est maintenant.</p><div class="shB"><button class="btn gold" id="tfEnv">📤 Envoyer</button><a class="btn gold" id="tfWa" target="_blank" rel="noopener">💬 WhatsApp</a><button class="btn" id="tfCop">📋 Copier le lien</button></div>`:'<p class="hint">Il n\'y a pas encore de partie enregistrée dans ce navigateur.</p>'}
+      <h3 style="margin-top:18px">📥 Récupérer une partie</h3><p class="hint">Collez ici le lien reçu.</p><textarea id="tfTxt" rows="2" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;background:#0006;border:2px solid var(--ln);color:var(--tx);font-size:16px;border-radius:4px;padding:6px"></textarea><div class="shB"><button class="btn" id="tfRec">📥 Récupérer</button><button class="btn" id="tfX">Retour</button></div>`;
+    show('sTransf');$('#tfX').onclick=fin;$('#tfRec').onclick=async()=>{const r=await lit($('#tfTxt').value);r?propose(r):toast('Ce lien ne contient pas de partie complète. Copiez-le en entier.',3500)};
+    if(a){const msg='💾 Ma partie de Donjons & Dés. Ouvre ce lien pour la continuer :';$('#tfEnv').style.display=navigator.share?'':'none';$('#tfEnv').onclick=()=>navigator.share({text:msg+'\n'+lien}).catch(()=>{});$('#tfWa').href='https://wa.me/?text='+encodeURIComponent(msg+'\n'+lien);$('#tfCop').onclick=async()=>toast(await copie(lien)?'📋 Lien copié !':'La copie a échoué. Essayez « Envoyer ».')}};
+  const arrivee=async()=>{if(!/partie=/.test(location.hash))return;if(!$('#sTitle').classList.contains('on')&&!$('#sTransf').classList.contains('on')){toast('📥 Une partie vous attend : rechargez la page à la fin de l\'étage pour la récupérer.',5000);return}
+    const r=await lit(location.hash);if(r)propose(r);else{fin();toast('Ce lien de partie est incomplet. Renvoyez-le en entier.',4500)}};
+  return{ouvre,arrivee,lit,code}})();
+$('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612262021';let majVue='';
+const VER='202612262053';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
-    if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v)}
+    if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
     else{majVue=v;toast("🆕 Nouvelle version du jeu ! Rechargez la page à la fin de l'étage pour en profiter.",7000)}}catch(e){}}
 if(VER[0]!=='@')$('#sTitle .box').insertAdjacentHTML('beforeend',`<div style="opacity:.55;font-size:12px;margin-top:12px">Version du ${VER.slice(6,8)}/${VER.slice(4,6)} à ${VER.slice(8,10)} h ${VER.slice(10,12)}</div>`);
 verifMaj();addEventListener('pageshow',e=>{if(e.persisted)verifMaj()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifMaj()});setInterval(()=>{if(!document.hidden)verifMaj()},600000);
