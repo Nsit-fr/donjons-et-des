@@ -3510,6 +3510,14 @@ const spdLbl=()=>$('#tSpeed').title=`Vitesse d'animation : ${SPEED===1?'normale'
 $('#tSpeed').onclick=()=>{SPEED=SPEED===1?.5:SPEED===.5?.25:1;localStorage.dd_speed=SPEED;spdLbl();toast('Vitesse : '+(SPEED===1?'normale':SPEED===.5?'rapide':'très rapide'),1200)};spdLbl();
 $('#titleParty').innerHTML=['chevalier','clerc','voleur','sorcier','rodeur'].map((k,i)=>`<img src="${getSpr(k).url}" style="animation-delay:${i*.2}s">`).join('');
 if(localStorage.dd_save){try{const s=JSON.parse(localStorage.dd_save);$('#bCont').style.display='';$('#bCont').textContent=`▶ Continuer (étage ${s.floor+1})`}catch(e){}}
+/* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
+const VER='202612262014';let majVue='';
+async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
+  try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
+    if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v)}
+    else{majVue=v;toast("🆕 Nouvelle version du jeu ! Rechargez la page à la fin de l'étage pour en profiter.",7000)}}catch(e){}}
+if(VER[0]!=='@')$('#sTitle .box').insertAdjacentHTML('beforeend',`<div style="opacity:.55;font-size:12px;margin-top:12px">Version du ${VER.slice(6,8)}/${VER.slice(4,6)} à ${VER.slice(8,10)} h ${VER.slice(10,12)}</div>`);
+verifMaj();addEventListener('pageshow',e=>{if(e.persisted)verifMaj()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifMaj()});setInterval(()=>{if(!document.hidden)verifMaj()},600000);
 requestAnimationFrame(frame);
 </script>
 </body>
