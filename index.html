@@ -1482,8 +1482,10 @@ function genMap(fi){
   const ix=(x,y)=>y*W+x;
   const inb=r=>r.x>=2&&r.y>=3&&r.x+r.w<=W-2&&r.y+r.h<=H-2;
   const over=r=>M.rooms.some(o=>!(r.x>o.x+o.w+1||r.x+r.w+1<o.x||r.y>o.y+o.h+1||r.y+r.h+1<o.y));
+  let mieux=[];for(let e=0;e<80&&mieux.length<10;e++){M.rooms=[];
   for(let k=0;k<300&&!M.rooms.length;k++){const r={w:11,h:9,boss:true};r.x=2+rand(W-r.w-3);r.y=3+rand(H-r.h-4);if(inb(r)&&(r.x<8||r.x>W-20||r.y<8||r.y>H-16))M.rooms.push(r)}
-  for(let k=0;k<800&&M.rooms.length<10;k++){const r={w:5+rand(5),h:4+rand(4)};r.x=2+rand(W-r.w-3);r.y=3+rand(H-r.h-4);if(inb(r)&&!over(r))M.rooms.push(r)}
+  for(let k=0;k<1600&&M.rooms.length<10;k++){const p=k<1200?0:1,r={w:7-p+rand(4-p),h:6-p+rand(3-p)};r.x=2+rand(W-r.w-3);r.y=3+rand(H-r.h-4);if(inb(r)&&!over(r))M.rooms.push(r)}
+  if(M.rooms.length>mieux.length)mieux=M.rooms}M.rooms=mieux;
   M.rooms.forEach((r,i)=>{r.i=i;r.cx=r.x+(r.w>>1);r.cy=r.y+(r.h>>1);for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)M.t[ix(x,y)]=1});
   const boss=M.rooms[0],inBoss=(x,y)=>x>=boss.x-1&&x<=boss.x+boss.w&&y>=boss.y-1&&y<=boss.y+boss.h;
   const seg=(a,b,hFirst)=>{const pts=[];let x=a.cx,y=a.cy;const push=()=>pts.push([x,y]);push();
@@ -1524,7 +1526,7 @@ function placeContent(M,fi){
     if(r.start)continue;
     if(r.boss){const b=makeMonster(F.boss,r.cx,r.cy,r.i);G.monsters.push(b);for(const k of F.guards){const s=spots(r).find(p=>free(p.x,p.y)&&cheb(p,b)>=2);if(s)G.monsters.push(makeMonster(k,s.x,s.y,r.i))}continue}
     if(Math.random()<.2)continue;
-    const n=1+rand(2)+(fi>=1?1:0)+(r.w*r.h>40?1:0);
+    const n=1+rand(2)+(fi>=1?1:0)+(r.w*r.h>=63?1:0);
     for(const s of spots(r).slice(0,n*3)){if(G.monsters.filter(m=>m.room===r.i).length>=n)break;if(free(s.x,s.y))G.monsters.push(makeMonster(rnd(F.mons),s.x,s.y,r.i))}
   }
   if(fi===2)placeGaston(M,free);
@@ -2914,8 +2916,23 @@ async function partyMove(path,toStairs=false){
   }
   G.busy=false;computeReach();refreshUI();saluePnj();kevinVit('explore');bavard('explore',null,.35,20000);
 }
+/* Le combat s'engage : tout le groupe entre dans la salle des monstres, les plus solides devant */
+async function entrerSalle(){
+  const L=leader(),M=G.map,W=M.W;if(!L)return;const res=bfs(L.x,L.y,999,()=>1),D=(r,p)=>r.dist[p.y*W+p.x];
+  const foes=G.monsters.filter(m=>m.awake&&!m.dead&&D(res,m)>=0).sort((a,b)=>D(res,a)-D(res,b)),r=foes[0]&&M.rooms[foes[0].room];if(!r)return;
+  const inR=(x,y)=>x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h,porte=inR(L.x,L.y)?L:pathTo(res,foes[0].x,foes[0].y).find(p=>inR(p.x,p.y));if(!porte)return;
+  const dehors=G.heroes.filter(h=>!h.down&&!inR(h.x,h.y));if(!dehors.length)return;
+  const d0=bfs(porte.x,porte.y,999,inR),pres=p=>Math.min(...foes.map(m=>cheb(m,p))),c=[];
+  for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++){const p={x,y};if(D(d0,p)<0||!walkable(x,y))continue;const o=occupantAt(x,y);if(o&&!dehors.includes(o))continue;p.v=D(d0,p)+(pres(p)<=1?6:0)+(x===porte.x&&y===porte.y?1.5:0);c.push(p)}
+  const places=c.sort((a,b)=>a.v-b.v).slice(0,dehors.length).sort((a,b)=>pres(a)-pres(b)),rang=h=>CLASSES[h.cls].role==='tank'?0:basicRange(h)>1?3:CLASSES[h.cls].role==='soin'?2:1;
+  const marche=dehors.sort((a,b)=>rang(a)-rang(b)).map((h,i)=>{const p=places[i];if(!p)return null;const o=bfs(h.x,h.y,999,(x,y)=>{const q=occupantAt(x,y);return !q||q.side==='H'}),t=pathTo(o,p.x,p.y);return{h,p,t:t.length?t:[p]}}).filter(Boolean);
+  const n=Math.max(0,...marche.map(m=>m.t.length)),pas=n>9?2:1;
+  for(let k=pas-1;k<n+pas-1;k+=pas){for(const m of marche){const q=m.t[Math.min(k,m.t.length-1)];face(m.h,q);m.h.x=q.x;m.h.y=q.y}sfx.step(L);updateFOV();await sleep(75)}
+  for(const m of marche){m.h.x=m.p.x;m.h.y=m.p.y;face(m.h,foes[0])}
+  updateFOV();wakeCheck()}
 async function startCombat(){
-  G.mode='combat';G.moves=0;G.pending=null;G.round=1;G.pendingJoin=[];G.reachRes=null;
+  G.mode='combat';G.moves=0;G.pending=null;G.round=1;G.pendingJoin=[];G.reachRes=null;G.busy=true;G.order=[];
+  await entrerSalle();G.busy=false;if(G.over)return;
   const ents=[...G.heroes.filter(h=>!h.down),...G.allies.filter(a=>!a.dead),...G.monsters.filter(m=>m.awake&&!m.dead)];
   for(const e of ents)e.init=1+rand(20)+(e.kind==='hero'?mod(statOf(e,'DEX')):(e.def.init||0));
   G.order=ents.sort((a,b)=>b.init-a.init);
