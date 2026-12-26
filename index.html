@@ -251,6 +251,7 @@ table.kv td:first-child{color:var(--mut)}
   <p class="hint" style="margin-bottom:16px">Cinq héros. Dix étages. Dix seigneurs à abattre. Que les dés vous soient favorables.</p>
   <button class="btn gold big" id="bNew">⚔️ Nouvelle partie</button>
   <button class="btn big" id="bCont" style="display:none">▶ Continuer</button>
+  <button class="btn" id="bDebut" style="display:none;white-space:normal;max-width:100%"></button>
   <button class="btn big" id="bFini" style="display:none;white-space:normal;max-width:100%">🐾 Équipe victorieuse : retour à l'étage 9</button>
   <button class="btn big" id="bHelp0">❔ Règles</button>
   <button class="btn big" id="bTro">🏆 Trophées</button>
@@ -358,7 +359,7 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Or :</b> chaque monstre vaincu et chaque coffre rapportent des pièces 💰 (les boss en laissent beaucoup). Les objets inutiles du sac peuvent être <b>vendus</b> depuis 🎒 (au tiers de leur valeur).</li>
     <li><b>Marchand :</b> au campement, entre deux étages, le marchand 🛒 propose des objets de meilleure qualité et des potions. Son étal change à chaque camp.</li>
     <li><b>Boss :</b> chaque étage a son seigneur. Battez-le pour faire apparaître l'escalier, puis montez dessus pour descendre.</li>
-    <li>La partie est sauvegardée au début de chaque étage.</li>
+    <li>La partie est sauvegardée toute seule, même en plein étage. Un combat interrompu recommence à son début.</li>
     <li><b>Sur téléphone :</b> touchez une case pour agir, glissez un doigt pour déplacer la vue (🎯 pour recentrer), pincez avec deux doigts ou utilisez ➕ ➖ pour zoomer, <b>appui long</b> sur une case pour voir les infos d'un monstre ou d'un héros, bouton <b>✖ Annuler</b> pour annuler une compétence.</li>
     <li><b>Un 1 au dé d'attaque :</b> c'est la bourde. Casque coincé, flèche perdue, monstre changé en poule… Les plus belles hontes sont gardées dans 🏆 <b>Trophées</b>.</li>
     <li><b>Kevin :</b> le petit coffre à pattes vous suit partout. Il mange parfois un objet ordinaire du sac, puis le recrache après un combat.</li>
@@ -3032,7 +3033,7 @@ function finLilly(){const q=G.q;soigneTous();let or=0,L=[];
   setHud(false);pnjC={pnj:'lilly'};const va=n=>ecranPnj(n>2?'🐶 Lilly vous adopte':'🐶 Lilly, sur le dos',p_(GRATTE[n])+(n>2?p_("Lilly rapporte alors ses trésors les plus précieux : une chaussette, un demi-biscuit… et ceci :")+'<p>'+L.map(i=>itemTag(i)).join(' ')+`<br>💰 +${or} pièces d'or · 🧪 +3 potions</p>`:''),n>2?[['🐾 Remonter à l\'étage 9',()=>{setHud(true);sortLilly()},'gold']]:[[['🤚 Gratter le ventre','🤚 Encore !','🤚 ENCORE !'][n],()=>{if(!n)honte('lilly');n===2?wouf():pouic();va(n+1)},'gold']]);va(0)}
 /* --- Équipe victorieuse : retour à l'étage 9 --- */
 const etatJeu=fi=>JSON.stringify({floor:fi,potions:G.potions,gold:G.gold,bag:G.bag,uid:UID,q:G.q||{},heroes:G.heroes.map(h=>({id:h.id,cls:h.cls,nom:h.nom,stats:h.stats,lvl:h.lvl,xp:h.xp||0,hpMax:h.hpMax,equip:h.equip}))});
-function retourFini(){if(!localStorage.dd_fini)return;localStorage.dd_save=localStorage.dd_fini;G.garde=null;showIntro(loadGame())}
+function retourFini(){if(!localStorage.dd_fini)return;localStorage.dd_save=localStorage.dd_fini;RE.efface();G.garde=null;showIntro(loadGame())}
 /* --- Pièges : les crottes de chien. Celles qu'on voit sont contournées si possible ; pour les cachées, il n'y a que les mouches --- */
 HONTES.crotte=['💩','Il fallait regarder où l\'on marche',"Marcher trois fois dans une crotte, dans le monde de Lilly.","Du pied gauche, il paraît que ça porte bonheur."];
 function placeCrottes(M,free){M.crottes=[];const s=M.start,add=(r,n)=>{for(let k=0,c=0;k<40&&c<n;k++){const x=r.x+rand(r.w),y=r.y+rand(r.h);if(!free(x,y)||cheb({x,y},{x:s.cx,y:s.cy})<=2||M.crottes.some(q=>cheb(q,{x,y})<2))continue;c++;M.crottes.push({x,y,ph:Math.random()*6,cache:Math.random()<.4})}};
@@ -3241,7 +3242,7 @@ async function regroup(){const L=leader();if(!L)return;G.busy=true;const M=G.map
     if(G.mode!=='explore')break;
     const nw=wakeCheck();if(nw.length){G.busy=false;startCombat();return}}
   G.busy=false;if(G.mode==='explore'){computeReach();refreshUI()}}
-function defeat(){defaiteHonte();G.over=true;G.mode='over';setTimeout(()=>{sfx.death();$('#ovTitle').textContent='DÉFAITE';$('#ovTxt').innerHTML=`${G.floor===ETS?`Votre équipe a été vaincue par une demoiselle de trois kilos.<br>Cela restera entre nous. Lilly accepte une revanche.`:`Votre équipe est tombée à l'étage ${G.floor+1} : <b>${FLOORS[G.floor].nom}</b>.<br>Vous pouvez reprendre au début de cet étage.`}`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}" style="filter:grayscale(1);transform:rotate(-90deg)">`).join('');$('#bRetry').style.display='';$('#bFini2').style.display='none';$('#bShare').style.display='none';setHud(false);show('sOver')},1200)}
+function defeat(){RE.efface();defaiteHonte();G.over=true;G.mode='over';setTimeout(()=>{sfx.death();$('#ovTitle').textContent='DÉFAITE';$('#ovTxt').innerHTML=`${G.floor===ETS?`Votre équipe a été vaincue par une demoiselle de trois kilos.<br>Cela restera entre nous. Lilly accepte une revanche.`:`Votre équipe est tombée à l'étage ${G.floor+1} : <b>${FLOORS[G.floor].nom}</b>.<br>Vous pouvez reprendre au début de cet étage.`}`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}" style="filter:grayscale(1);transform:rotate(-90deg)">`).join('');$('#bRetry').style.display='';$('#bFini2').style.display='none';$('#bShare').style.display='none';setHud(false);show('sOver')},1200)}
 /* Partage : une carte en image et un message, sans dévoiler les boss surprise */
 const JEU_URL='https://nsit-fr.github.io/donjons-et-des/';let carteV=null;
 let blagueV=null;
@@ -3279,7 +3280,7 @@ async function partageVictoire(){const text=texteVictoire(),tout=text+' '+JEU_UR
   $('#bShMsg').style.display=navigator.share?'':'none';$('#bShMsg').onclick=()=>navigator.share({title:titre,text,url:JEU_URL}).catch(()=>{});
   $('#bShCop').onclick=async()=>toast(await copie(tout)?'📋 Message copié : collez-le où vous voulez.':'La copie n’a pas marché. Essayez WhatsApp.');
   $('#bShX').onclick=()=>show('sOver');show('sPartage')}
-function victory(){G.over=true;G.mode='over';sfx.win();try{localStorage.dd_fini=etatJeu(8);$('#bFini').style.display=''}catch(e){}localStorage.removeItem('dd_save');$('#bFini2').style.display='';$('#ovTitle').textContent='VICTOIRE !';$('#ovTxt').innerHTML=`Juliette, Anastasia et Désirée-Lee sont vaincues… jusqu'à la prochaine partie !<br>Vos cinq héros remontent à la surface, couverts de gloire, de poils de chat… et de butin (${G.gold} pièces d'or).<br><span style="display:flex;justify-content:center;gap:14px;margin:16px 0 6px">${['juliette','anastasia','desiree'].map(k=>`<img src="${getSpr(k,240).url}" style="width:min(26vw,120px)">`).join('')}</span><b style="color:#ff9ac8;font-size:1.15em">À Juliette, Anastasia et Désirée-Lee :<br>vous êtes mes plus beaux boss de fin.<br>Avec tout mon amour ❤️</b>${G.q&&G.q.lilly?'':`<br><br><i>On raconte pourtant que l'étage 9 cache encore quelqu'un. Quelqu'un qui ronfle.</i>`}`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}">`).join('');$('#bRetry').style.display='none';$('#bShare').style.display='';$('#bShare').onclick=partageVictoire;try{prepareCarte()}catch(e){}setHud(false);show('sOver')}
+function victory(){G.over=true;G.mode='over';sfx.win();try{localStorage.dd_fini=etatJeu(8);$('#bFini').style.display=''}catch(e){}localStorage.removeItem('dd_save');RE.efface();$('#bFini2').style.display='';$('#ovTitle').textContent='VICTOIRE !';$('#ovTxt').innerHTML=`Juliette, Anastasia et Désirée-Lee sont vaincues… jusqu'à la prochaine partie !<br>Vos cinq héros remontent à la surface, couverts de gloire, de poils de chat… et de butin (${G.gold} pièces d'or).<br><span style="display:flex;justify-content:center;gap:14px;margin:16px 0 6px">${['juliette','anastasia','desiree'].map(k=>`<img src="${getSpr(k,240).url}" style="width:min(26vw,120px)">`).join('')}</span><b style="color:#ff9ac8;font-size:1.15em">À Juliette, Anastasia et Désirée-Lee :<br>vous êtes mes plus beaux boss de fin.<br>Avec tout mon amour ❤️</b>${G.q&&G.q.lilly?'':`<br><br><i>On raconte pourtant que l'étage 9 cache encore quelqu'un. Quelqu'un qui ronfle.</i>`}`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}">`).join('');$('#bRetry').style.display='none';$('#bShare').style.display='';$('#bShare').onclick=partageVictoire;try{prepareCarte()}catch(e){}setHud(false);show('sOver')}
 function descend(){if(G.floor>=LASTF){setHud(false);victory();return}G.mode='camp';setHud(false);openCamp()}
 
 /* ===================== Écrans ===================== */
@@ -3349,7 +3350,7 @@ function showIntro(fi){
   setHud(false);show('sIntro');
 }
 function startFloor(fi){
-  G.floor=fi;G.over=false;G.map=genMap(fi);G.allies=[];G.stairs=null;G.bossDead=false;G.mode='explore';G.moves=0;G.order=[];G.turnHero=null;G.active=null;G.pending=null;G.pendingJoin=[];G.fx=[];G.fxq=[];G.low=[];G.dimT=0;G.parts=[];G.texts=[];G.says=[];G.amb=[];
+  G.floor=fi;G.over=false;G.map=genMap(fi);G.map.etage=fi;G.allies=[];G.stairs=null;G.bossDead=false;G.mode='explore';G.moves=0;G.order=[];G.turnHero=null;G.active=null;G.pending=null;G.pendingJoin=[];G.fx=[];G.fxq=[];G.low=[];G.dimT=0;G.parts=[];G.texts=[];G.says=[];G.amb=[];
   const s=G.map.start;const spots=[];for(let r=0;r<4&&spots.length<5;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const x=s.cx+dx,y=s.cy+dy;if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(G.map.t[y*G.map.W+x]===1&&!G.map.blk[y*G.map.W+x]&&!spots.some(p=>p.x===x&&p.y===y))spots.push({x,y})}
   G.heroes.forEach((h,i)=>{const p=spots[i]||spots[0];h.x=h.rx=p.x;h.y=h.ry=p.y;h.st=[];h.cds={};h.down=false;h.ox=h.oy=0;h.ph=Math.random()*6});
   placeContent(G.map,fi);
@@ -3445,7 +3446,7 @@ function openSheet(h){sheetHero=h;const C=CLASSES[h.cls],w=h.equip.arme,ws=wStat
   $('#bLead').style.display=G.mode==='explore'&&!h.down?'':'none';show('sSheet')}
 
 /* ===================== Sauvegarde ===================== */
-function saveGame(fi){localStorage.dd_save=etatJeu(fi)}
+function saveGame(fi){localStorage.dd_save=etatJeu(fi);RE.efface()}
 function loadGame(){const s=JSON.parse(localStorage.dd_save);UID=Math.max(UID,s.uid||0);G.potions=s.potions;G.gold=s.gold||0;G.q=s.q||{};G.bag=s.bag;G.heroes=s.heroes.map(h=>({...h,xp:h.xp!==undefined?h.xp:(XPN[h.lvl]||0),equip:migrateEquip(h.equip||{}),kind:'hero',side:'H',hp:0,st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}));G.heroes.forEach(h=>h.hp=maxHp(h));G.leaderIdx=0;return s.floor}
 
 /* ===================== Entrées ===================== */
@@ -3505,7 +3506,7 @@ $('#bNew').onclick=()=>openCreate();$('#bNew2').onclick=()=>{G.map=null;setHud(f
 $('#bSpellClose').onclick=hideScreens;$('#bTro').onclick=()=>openTrophees('sTitle');$('#bTro2').onclick=()=>openTrophees('sOver');$('#bTrClose').onclick=()=>show(trRetour);$('#helpSt').innerHTML=statHelpHtml();
 $('#bBack').onclick=()=>show('sTitle');
 $('#bGo').onclick=()=>{G.heroes=DRAFT.map((d,i)=>newHero(d,i));G.bag=[];G.potions=3;G.gold=0;G.q={};G.leaderIdx=0;saveGame(0);showIntro(0)};
-$('#bCont').onclick=()=>{G.garde=null;const f=loadGame();showIntro(f)};
+$('#bCont').onclick=()=>{if(RE.reprend())return;G.garde=null;const f=loadGame();showIntro(f)};
 $('#bRetry').onclick=()=>{const s=G.floor===ETS,f=loadGame();if(s)reessaieLilly();else{G.garde=null;showIntro(f)}};
 for(const b of['#bFini','#bFini2'])$(b).onclick=e=>{const B=e.currentTarget;if(b==='#bFini'&&localStorage.dd_save&&!B.sur){B.sur=1;B.textContent='⚠️ Votre partie en cours sera remplacée. Touchez encore pour confirmer';return}retourFini()};
 if(localStorage.dd_fini)$('#bFini').style.display='';
@@ -3523,30 +3524,64 @@ $('#tSnd').onclick=()=>{SND=!SND;if(!SND)VX.stop();localStorage.dd_snd=SND?'1':'
 const spdLbl=()=>$('#tSpeed').title=`Vitesse d'animation : ${SPEED===1?'normale':SPEED===.5?'rapide':'très rapide'}`;
 $('#tSpeed').onclick=()=>{SPEED=SPEED===1?.5:SPEED===.5?.25:1;localStorage.dd_speed=SPEED;spdLbl();toast('Vitesse : '+(SPEED===1?'normale':SPEED===.5?'rapide':'très rapide'),1200)};spdLbl();
 $('#titleParty').innerHTML=['chevalier','clerc','voleur','sorcier','rodeur'].map((k,i)=>`<img src="${getSpr(k).url}" style="animation-delay:${i*.2}s">`).join('');
-if(localStorage.dd_save){try{const s=JSON.parse(localStorage.dd_save);$('#bCont').style.display='';$('#bCont').textContent=`▶ Continuer (étage ${s.floor+1})`}catch(e){}}
+/* ===================== Reprise en plein étage ===================== */
+/* dd_save = début de l'étage (sert après une défaite) ; dd_etage = l'étage tel qu'il est, enregistré hors combat.
+   Un combat interrompu reprend donc juste avant son début. Toute sauvegarde de dd_save efface dd_etage. */
+const RE=(()=>{const CL='dd_etage';let der='';
+  const plat=g=>{const{t,blk,seen,vis,light,anim,start,rooms,...M}=g.map;return{m:{...M,rooms:rooms.map(({chest,...r})=>r),t:Array.from(t).join(''),vu:Array.from(seen).join(''),b:blk.map((v,i)=>v?i+':'+v:0).filter(Boolean).join(','),dep:rooms.indexOf(start)},
+    mo:g.monsters.filter(m=>!m.dead).map(({def,...m})=>({...m,st:[],rx:m.x,ry:m.y,ph:+(m.ph||0).toFixed(2)})),co:g.chests,es:g.stairs||null,bm:!!g.bossDead}};
+  const vol=o=>{const M={...o.m},n=M.W*M.H;if(!(M.W>5&&M.H>5&&n<20000)||M.t.length!==n||M.vu.length!==n||!M.rooms[M.dep])throw Error('carte');
+    M.t=Uint8Array.from(M.t,Number);M.seen=Uint8Array.from(M.vu,Number);M.vis=new Uint8Array(n);M.light=new Float32Array(n);M.anim=[];M.blk=Array(n).fill(null);for(const c of M.b?M.b.split(','):[]){const[i,v]=c.split(':');if(+i<n)M.blk[+i]=v}M.start=M.rooms[M.dep];delete M.vu;delete M.b;delete M.dep;
+    const ici=e=>Number.isInteger(e.x)&&Number.isInteger(e.y)&&e.x>=0&&e.y>=0&&e.x<M.W&&e.y<M.H;
+    const mo=o.mo.map(m=>{if(!MON[m.key]||!ici(m)||!M.rooms[m.room])throw Error('monstre');return{...m,def:MON[m.key],awake:false}});if(!o.co.every(c=>ici(c)&&(!c.pnj||PNJ[c.pnj]))||o.es&&!ici(o.es))throw Error('coffre');
+    return{map:M,monsters:mo,chests:o.co,stairs:o.es,bossDead:o.bm}};
+  /* le dessin de la carte ajoute des lumières (lave, cristaux) : elles sont déjà dans la sauvegarde */
+  const dessine=()=>{const l=G.map.lights.slice();buildMapCanvas();G.map.lights=l};
+  const peut=()=>G.mode==='explore'&&!G.busy&&!G.over&&G.map&&G.map.etage===G.floor&&G.heroes.length===5&&!G.heroes.some(h=>h.down)&&!G.monsters.some(m=>m.awake&&!m.dead)&&!(G.bossDead&&!G.stairs)&&localStorage.dd_save;
+  const sauve=()=>{try{if(!peut())return false;const s=JSON.parse(etatJeu(G.floor));s.heroes.forEach((h,i)=>{const o=G.heroes[i];h.hp=o.hp;h.x=o.x;h.y=o.y});s.chef=G.leaderIdx;s.stats=G.stats||null;s.uns=G.uns||0;s.e=plat(G);if(G.garde)s.g={...plat(G.garde),pos:G.garde.pos};
+      const t=JSON.stringify(s);if(t!==der||!localStorage[CL]){localStorage[CL]=t;der=t}return true}catch(e){return false}};
+  const efface=()=>{der='';localStorage.removeItem(CL)};
+  const lit=()=>{try{return JSON.parse(localStorage[CL])}catch(e){return null}};
+  /* tout est relu et vérifié avant de toucher à la partie ; en cas de souci, on retombe sur le début de l'étage */
+  const reprend=()=>{const s=lit(),av=localStorage.dd_save;if(!s||!av)return false;let e,g=null;
+    try{if(!FLOORS[s.floor])throw Error('étage');e=vol(s.e);const ok=p=>e.map.t[p.y*e.map.W+p.x]===1;if(!s.heroes.every(h=>h.hp>0&&ok(h)))throw Error('héros');if(s.g){g=vol(s.g);g.pos=s.g.pos}
+      try{localStorage.dd_save=JSON.stringify(s);loadGame()}finally{localStorage.dd_save=av}
+      const base={over:false,mode:'explore',allies:[],moves:0,order:[],turnHero:null,active:null,pending:null,pendingJoin:[],focus:null,busy:false,fx:[],fxq:[],low:[],parts:[],texts:[],says:[],amb:[],dimT:0,hover:null,hoverPath:null,reachRes:null,kev:null,garde:null};
+      if(g){Object.assign(G,base,g,{floor:8});dessine();g.toile=G.mapCanvas}
+      Object.assign(G,base,e,{floor:s.floor,garde:g,leaderIdx:s.chef||0,uns:s.uns||0});if(s.stats)G.stats=s.stats;
+      G.heroes.forEach((h,i)=>{const o=s.heroes[i];h.x=h.rx=o.x;h.y=h.ry=o.y;h.ox=h.oy=0;h.hp=Math.min(o.hp,maxHp(h))});dessine()}
+    catch(x){efface();loadGame();G.garde=null;return false}
+    updateFOV();const L=leader();G.camOff.x=G.camOff.y=0;G.cam.x=L.x*16+8-VW/2;G.cam.y=L.y*16+8-VH/2;$('#log').innerHTML='';hideScreens();VX.prepare();setHud(true);computeReach();refreshUI();banner(FLOORS[G.floor].nom,'La partie reprend où vous l\'aviez laissée');log('💾 Partie reprise en plein étage.','sys');return true};
+  const bouton=()=>{let s=null;try{s=JSON.parse(localStorage.dd_save)}catch(e){}const m=s&&lit(),B=$('#bCont'),R=$('#bDebut');B.style.display=s?'':'none';R.style.display=m?'':'none';R.sur=0;R.textContent='↺ Recommencer l\'étage du début';
+    if(s)B.textContent=m?`▶ Continuer (${m.floor===ETS?'royaume de Lilly':'étage '+(+m.floor+1)}, en cours)`:`▶ Continuer (étage ${+s.floor+1})`};
+  setInterval(sauve,2000);addEventListener('pagehide',sauve);document.addEventListener('visibilitychange',()=>{if(document.hidden)sauve()});
+  return{sauve,efface,reprend,bouton,vol,lit}})();
+$('#bDebut').onclick=e=>{const B=e.currentTarget;if(!B.sur){B.sur=1;B.textContent='⚠️ Ce qui a été fait dans cet étage sera perdu. Touchez encore pour confirmer';return}RE.efface();G.garde=null;showIntro(loadGame())};
+RE.bouton();
 /* ===================== Emmener sa partie ailleurs (lien ou code) ===================== */
 /* Tout est contenu dans le lien, après le # : rien n'est envoyé à un serveur. Le contenu reçu est nettoyé avant d'être utilisé. */
 const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
     un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
     flux=async(u,F)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(F)).arrayBuffer());
-  const net=(v,p=0)=>{if(p>12)throw 0;if(typeof v==='string')return v.slice(0,400).replace(/[<>"`&]/g,'');if(Array.isArray(v))return v.slice(0,500).map(x=>net(x,p+1));
+  const net=(v,p=0)=>{if(p>12)throw 0;if(typeof v==='string')return v.slice(0,20000).replace(/[<>"`&]/g,'');if(Array.isArray(v))return v.slice(0,500).map(x=>net(x,p+1));
     if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v).slice(0,200))if(/^[\w-]{1,40}$/.test(k)&&k!=='__proto__')o[k]=net(v[k],p+1);return o}return v};
   const num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;
   const partieOk=s=>s&&Number.isInteger(s.floor)&&num(s.floor,0,LASTF)&&num(s.potions,0,1e6)&&num(s.gold,0,1e9)&&num(s.uid,0,1e12)&&Array.isArray(s.bag)&&Array.isArray(s.heroes)&&s.heroes.length===5&&s.heroes.every(h=>h&&Object.hasOwn(CLASSES,h.cls)&&typeof h.nom==='string'&&num(h.lvl,1,99)&&num(h.hpMax,1,1e6)&&h.stats&&STATS.every(k=>num(h.stats[k],1,99)));
   const lis=k=>{try{return JSON.parse(localStorage[k])}catch(e){return null}};
-  const code=async()=>{const o={s:lis('dd_save'),f:lis('dd_fini'),t:TROF},u=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await flux(u,new CompressionStream('deflate')))}catch(e){return'b'+b64(u)}};
+  const code=async()=>{const o={s:lis('dd_save'),f:lis('dd_fini'),t:TROF,e:lis('dd_etage')},u=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await flux(u,new CompressionStream('deflate')))}catch(e){return'b'+b64(u)}};
   const lit=async txt=>{const m=/partie=([\w-]+)/.exec(txt)||/([zb][\w-]{60,})/.exec(txt.replace(/\s+/g,''));if(!m||m[1].length>400000)return null;
     try{let u=un64(m[1].slice(1));if(m[1][0]==='z')u=await flux(u,new DecompressionStream('deflate'));if(u.length>2e6)return null;const o=net(JSON.parse(new TextDecoder().decode(u)));
-      const r={s:partieOk(o.s)?o.s:null,f:partieOk(o.f)?o.f:null,t:o.t||{}};return r.s||r.f?r:null}catch(e){return null}};
-  const boutons=()=>{const s=lis('dd_save');$('#bCont').style.display=s?'':'none';if(s)$('#bCont').textContent=`▶ Continuer (étage ${s.floor+1})`;$('#bFini').style.display=localStorage.dd_fini?'':'none'};
+      const r={s:partieOk(o.s)?o.s:null,f:partieOk(o.f)?o.f:null,t:o.t||{},e:null};if(r.s&&partieOk(o.e?{...o.e,floor:Math.min(o.e.floor,LASTF)}:null))try{RE.vol(o.e.e);if(o.e.g)RE.vol(o.e.g);r.e=o.e}catch(x){}return r.s||r.f?r:null}catch(e){return null}};
+  const boutons=()=>{RE.bouton();$('#bFini').style.display=localStorage.dd_fini?'':'none'};
   const pose=r=>{const av=[localStorage.dd_save,localStorage.dd_fini];try{
       if(r.f){localStorage.dd_save=JSON.stringify(r.f);loadGame();localStorage.dd_fini=JSON.stringify(r.f)}
       if(r.s){localStorage.dd_save=JSON.stringify(r.s);loadGame()}else if(av[0])localStorage.dd_save=av[0];else localStorage.removeItem('dd_save');
+      if(r.s){RE.efface();if(r.e)localStorage.dd_etage=JSON.stringify(r.e)}
       for(const k in r.t)if(Object.hasOwn(HONTES,k)&&!TROF[k])TROF[k]=+r.t[k]||1;localStorage.dd_trophees=JSON.stringify(TROF);return true}
     catch(e){['dd_save','dd_fini'].forEach((k,i)=>{if(av[i])localStorage[k]=av[i];else localStorage.removeItem(k)});return false}};
   const fin=()=>{if(/partie=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);boutons();show('sTitle')};
-  const equipe=s=>`<b>${s.heroes.map(h=>h.nom).join(', ')}</b><br>Étage ${s.floor+1} · niveau ${Math.max(...s.heroes.map(h=>h.lvl))} · ${s.gold} or`;
-  const propose=r=>{const s=r.s||r.f,ici=lis('dd_save'),X=$('#trfC');
+  const equipe=s=>`<b>${s.heroes.map(h=>h.nom).join(', ')}</b><br>${s.floor===ETS?'Royaume de Lilly':'Étage '+(s.floor+1)}${s.e?' (en cours)':''} · niveau ${Math.max(...s.heroes.map(h=>h.lvl))} · ${s.gold} or`;
+  const propose=r=>{const s=r.e||r.s||r.f,ici=lis('dd_save'),X=$('#trfC');
     X.innerHTML=`<h2>📥 Une partie vous attend</h2><p style="margin:12px 0">${equipe(s)}</p>${r.s&&ici?`<p style="color:#ffb0a0;margin:12px 0">⚠️ Elle remplacera la partie déjà présente ici (étage ${+ici.floor+1}).</p>`:''}<div class="shB"><button class="btn gold big" id="tfOk">▶ Reprendre cette partie</button><button class="btn" id="tfNon">Annuler</button></div>`;
     show('sTransf');$('#tfNon').onclick=fin;$('#tfOk').onclick=()=>{const ok=pose(r);fin();toast(ok?'✅ Partie récupérée ! Touchez « Continuer ».':'Cette partie est abîmée : rien n\'a été changé.',4000)}};
   const ouvre=async()=>{const X=$('#trfC'),a=localStorage.dd_save||localStorage.dd_fini;let lien='';if(a)lien=JEU_URL+'#partie='+await code();
@@ -3554,16 +3589,16 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
       <h3 style="margin-top:18px">📥 Récupérer une partie</h3><p class="hint">Collez ici le lien reçu.</p><textarea id="tfTxt" rows="2" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;background:#0006;border:2px solid var(--ln);color:var(--tx);font-size:16px;border-radius:4px;padding:6px"></textarea><div class="shB"><button class="btn" id="tfRec">📥 Récupérer</button><button class="btn" id="tfX">Retour</button></div>`;
     show('sTransf');$('#tfX').onclick=fin;$('#tfRec').onclick=async()=>{const r=await lit($('#tfTxt').value);r?propose(r):toast('Ce lien ne contient pas de partie complète. Copiez-le en entier.',3500)};
     if(a){const msg='💾 Ma partie de Donjons & Dés. Ouvre ce lien pour la continuer :';$('#tfEnv').style.display=navigator.share?'':'none';$('#tfEnv').onclick=()=>navigator.share({text:msg+'\n'+lien}).catch(()=>{});$('#tfWa').href='https://wa.me/?text='+encodeURIComponent(msg+'\n'+lien);$('#tfCop').onclick=async()=>toast(await copie(lien)?'📋 Lien copié !':'La copie a échoué. Essayez « Envoyer ».')}};
-  const arrivee=async()=>{if(!/partie=/.test(location.hash))return;if(!$('#sTitle').classList.contains('on')&&!$('#sTransf').classList.contains('on')){toast('📥 Une partie vous attend : rechargez la page à la fin de l\'étage pour la récupérer.',5000);return}
+  const arrivee=async()=>{if(!/partie=/.test(location.hash))return;if(!$('#sTitle').classList.contains('on')&&!$('#sTransf').classList.contains('on')){toast('📥 Une partie vous attend : rechargez la page pour la récupérer. Celle-ci est enregistrée.',5000);return}
     const r=await lit(location.hash);if(r)propose(r);else{fin();toast('Ce lien de partie est incomplet. Renvoyez-le en entier.',4500)}};
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612262059';let majVue='';
+const VER='202612262106';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
-    else{majVue=v;toast("🆕 Nouvelle version du jeu ! Rechargez la page à la fin de l'étage pour en profiter.",7000)}}catch(e){}}
+    else{majVue=v;toast("🆕 Nouvelle version du jeu ! Rechargez la page quand aucun combat n'est en cours : votre partie est gardée.",7000)}}catch(e){}}
 if(VER[0]!=='@')$('#sTitle .box').insertAdjacentHTML('beforeend',`<div style="opacity:.55;font-size:12px;margin-top:12px">Version du ${VER.slice(6,8)}/${VER.slice(4,6)} à ${VER.slice(8,10)} h ${VER.slice(10,12)}</div>`);
 verifMaj();addEventListener('pageshow',e=>{if(e.persisted)verifMaj()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifMaj()});setInterval(()=>{if(!document.hidden)verifMaj()},600000);
 requestAnimationFrame(frame);
