@@ -4763,7 +4763,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612271728';let majVue='';
+const VER='202612271805';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
@@ -4775,7 +4775,7 @@ verifMaj();addEventListener('pageshow',e=>{if(e.persisted)verifMaj()});document.
 const MUS=(()=>{const D=.3,P=56.97,VOL=.35,cache=new Map(),rates={};let on=localStorage.dd_mus!=='0',cur=null,veut=null;
   const vis=id=>{const e=document.getElementById(id);return !!e&&e.classList.contains('on')};
   const choix=()=>{if(!on||!SND||document.hidden)return null;if(vis('sOver'))return $('#ovTitle').textContent==='DÉFAITE'?null:'victoire';if(vis('sTitle')||vis('sCamp')||vis('sCreate')||!['explore','combat'].includes(G.mode))return'accueil';
-    if(G.mode==='combat'&&G.monsters.some(m=>m.boss&&m.awake&&!m.dead))return'boss';return G.floor===ETS?'lilly':G.floor>ETS?{11:'e2',12:'accueil',13:'e5',14:'lilly'}[G.floor]:'e'+(G.floor+1)};
+    if(G.mode==='combat'&&G.monsters.some(m=>m.boss&&m.awake&&!m.dead))return'boss';return G.floor===ETS?'lilly':G.floor>ETS?{11:'e11',12:'e12',13:'e13',14:'lulu'}[G.floor]:'e'+(G.floor+1)};
   const charge=(id,cx)=>{if(cache.has(id)){const b=cache.get(id);cache.delete(id);cache.set(id,b);return b}if(rates[id]>performance.now())return Promise.resolve(null);
     const p=fetch((location.protocol==='file:'?JEU_URL:'')+'musique/'+id+'.mp3?v=e53134ad').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>cx.decodeAudioData(b)).catch(()=>{cache.delete(id);rates[id]=performance.now()+20000;return null});
     cache.set(id,p);while(cache.size>2)cache.delete(cache.keys().next().value);return p};
