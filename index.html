@@ -372,6 +372,7 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Boss :</b> chaque étage a son seigneur. Battez-le pour faire apparaître l'escalier, puis montez dessus pour descendre.</li>
     <li>La partie est sauvegardée toute seule, même en plein étage. Un combat interrompu recommence à son début.</li>
     <li><b>Classes et races :</b> 20 classes (5 tanks, 5 soigneurs, 10 dégâts) et 9 races. Chaque classe et chaque race apporte ses caractéristiques en plus et un petit don rien qu'à elle. Un héros créé avant les races choisit la sienne une seule fois, sur sa fiche.</li>
+    <li><b>Reliques :</b> chaque race a la sienne, un objet rare à partir de l'étage 2. Tout le monde peut la porter, mais un héros de la bonne race en tire un bonus de plus.</li>
     <li><b>Sons :</b> 🎵 coupe seulement la musique, 🔊 coupe tout.</li>
     <li><b>Apparence :</b> 🎨 à la création, sur la fiche d'un héros ou dans « Mes équipes » : couleurs, coiffure, casque ou pas, blason de l'équipe, et titres à gagner.</li>
     <li><b>Mes équipes :</b> à l'accueil, 🛡️ garde jusqu'à trois équipes. Une équipe victorieuse peut repartir du 1er étage en <b>mode Légende</b> avec ses niveaux et son équipement, contre des monstres bien plus forts, ou recommencer une aventure au niveau 1.</li>
@@ -670,7 +671,7 @@ function criDe(e){const L=LOOKS[e.key]||{};return CRIK[e.key]||CRIT[L.t]||(L.ske
 /* --- Nature d'une attaque : l'arme du héros ou le genre du monstre --- */
 function armeSon(e){
   if(e.kind==='hero'){const w=e.equip&&e.equip.arme;if(e.cls==='moine'&&!(w&&/kama/i.test(w.nom)))return'poing';if(!w)return'poing';
-    for(const[r,k]of[[/hache/i,'hache'],[/marteau/i,'marteau'],[/fléau/i,'fleau'],[/masse|sceptre/i,'masse'],[/dague/i,'dague'],[/rapière/i,'rapiere'],[/sabre/i,'sabre'],[/kama/i,'kama'],[/bâton/i,'baton'],[/grimoire/i,'livre'],[/baguette/i,'baguette'],[/épée/i,'epee']])if(r.test(w.nom))return k;
+    for(const[r,k]of[[/hache/i,'hache'],[/marteau/i,'marteau'],[/fléau/i,'fleau'],[/masse|sceptre/i,'masse'],[/coutelas|lame maudite/i,'sabre'],[/totem/i,'baton'],[/cartes|fiole/i,'baguette'],[/dague/i,'dague'],[/rapière/i,'rapiere'],[/sabre/i,'sabre'],[/kama/i,'kama'],[/bâton/i,'baton'],[/grimoire/i,'livre'],[/baguette/i,'baguette'],[/épée/i,'epee']])if(r.test(w.sig?w.base:w.nom))return k;
     return{lourde:'epee',legere:'sabre',sacree:'masse',arcane:'baton',arc:'baton'}[w.cat]||'lame'}
   if(e.key==='desiree'||e.key==='nounours')return'calin';if(e.key==='troll'||e.key==='grokk'||e.key==='tharok')return'marteau';
   return{claw:'griffe',bite:'morsure',dragon:'dragon',ghost:'spectre',smash:'ecrase'}[meleeStyle(e)]||'lame'}
@@ -898,15 +899,15 @@ const VOIES={
 };
 /* ===================== Neuf classes de plus : 5 tanks, 5 soigneurs, 10 dégâts en tout ===================== */
 Object.assign(CLASSES,{
- gardien:{nom:'Gardien runique',role:'tank',atk:'FOR',spell:'CON',hp:16,hd:10,armor:'lourde',weap:['lourde'],start:['lourde','Marteau de guerre'],prim:'CON',desc:'Une montagne couverte de runes. Son marteau fait trembler le sol, ses runes soignent le groupe.'},
- chevnoir:{nom:'Chevalier noir',role:'tank',atk:'FOR',spell:'FOR',hp:14,hd:10,armor:'lourde',weap:['lourde'],start:['lourde','Épée longue'],prim:'FOR',desc:'Il fait peur même à ses amis. Vole la vie de ses ennemis pour rester debout.'},
- chaman:{nom:'Chaman',role:'soin',atk:'SAG',spell:'SAG',hp:11,hd:8,armor:'intermediaire',weap:['sacree'],start:['sacree','Bâton noueux'],prim:'SAG',desc:"Parle aux esprits : eaux qui soignent, totems qui protègent et foudre qui rebondit."},
- alchimiste:{nom:'Alchimiste',role:'soin',atk:'INT',spell:'INT',hp:9,hd:8,armor:'legere',weap:['arcane'],start:['arcane','Grimoire'],prim:'INT',desc:"Soigne à coups de fioles, et fait sauter le reste. L'important est de ne pas confondre."},
+ gardien:{nom:'Gardien runique',role:'tank',atk:'FOR',spell:'CON',hp:16,hd:10,armor:'lourde',weap:['lourde'],start:['lourde','Marteau runique'],prim:'CON',desc:'Une montagne couverte de runes. Son marteau fait trembler le sol, ses runes soignent le groupe.'},
+ chevnoir:{nom:'Chevalier noir',role:'tank',atk:'FOR',spell:'FOR',hp:14,hd:10,armor:'lourde',weap:['lourde'],start:['lourde','Lame maudite'],prim:'FOR',desc:'Il fait peur même à ses amis. Vole la vie de ses ennemis pour rester debout.'},
+ chaman:{nom:'Chaman',role:'soin',atk:'SAG',spell:'SAG',hp:11,hd:8,armor:'intermediaire',weap:['sacree'],start:['sacree','Totem'],prim:'SAG',desc:"Parle aux esprits : eaux qui soignent, totems qui protègent et foudre qui rebondit."},
+ alchimiste:{nom:'Alchimiste',role:'soin',atk:'INT',spell:'INT',hp:9,hd:8,armor:'legere',weap:['arcane'],start:['arcane','Fiole'],prim:'INT',desc:"Soigne à coups de fioles, et fait sauter le reste. L'important est de ne pas confondre."},
  samourai:{nom:'Samouraï',role:'dps',atk:'FOR',spell:'FOR',hp:11,hd:8,armor:'intermediaire',weap:['lourde'],start:['lourde','Katana'],prim:'FOR',desc:'Un seul coup, mais le bon. Sabre, honneur et critiques fréquents.'},
- artificier:{nom:'Artificier',role:'dps',atk:'DEX',spell:'DEX',hp:9,hd:8,armor:'legere',weap:['arc'],start:['arc','Arbalète'],prim:'DEX',desc:"Bombes, arbalète et gadgets. Il lui manque un sourcil, c'est bon signe."},
- dompteur:{nom:'Dompteur',role:'dps',atk:'DEX',spell:'SAG',hp:10,hd:8,armor:'legere',weap:['arc','legere'],start:['arc','Arc court'],prim:'DEX',desc:'Combat avec un loup fidèle, un faucon, et toute la ménagerie quand il est fâché.'},
- pirate:{nom:'Pirate',role:'dps',atk:'DEX',spell:'DEX',hp:10,hd:8,armor:'legere',weap:['legere'],start:['legere','Sabre court'],prim:'DEX',desc:"Sabre d'une main, pistolet de l'autre. Attire l'or comme personne."},
- illusionniste:{nom:'Illusionniste',role:'dps',atk:'INT',spell:'INT',hp:8,hd:6,armor:'tissu',weap:['arcane'],start:['arcane','Baguette'],prim:'INT',desc:'Un double qui se bat à sa place, des cauchemars et des couleurs qui font mal.'}
+ artificier:{nom:'Artificier',role:'dps',atk:'DEX',spell:'DEX',hp:9,hd:8,armor:'legere',weap:['arc'],start:['arc','Arbalète à poudre'],prim:'DEX',desc:"Bombes, arbalète et gadgets. Il lui manque un sourcil, c'est bon signe."},
+ dompteur:{nom:'Dompteur',role:'dps',atk:'DEX',spell:'SAG',hp:10,hd:8,armor:'legere',weap:['arc','legere'],start:['arc','Arc de chasse'],prim:'DEX',desc:'Combat avec un loup fidèle, un faucon, et toute la ménagerie quand il est fâché.'},
+ pirate:{nom:'Pirate',role:'dps',atk:'DEX',spell:'DEX',hp:10,hd:8,armor:'legere',weap:['legere'],start:['legere','Coutelas'],prim:'DEX',desc:"Sabre d'une main, pistolet de l'autre. Attire l'or comme personne."},
+ illusionniste:{nom:'Illusionniste',role:'dps',atk:'INT',spell:'INT',hp:8,hd:6,armor:'tissu',weap:['arcane'],start:['arcane','Jeu de cartes'],prim:'INT',desc:'Un double qui se bat à sa place, des cauchemars et des couleurs qui font mal.'}
 });
 /* don de chaque classe : deux caractéristiques et un petit talent rien qu'à elle */
 const DONS={paladin:[{FOR:1,SAG:1},{soin:1},'Mains bénies'],barbare:[{FOR:1,CON:1},{hpn:1},'Force de la nature'],chevalier:[{CON:1,FOR:1},{ca:1},'Maître du bouclier'],gardien:[{CON:1,FOR:1},{hp:6,soin:1},'Runes de vie'],chevnoir:[{FOR:1,CON:1},{dmg:1},'Lame maudite'],
@@ -1180,11 +1181,11 @@ const LASTF=9; /* dernier étage officiel : l'étage secret vient après dans la
 
 /* ===================== Objets ===================== */
 const RAR=[{n:'Commun'},{n:'Peu commun'},{n:'Rare'},{n:'Épique'},{n:'Légendaire'}];
-const WEAP={lourde:[['Épée longue','1d8'],['Hache de guerre','1d10'],['Marteau de guerre','1d10'],['Espadon','2d6'],['Katana','1d10']],
- legere:[['Rapière','1d6'],['Sabre court','1d6'],['Kama','1d6'],['Dague','1d4']],
- arcane:[['Baguette','1d8'],['Grimoire','1d8'],['Bâton runique','1d8'],['Orbe','1d10']],
- sacree:[['Masse','1d6'],['Bâton noueux','1d6'],['Sceptre','1d8'],['Fléau','1d8']],
- arc:[['Arc court','1d6'],['Arc long','1d8'],['Arbalète','1d10']]};
+const WEAP={lourde:[['Épée longue','1d8'],['Hache de guerre','1d10'],['Marteau de guerre','1d10'],['Espadon','2d6'],['Katana','1d10'],['Marteau runique','1d10','gardien'],['Lame maudite','1d8','chevnoir']],
+ legere:[['Rapière','1d6'],['Sabre court','1d6'],['Kama','1d6'],['Dague','1d4'],['Coutelas','1d6','pirate']],
+ arcane:[['Baguette','1d8'],['Grimoire','1d8'],['Bâton runique','1d8'],['Orbe','1d10'],['Fiole','1d8','alchimiste'],['Jeu de cartes','1d8','illusionniste']],
+ sacree:[['Masse','1d6'],['Bâton noueux','1d6'],['Sceptre','1d8'],['Fléau','1d8'],['Totem','1d6','chaman']],
+ arc:[['Arc court','1d6'],['Arc long','1d8'],['Arbalète','1d10'],['Arbalète à poudre','1d10','artificier'],['Arc de chasse','1d6','dompteur']]};
 const CATN={lourde:'arme lourde',legere:'arme légère',arcane:'focaliseur arcanique',sacree:'arme sacrée',arc:'arme à distance'};
 const ARMN={tissu:['Robe','Tunique brodée'],legere:['Armure de cuir','Cuir clouté'],intermediaire:['Cotte de mailles',"Armure d'écailles"],lourde:['Armure de plates','Harnois']};
 const ARMCN={tissu:'tissu',legere:'légère',intermediaire:'intermédiaire',lourde:'lourde'};
@@ -1210,10 +1211,42 @@ function makeSetItem(cls,slot,fl){const C=CLASSES[cls],S=SETS[cls];const it=make
 function keysFor(h,it){if(it.slot!=='anneau')return[it.slot];const e=['anneau1','anneau2'].find(k=>!h.equip[k]);return e?[e]:['anneau1','anneau2']}
 function migrateEquip(e){e={...e};if('anneau' in e){if(!e.anneau1)e.anneau1=e.anneau;delete e.anneau}for(const k of SLOTS)if(!(k in e))e[k]=null;return e}
 const FXN={vampire:'Vol de vie : soigne 25 % des dégâts infligés',crit:'Critique sur 18-20',feu:'+1d6 dégâts de feu'};
-function icoOf(it){if(it.drole)return DROLE[it.drole].i;if(it.slot==='arme')return{lourde:'⚔️',legere:'🗡️',arcane:'🪄',sacree:'🔱',arc:'🏹'}[it.cat];return{armure:'🥋',tete:'⛑️',bras:'🧤',jambes:'👢',anneau:'💍',amulette:'📿'}[it.slot]}
+/* Légendaires de classe : [catégorie, arme, nom, effet, petite phrase] */
+const SIG={gardien:['lourde','Marteau runique','Boum-le-Grave','feu','Les runes disent : « Poser délicatement. » Personne ne les a jamais lues.'],
+ chevnoir:['lourde','Lame maudite','La Lame Qui Soupire','vampire','Elle soupire à chaque coup. Pas de douleur : de lassitude.'],
+ chaman:['sacree','Totem','Totem de la Grand-Tante','vampire','Elle veille sur vous, et elle trouve que vous ne mangez pas assez.'],
+ alchimiste:['arcane','Fiole','La Fiole à Ne Pas Secouer','feu','Le mode d\'emploi tient en cinq mots. Ils sont dans le nom.'],
+ samourai:['lourde','Katana','Katana du Dernier Mot','crit','Avec lui, vous avez toujours raison à la fin.'],
+ artificier:['arc','Arbalète à poudre','Grosse Bertille','feu','Recule de deux pas quand elle tire. Vous aussi.'],
+ dompteur:['arc','Arc de chasse','Arc du Vieux Loup','crit','Sent le chien mouillé par temps de pluie.'],
+ pirate:['legere','Coutelas','Le Sabre du Capitaine Sans-Dents','crit','Il a perdu ses dents, mais jamais son sabre. Enfin, si.'],
+ illusionniste:['arcane','Jeu de cartes','Le Cinquième As','crit','Ne demandez pas d\'où il sort. Surtout pas à la table de jeu.']};
+/* Reliques de race : tout le monde peut les porter, la bonne race reçoit r en plus */
+const REL={humain:{nom:'Médaille du Meilleur Partout',i:'🏅',s:{FOR:1,DEX:1,CON:1,INT:1,SAG:1},r:{hit:1,hp:6},d:'Il se l\'est décernée lui-même.'},
+ elfe:{nom:'Miroir de poche elfique',i:'🪞',s:{DEX:2},r:{hit:1,dmg:1},d:'Il répond toujours « oui, c\'est vous ».'},
+ nain:{nom:'Petite hache des ancêtres',i:'🪓',s:{CON:2},r:{hp:12},d:'Petite, oui. Mais on ne le dit pas devant elle.'},
+ halfelin:{nom:'Trèfle à cinq feuilles',i:'🍀',s:{DEX:2},r:{ca:1},d:'Il y en avait six. Quelqu\'un avait faim.'},
+ orque:{nom:'Dent de lait de Grand-Père',i:'🦷',s:{FOR:2},r:{dmg:1,hp:6},d:'Quarante centimètres. La petite souris a démissionné.'},
+ gnome:{nom:'Loupe à tout comprendre',i:'🔍',s:{INT:2},r:{dmg:1,hp:6},d:'On comprend tout, sauf où on a posé la loupe.'},
+ drakeide:{nom:'Écaille de Mamie Dragon',i:'🐉',s:{FOR:2},ca:1,r:{ca:1},d:'Encore tiède. Elle sent un peu les biscuits.'},
+ felin:{nom:'Clochette Qui Ne Sonne Pas',i:'🔔',s:{DEX:2},r:{hit:1,dmg:1},d:'Négociée après trois semaines de grève du ronron.'},
+ fee:{nom:"Bocal de poussière d'étoiles",i:'✨',s:{SAG:2},soin:1,r:{soin:2,hp:6},d:'Ne pas ouvrir près d\'un ventilateur. Ça part au bout de dix ans.'}};
+const relDe=it=>it&&typeof it.relique==='string'&&Object.hasOwn(REL,it.relique)?REL[it.relique]:null;
+const relOk=(h,it)=>!!relDe(it)&&h.race===it.relique;
+/* l'objet tel que ce héros le ressent, pour comparer les objets entre eux */
+const pourLui=(h,it)=>{if(!relOk(h,it))return it;const o={...it},r=relDe(it).r;for(const k in r)o[k]=(o[k]||0)+r[k];return o};
+const relBonus=h=>h.kind==='hero'&&h.equip&&relOk(h,h.equip.amulette)?[relDe(h.equip.amulette).r]:[];
+const tousObjets=()=>[...(G.bag||[]),...(G.shop||[]),...(G.heroes||[]).flatMap(h=>Object.values(h.equip))].filter(Boolean);
+let relVu='';
+function makeRelique(fl,race){const a=new Set(tousObjets().map(i=>i.relique)),L=Object.keys(REL).filter(k=>k!==relVu&&!a.has(k)),E=L.filter(k=>G.heroes.some(h=>h.race===k));
+  const k=race||(E.length&&rand(100)<75?rnd(E):L.length?rnd(L):null);if(!k)return null;relVu=k;
+  const R=REL[k],it=makeItem('amulette',fl,3),p=it.lvl+2;it.base='Relique';it.nom=R.nom;it.relique=k;it.stats={...R.s};
+  it.hp=R.soin||R.ca?0:k==='humain'?2+p*2:4+p*3;it.soin=R.soin?1+Math.floor(p*.7):0;it.ca=R.ca?1+Math.floor(p/3):0;return it}
+const ICOB={'Fiole':'⚗️','Jeu de cartes':'🃏','Totem':'🗿','Marteau runique':'🔨','Arbalète à poudre':'💥'};
+function icoOf(it){if(it.drole)return DROLE[it.drole].i;if(relDe(it))return relDe(it).i;if(it.slot==='arme'&&ICOB[it.base])return ICOB[it.base];if(it.slot==='arme')return{lourde:'⚔️',legere:'🗡️',arcane:'🪄',sacree:'🔱',arc:'🏹'}[it.cat];return{armure:'🥋',tete:'⛑️',bras:'🧤',jambes:'👢',anneau:'💍',amulette:'📿'}[it.slot]}
 function makeItem(slot,fl,rar,cat,base){if(G.q&&G.q.leg)fl=Math.max(fl,etq());
   const p=fl+rar,it={id:++UID,slot,rar,lvl:fl+1,stats:{},hit:0,dmg:0,ca:0,hp:0,soin:0};
-  if(slot==='arme'){cat=cat||rnd(Object.keys(WEAP));const b=(base&&WEAP[cat].find(w=>w[0]===base))||rnd(WEAP[cat]);it.cat=cat;it.dice=b[1];it.base=b[0];it.hit=Math.floor(p*.6);it.dmg=Math.floor(p*.8);if(rar>=2)it.stats[{lourde:'FOR',legere:'DEX',arcane:'INT',sacree:'SAG',arc:'DEX'}[cat]]=rar-1}
+  if(slot==='arme'){cat=cat||rnd(Object.keys(WEAP));const b=(base&&WEAP[cat].find(w=>w[0]===base))||rnd(WEAP[cat].filter(w=>!w[2]||(G.heroes||[]).some(h=>h.cls===w[2])));it.cat=cat;it.dice=b[1];it.base=b[0];it.hit=Math.floor(p*.6);it.dmg=Math.floor(p*.8);if(rar>=2)it.stats[{lourde:'FOR',legere:'DEX',arcane:'INT',sacree:'SAG',arc:'DEX'}[cat]]=rar-1}
   else if(slot==='armure'){cat=cat||rnd(ARMORD);it.cat=cat;it.base=base||rnd(ARMN[cat]);it.ca=ARMCA[cat]+Math.floor(p*.5);if(rar>=1)it.hp=rar*2+fl*2;if(rar>=3)it.stats.CON=rar-2}
   else if(slot==='tete'||slot==='bras'||slot==='jambes'){cat=cat||rnd(ARMORD);it.cat=cat;it.base=base||rnd(PIECEN[slot][cat]);it.ca=PIECECA[cat]+Math.floor(p*.2);
     if(slot==='tete'){if(rar>=1)it.hp=rar+fl;if(rar>=2)it.stats[rnd(STATS)]=rar-1}
@@ -1221,7 +1254,7 @@ function makeItem(slot,fl,rar,cat,base){if(G.q&&G.q.leg)fl=Math.max(fl,etq());
     else{if(rar>=1)it.hp=rar*2+fl;if(rar>=2)it.stats.DEX=1}}
   else if(slot==='anneau'){it.base='Anneau';it.stats[rnd(STATS)]=1+Math.floor(rar*.75)+(fl>=3?1:0);if(rar>=2)it.hit=Math.floor(rar/2)}
   else{it.base='Amulette';const t=rand(3);if(t===0)it.hp=4+p*3;else if(t===1)it.soin=1+Math.floor(p*.7);else it.ca=1+Math.floor(p/3);if(rar>=2)it.stats[rnd(STATS)]=1+Math.floor(rar/2)}
-  if(rar===4){it.nom=rnd(LEG[slot==='arme'?cat:slot]);if(slot==='arme')it.fx=rnd(['vampire','crit','feu']);else if(ARMSLOTS.includes(slot))it.ca+=1;else it.hp+=6}
+  if(rar===4){it.nom=rnd(LEG[slot==='arme'?cat:slot]);if(slot==='arme'){it.fx=rnd(['vampire','crit','feu']);const a=new Set(tousObjets().map(i=>i.sig)),L=Object.keys(SIG).filter(k=>SIG[k][0]===cat&&!a.has(k)&&(G.heroes||[]).some(h=>h.cls===k));if(!base&&L.length&&rand(2)){const k=rnd(L),s=SIG[k];it.sig=k;it.base=s[1];it.dice=WEAP[cat].find(w=>w[0]===s[1])[1];it.nom=s[2];it.fx=s[3]}}else if(ARMSLOTS.includes(slot))it.ca+=1;else it.hp+=6}
   else it.nom=it.base+(rar>=1?' '+rnd(SUFFIX):'');
   return it;
 }
@@ -1229,6 +1262,7 @@ function rollRarity(fl,min=0){const r=rand(100)+Math.min(fl,4)*5+Math.max(0,fl-4
 function partyCat(slot){if(!G.heroes.length||!(slot==='arme'||ARMSLOTS.includes(slot)))return null;const C=CLASSES[rnd(G.heroes).cls];return slot==='arme'?rnd(C.weap):C.armor}
 function randomLoot(fl,min=0){if(G.q&&G.q.leg)fl=Math.max(fl,etq());
   if(G.heroes.length&&rand(100)<5+Math.min(fl,6)*2)return makeSetItem(rnd(G.heroes).cls,rnd(ARMSLOTS),fl);
+  if(G.heroes.length&&fl>=1&&min<4&&rand(100)<3){const R=makeRelique(fl);if(R)return R}
   const rar=rollRarity(fl,min),r=rand(100),slot=r<28?'arme':r<46?'armure':r<56?'tete':r<66?'bras':r<76?'jambes':r<90?'anneau':'amulette';
   return makeItem(slot,fl,rar,partyCat(slot));
 }
@@ -1244,6 +1278,8 @@ function itemLines(it){
   for(const k in it.stats)L.push(`${sgn(it.stats[k])} ${STN[k]}`);
   if(it.hp)L.push(`+${it.hp} PV max`);if(it.soin)L.push(`+${it.soin} aux soins`);
   if(it.fx)L.push('★ '+FXN[it.fx]);if(it.drole)L.push('<i style="color:#ffe9a8">'+DROLE[it.drole].d+'</i>');
+  if(it.sig&&Object.hasOwn(SIG,it.sig))L.push('<i style="color:#ffe9a8">'+SIG[it.sig][4]+'</i>');
+  {const R=relDe(it);if(R){const H=(G.heroes||[]).filter(h=>h.race===it.relique);L.push(`<span style="color:${H.length?'#9fc59a':'#b8a98a'}">${RACES[it.relique].ico} Relique de race. Portée par un héros ${RACES[it.relique].nom}, en plus : ${bonusTxt(R.r)}${H.length?' ('+H.map(h=>h.nom).join(', ')+')':''}</span>`,'<i style="color:#ffe9a8">'+R.d+'</i>')}}
   if(!it.set&&(it.slot==='arme'||ARMSLOTS.includes(it.slot))){const ok=Object.keys(CLASSES).filter(k=>canEquip({cls:k},it));const team=(G.heroes||[]).some(h=>canEquip(h,it));L.push(`<span style="color:${team?'#9fc59a':'#e07a6a'}">Équipable par : ${(ok.length>7?[...new Set((G.heroes||[]).map(h=>h.cls).filter(k=>ok.includes(k)))]:ok).map(k=>CLASSES[k].nom).join(', ')}${ok.length>7?(team?' et ':'')+(ok.length-new Set((G.heroes||[]).map(h=>h.cls).filter(k=>ok.includes(k))).size)+' autres classes':''}${team?'':' — aucun héros de votre équipe'}</span>`)}
   if(it.set){const S=SETS[it.set];L.push(`<span class="setc">◆ Ensemble « ${S.nom} » (${CLASSES[it.set].nom} uniquement) — 2 pièces : ${bonusTxt(setBonus(it.set,2))} · 4 pièces : ${bonusTxt(setBonus(it.set,4))}</span>`)}
   return L;
@@ -1868,7 +1904,7 @@ const monsterAt=(x,y)=>G.monsters.find(m=>!m.dead&&m.x===x&&m.y===y)||null;
 const friendAt=(x,y)=>G.heroes.find(h=>h.x===x&&h.y===y)||G.allies.find(a=>!a.dead&&a.x===x&&a.y===y)||null;
 const chestAt=(x,y)=>G.chests.find(c=>c.x===x&&c.y===y)||null;
 function leader(){const l=G.heroes[G.leaderIdx];if(l&&!l.down)return l;return G.heroes.find(h=>!h.down)}
-const items=h=>Object.values(h.equip).filter(Boolean).concat(setBonusObjs(h),dons(h));
+const items=h=>Object.values(h.equip).filter(Boolean).concat(setBonusObjs(h),dons(h),relBonus(h));
 const isum=(h,k)=>items(h).reduce((s,i)=>s+(i.drole&&trempe(i,k)?0:i[k]||0),0);
 const statOf=(h,k)=>h.stats[k]+items(h).reduce((s,i)=>s+((i.stats&&i.stats[k])||0),0);
 const maxHp=h=>h.kind==='hero'?h.hpMax+isum(h,'hp')+(a_(h,'t0')?h.lvl:0):h.hpMax;
@@ -1973,7 +2009,7 @@ function renderGaston(msg){VX.ecran(gastC.ok?'avait jamais trouvé':msg||'Halte-
     <div class="gastb">${c.ord.map(i=>`<button class="btn" data-g="${i}" ${c.bad.includes(i)?'disabled':''}>${GAST.r[i][0]}</button>`).join('')}<button class="btn red" id="gNo">Laisser Gaston cuver</button></div>`;
   $('#gNo').onclick=closeGaston;document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;if(GAST.r[i][1]===1){c.ok=1;sfx.win();renderGaston('')}else{c.bad.push(i);if(c.bad.length>=4)honte('gaston');sfx.bourde();renderGaston(GAST.r[i][1])}})}
 function closeGaston(){hideScreens();refreshUI()}
-function itScore(h,it){if(!it)return-1;const C=CLASSES[h.cls];let v=it.ca*3+it.hit*3+it.dmg*3+it.hp*.5+it.soin*(C.role==='soin'?3:0);for(const k in it.stats)v+=it.stats[k]*(k===C.prim||k===C.atk?2.5:k==='CON'?2:.5);if(it.slot==='arme')v+=dAvg(it.dice)*1.5+(it.fx?4:0)+((h.cls==='rodeur'||h.cls==='dompteur')&&it.cat==='arc'?12:0);return v}
+function itScore(h,it){if(!it)return-1;it=pourLui(h,it);const C=CLASSES[h.cls];let v=it.ca*3+it.hit*3+it.dmg*3+it.hp*.5+it.soin*(C.role==='soin'?3:0);for(const k in it.stats)v+=it.stats[k]*(k===C.prim||k===C.atk?2.5:k==='CON'?2:.5);if(it.slot==='arme')v+=dAvg(it.dice)*1.5+(it.fx?4:0)+((h.cls==='rodeur'||h.cls==='dompteur')&&it.cat==='arc'?12:0);return v}
 /* rattrapage : même niveau, même équipement et même bourse qu'une équipe arrivée à pied */
 function gastonBoost(){const neuf=new Set();if(G.q&&G.q.leg)return neuf;
   for(const h of G.heroes){h.down=false;h.st=[];h.cds={};h.xp=Math.max(h.xp||0,GAST.xp);while(h.lvl<LVMAX&&h.xp>=XPN[h.lvl+1])levelUp(h)}
@@ -3841,7 +3877,7 @@ let shopSel=null;
 function genShop(){const fl=Math.min(G.floor+1,LASTF);G.shop=[];for(let i=0;i<6;i++){const it=i===0&&G.heroes.length&&rand(100)<40?makeSetItem(rnd(G.heroes).cls,rnd(ARMSLOTS),fl):randomLoot(fl,1);it.price=itemPrice(it);G.shop.push(it)}G.savOk=0;if(rand(100)<60&&![...G.bag,...G.heroes.flatMap(h=>Object.values(h.equip))].some(i=>i&&i.drole==='bottes')){const it=makeDrole('bottes',fl);it.price=Math.round(itemPrice(it)*1.5);G.shop.push(it)}G.shop.sort((a,b)=>a.rar-b.rar)}
 function openShop(){shopSel=null;renderShop();show('sShop')}
 /* Vente rapide : un objet est inutile si aucun héros ne peut le porter, ou si chacun porte déjà au moins aussi bien */
-function valeurPour(h,it){if(!it)return-1;const C=CLASSES[h.cls],soin=C.role==='soin',tank=C.role==='tank';
+function valeurPour(h,it){if(!it)return-1;it=pourLui(h,it);const C=CLASSES[h.cls],soin=C.role==='soin',tank=C.role==='tank';
   let v=(it.ca||0)*(tank?2:1.5)+(it.hp||0)*(tank?.35:.25)+(it.dmg||0)*1.3+(it.hit||0)*1.3+(it.soin||0)*(soin?1.6:.2)+(it.fx?4:0);
   if(it.slot==='arme')v+=dAvg(it.dice)*1.3;
   for(const k in it.stats||{})v+=it.stats[k]*(k===C.prim?2:k==='CON'?1.2:k==='DEX'?1:.3);
@@ -3853,6 +3889,7 @@ function trieSac(){const P=[],R=new Map(),pris=new Map();
     if(it.drole){R.set(it.id,{t:'Objet amusant, à garder ?'});return false}
     if(!H.length){R.set(it.id,{x:1,t:'Personne ne peut le porter'});return false}
     if(it.set&&P.some(p=>p.s===it.slot&&H.includes(p.h)&&!(p.it&&p.it.set===it.set&&p.v>=valeurPour(p.h,it)+4))){R.set(it.id,{t:"Pièce d'ensemble pour "+H[0].nom});return false}
+    {const h=relDe(it)&&H.find(h=>relOk(h,it));if(h){R.set(it.id,{t:'Relique pour '+h.nom});return false}}
     if(it.rar===4){R.set(it.id,{t:'Légendaire, à garder ?'});return false}
     return true});
   for(;;){let b=null;for(const p of P)for(const it of L)if(it.slot===p.s&&!pris.has(it)&&canEquip(p.h,it)){const g=valeurPour(p.h,it)-p.v;if(g>.01&&(!b||g>b.g))b={g,p,it}}
@@ -4219,7 +4256,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612271501';let majVue='';
+const VER='202612271518';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
