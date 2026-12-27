@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000000">
-<title>Donjons & Dés — Les Profondeurs d'Ombreval</title>
+<title>Dice & Donjon — Les Profondeurs d'Ombreval</title>
 <style>
 :root{--pn:#1a1524;--pn2:#251e33;--ln:#3d3352;--tx:#efe6d2;--mut:#a89cb8;--gold:#f2c14e;--red:#e0524a;--grn:#5fd35f}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -119,7 +119,7 @@ h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 
 .crb{display:grid;grid-template-columns:260px 1fr;gap:14px}
 .clist{display:flex;flex-direction:column;gap:6px}
 .cc{display:flex;gap:8px;align-items:center;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;padding:6px;cursor:pointer}
-.cc.on{border-color:var(--gold)}
+.cc.on{border-color:var(--gold)}.don{font-size:13px;line-height:1.4;margin:4px 0}.st .bo{font-size:10px;color:#9fc59a}.races .btn{padding:7px 9px}
 .cc img{width:36px;height:40px;image-rendering:auto}
 .cc small{display:block;color:var(--mut);font-size:11px}
 .det{background:#0004;border:2px solid var(--ln);border-radius:6px;padding:12px}
@@ -247,7 +247,7 @@ table.kv td:first-child{color:var(--mut)}
 
 <!-- Titre -->
 <section class="screen on" id="sTitle"><div class="box center" style="max-width:760px">
-  <h1 class="title">DONJONS<br>& DÉS</h1>
+  <h1 class="title">DICE<br>& DONJON</h1>
   <div class="sub">LES PROFONDEURS D'OMBREVAL</div>
   <div class="tparty" id="titleParty"></div>
   <p class="hint" style="margin-bottom:16px">Cinq héros. Dix étages. Dix seigneurs à abattre. Que les dés vous soient favorables.</p>
@@ -305,7 +305,7 @@ table.kv td:first-child{color:var(--mut)}
 <section class="screen" id="sPartage"><div class="box center" style="max-width:520px">
   <h2>📤 Partager ma victoire</h2>
   <img id="shImg" alt="Carte de victoire" style="width:min(100%,46vh);border-radius:8px;border:2px solid var(--gold)">
-  <div class="shB"><button class="btn gold" id="bShMsg">📤 Envoyer le message</button><a class="btn gold" id="bShWa" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn" id="bShImg" download="ma-victoire-donjons-et-des.png">💾 Enregistrer l'image</a><button class="btn" id="bShCop">📋 Copier le message</button></div>
+  <div class="shB"><button class="btn gold" id="bShMsg">📤 Envoyer le message</button><a class="btn gold" id="bShWa" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn" id="bShImg" download="ma-victoire-dice-et-donjon.png">💾 Enregistrer l'image</a><button class="btn" id="bShCop">📋 Copier le message</button></div>
   <button class="btn" id="bShX">Retour</button>
 </div></section>
 
@@ -369,6 +369,7 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Marchand :</b> au campement, entre deux étages, le marchand 🛒 propose des objets de meilleure qualité et des potions. Son étal change à chaque camp.</li>
     <li><b>Boss :</b> chaque étage a son seigneur. Battez-le pour faire apparaître l'escalier, puis montez dessus pour descendre.</li>
     <li>La partie est sauvegardée toute seule, même en plein étage. Un combat interrompu recommence à son début.</li>
+    <li><b>Classes et races :</b> 20 classes (5 tanks, 5 soigneurs, 10 dégâts) et 9 races. Chaque classe et chaque race apporte ses caractéristiques en plus et un petit don rien qu'à elle. Un héros créé avant les races choisit la sienne une seule fois, sur sa fiche.</li>
     <li><b>Apparence :</b> 🎨 à la création, sur la fiche d'un héros ou dans « Mes équipes » : couleurs, coiffure, casque ou pas, blason de l'équipe, et titres à gagner.</li>
     <li><b>Mes équipes :</b> à l'accueil, 🛡️ garde jusqu'à trois équipes. Une équipe victorieuse peut repartir du 1er étage en <b>mode Légende</b> avec ses niveaux et son équipement, contre des monstres bien plus forts, ou recommencer une aventure au niveau 1.</li>
     <li><b>Sur téléphone :</b> touchez une case pour agir, glissez un doigt pour déplacer la vue (🎯 pour recentrer), pincez avec deux doigts ou utilisez ➕ ➖ pour zoomer, <b>appui long</b> sur une case pour voir les infos d'un monstre ou d'un héros, bouton <b>✖ Annuler</b> pour annuler une compétence.</li>
@@ -828,7 +829,7 @@ const SK={
 const XPN={2:90,3:200,4:400,5:650,6:950,7:1300,8:1750,9:2250,10:2800,11:3500,12:4300,13:5600,14:7200,15:9000,16:11100,17:13500,18:16300,19:19500,20:23000,21:27000,22:31500,23:36500,24:42000,25:48000,26:54500,27:61500,28:69000,29:77000,30:85500},LVMAX=30;
 /* compétences apprises, dans l'ordre où elles l'ont été */
 const heroSk=h=>(h.arbre||[]).filter(n=>/^[abc][012]$/.test(n)).map(n=>skNoeud(h.cls,n));
-const STAID={FOR:['💪','frapper plus fort et plus juste avec les armes lourdes (épée, hache, marteau).'],DEX:['🏹','viser et frapper avec les arcs et les armes légères, esquiver les coups et jouer plus tôt en combat.'],CON:['❤️','avoir plus de points de vie, au départ puis à chaque niveau.'],INT:['🔮','rendre plus puissants les sorts du sorcier et du nécromancien.'],SAG:['✨','soigner davantage et renforcer la magie du clerc, du druide, du barde et du paladin.']};
+const STAID={FOR:['💪','frapper plus fort et plus juste avec les armes lourdes (épée, hache, marteau).'],DEX:['🏹','viser et frapper avec les arcs et les armes légères, esquiver les coups et jouer plus tôt en combat.'],CON:['❤️','avoir plus de points de vie, au départ puis à chaque niveau, et renforcer les runes du gardien.'],INT:['🔮','rendre plus puissants les sorts du sorcier, du nécromancien et de l\'illusionniste, et les soins de l\'alchimiste.'],SAG:['✨','soigner davantage et renforcer la magie du clerc, du druide, du barde, du chaman et du paladin.']};
 function statHelpHtml(C){return `<div class="sthelp"><div><b>À quoi servent les caractéristiques ?</b></div>${STATS.map(k=>`<div>${STAID[k][0]} <b>${STN[k]}</b> : ${STAID[k][1]}${C&&(C.prim===k||C.atk===k||C.spell===k)?' <span class="ok">★ utile ici</span>':''}</div>`).join('')}<div class="hint">Le petit chiffre doré (+2, −1…) est le bonus ajouté aux jets de dés : 10 ou 11 donne +0, puis +1 tous les 2 points.</div></div>`}
 const SK_NOW=['self','aroundSelf','allAllies','summon'];
 function skHow(sk){const c=sk.range===1?'au contact':'à '+sk.range+' cases ou moins';switch(sk.type){case'basic':case'enemy':return'👆 Touchez un ennemi '+c+'.';case'multi':return'👆 Touchez un ennemi '+c+', les autres cibles sont choisies toutes seules.';case'chain':return'👆 Touchez un ennemi '+c+', le sort rebondit ensuite.';case'dash':return'👆 Touchez un ennemi '+c+', le héros se jette dessus.';case'area':return'👆 Touchez la case à viser, '+c+'.';case'ally':return sk.range===1?'👆 Touchez un allié au contact, ou vous-même.':'👆 Touchez un allié '+c+', ou vous-même.';case'aroundSelf':return'⭕ Agit tout autour du héros, sans cible à choisir.';case'allAllies':return"👥 Agit sur l'équipe, sans cible à choisir.";case'summon':return'🐾 Fait apparaître un allié, sans cible à choisir.';case'self':return'🧍 Agit sur le héros lui-même.'}return''}
@@ -892,6 +893,92 @@ const VOIES={
  rodeur:[['Volée','🏹','multiple','pluie','delugeFleches'],['Tireur','🎯','precis','perforante','tirMortel'],['Traque','🐾','marque','entrave','flecheFeu']],
  moine:[['Poing','👊','deluge','centPoings','millePoings'],['Chi','✋','paume','vagueChi','vibratoire'],['Vent','💨','bond','tournoyant','cyclone']]
 };
+/* ===================== Neuf classes de plus : 5 tanks, 5 soigneurs, 10 dégâts en tout ===================== */
+Object.assign(CLASSES,{
+ gardien:{nom:'Gardien runique',role:'tank',atk:'FOR',spell:'CON',hp:16,hd:10,armor:'lourde',weap:['lourde'],start:['lourde','Marteau de guerre'],prim:'CON',desc:'Une montagne couverte de runes. Son marteau fait trembler le sol, ses runes soignent le groupe.'},
+ chevnoir:{nom:'Chevalier noir',role:'tank',atk:'FOR',spell:'FOR',hp:14,hd:10,armor:'lourde',weap:['lourde'],start:['lourde','Épée longue'],prim:'FOR',desc:'Il fait peur même à ses amis. Vole la vie de ses ennemis pour rester debout.'},
+ chaman:{nom:'Chaman',role:'soin',atk:'SAG',spell:'SAG',hp:11,hd:8,armor:'intermediaire',weap:['sacree'],start:['sacree','Bâton noueux'],prim:'SAG',desc:"Parle aux esprits : eaux qui soignent, totems qui protègent et foudre qui rebondit."},
+ alchimiste:{nom:'Alchimiste',role:'soin',atk:'INT',spell:'INT',hp:9,hd:8,armor:'legere',weap:['arcane'],start:['arcane','Grimoire'],prim:'INT',desc:"Soigne à coups de fioles, et fait sauter le reste. L'important est de ne pas confondre."},
+ samourai:{nom:'Samouraï',role:'dps',atk:'FOR',spell:'FOR',hp:11,hd:8,armor:'intermediaire',weap:['lourde'],start:['lourde','Katana'],prim:'FOR',desc:'Un seul coup, mais le bon. Sabre, honneur et critiques fréquents.'},
+ artificier:{nom:'Artificier',role:'dps',atk:'DEX',spell:'DEX',hp:9,hd:8,armor:'legere',weap:['arc'],start:['arc','Arbalète'],prim:'DEX',desc:"Bombes, arbalète et gadgets. Il lui manque un sourcil, c'est bon signe."},
+ dompteur:{nom:'Dompteur',role:'dps',atk:'DEX',spell:'SAG',hp:10,hd:8,armor:'legere',weap:['arc','legere'],start:['arc','Arc court'],prim:'DEX',desc:'Combat avec un loup fidèle, un faucon, et toute la ménagerie quand il est fâché.'},
+ pirate:{nom:'Pirate',role:'dps',atk:'DEX',spell:'DEX',hp:10,hd:8,armor:'legere',weap:['legere'],start:['legere','Sabre court'],prim:'DEX',desc:"Sabre d'une main, pistolet de l'autre. Attire l'or comme personne."},
+ illusionniste:{nom:'Illusionniste',role:'dps',atk:'INT',spell:'INT',hp:8,hd:6,armor:'tissu',weap:['arcane'],start:['arcane','Baguette'],prim:'INT',desc:'Un double qui se bat à sa place, des cauchemars et des couleurs qui font mal.'}
+});
+/* don de chaque classe : deux caractéristiques et un petit talent rien qu'à elle */
+const DONS={paladin:[{FOR:1,SAG:1},{soin:1},'Mains bénies'],barbare:[{FOR:1,CON:1},{hpn:1},'Force de la nature'],chevalier:[{CON:1,FOR:1},{ca:1},'Maître du bouclier'],gardien:[{CON:1,FOR:1},{hp:6,soin:1},'Runes de vie'],chevnoir:[{FOR:1,CON:1},{dmg:1},'Lame maudite'],
+ druide:[{SAG:1,CON:1},{pas:1},'Pas des bois'],clerc:[{SAG:1,CON:1},{soin:2},'Main guérisseuse'],barde:[{SAG:1,DEX:1},{init:3},'Toujours le premier à chanter'],chaman:[{SAG:1,CON:1},{ca:1},'Protection des ancêtres'],alchimiste:[{INT:1,DEX:1},{potion:1},'Maître des potions'],
+ voleur:[{DEX:1,CON:1},{crit:1},'Point faible'],sorcier:[{INT:1,DEX:1},{dmg:1},'Magie débordante'],necromancien:[{INT:1,CON:1},{hpn:1},'Déjà à moitié mort'],rodeur:[{DEX:1,SAG:1},{hit:1},'Œil du chasseur'],moine:[{DEX:1,SAG:1},{pas:1},'Pieds agiles'],samourai:[{FOR:1,DEX:1},{crit:1},'Tranchant parfait'],artificier:[{DEX:1,INT:1},{dmg:1},'Poudre maison'],dompteur:[{DEX:1,SAG:1},{bete:1},'Ami des bêtes'],pirate:[{DEX:1,FOR:1},{or:1},"Flair de l'or"],illusionniste:[{INT:1,DEX:1},{ca:1},'Image floue']};
+for(const k in DONS){const[stats,x,nom]=DONS[k];CLASSES[k].bonus={stats,...x,nom}}
+const RACES={
+ humain:{nom:'Humain',ico:'🧑',bonus:{stats:{FOR:1,DEX:1,CON:1,INT:1,SAG:1},pts:1,nom:'Touche-à-tout'},desc:"Bon partout, et convaincu d'être le meilleur partout."},
+ elfe:{nom:'Elfe',ico:'🧝',bonus:{stats:{DEX:2,INT:1},hit:1,nom:'Œil de lynx'},desc:'Gracieux, précis, et il vous le rappellera.'},
+ nain:{nom:'Nain',ico:'⛏️',bonus:{stats:{CON:2,FOR:1},hpn:1,nom:'Dur comme la pierre'},desc:"Petit, solide. Ne jamais dire « petit »."},
+ halfelin:{nom:'Halfelin',ico:'🍀',bonus:{stats:{DEX:2,CON:1},chance:1,nom:'Chanceux'},desc:'Pieds poilus et chance insolente. Demande toujours quand on mange.'},
+ orque:{nom:'Orque',ico:'👹',bonus:{stats:{FOR:2,CON:1},acharne:1,nom:'Acharné'},desc:'Tape fort, tombe tard. Très gentil avec les plantes.'},
+ gnome:{nom:'Gnome',ico:'🧙',bonus:{stats:{INT:2,DEX:1},xp:1,nom:'Curieux de tout'},desc:'Pose des questions pendant les combats, et retient les réponses.'},
+ drakeide:{nom:'Drakéide',ico:'🐲',bonus:{stats:{FOR:2,SAG:1},ca:1,nom:'Écailles'},desc:'Du sang de dragon et des écailles. Évitez de le faire éternuer.'},
+ felin:{nom:'Félin',ico:'🐱',bonus:{stats:{DEX:2,FOR:1},pas:1,init:2,nom:'Pattes de velours'},desc:'Rapide et souple. Fait tomber les verres posés sur les tables.'},
+ fee:{nom:'Fée',ico:'🧚',bonus:{stats:{SAG:2,INT:1},soin:2,nom:'Poussière de fée'},desc:'Des ailes, des paillettes, et un sacré caractère.'}
+};
+const raceOk=r=>typeof r==='string'&&Object.hasOwn(RACES,r)?r:null;
+const DONT={ca:'+1 CA',dmg:'+1 aux dégâts',hit:'+1 pour toucher',hpn:'+1 PV maximum par niveau',crit:'critique sur 19 et 20',init:v=>`+${v} à l'initiative`,soin:v=>`+${v} aux soins`,hp:v=>`+${v} PV maximum`,pas:'+1 case à chaque déplacement en combat',potion:"les potions qu'il boit ou qu'il donne soignent moitié plus",bete:'son compagnon a 40 % de PV en plus',or:"25 % d'or en plus sur les monstres",chance:"relance le dé quand il fait 1 à l'attaque",acharne:'une fois par combat, reste debout avec 1 PV au lieu de tomber',xp:"10 % d'expérience en plus",pts:'un point de compétence de plus'};
+const statsTxt=b=>Object.entries(b.stats).length===5?'+1 partout':Object.entries(b.stats).map(([k,v])=>`+${v} ${STN[k]}`).join(', ');
+const donTxt=b=>`<b>${b.nom}</b> : `+Object.keys(DONT).filter(k=>b[k]).map(k=>typeof DONT[k]==='function'?DONT[k](b[k]):DONT[k]).join(', ');
+const bonusTxtDe=(cls,race)=>`<p class="don">${RICO[CLASSES[cls].role]} <b>${CLASSES[cls].nom}</b> : ${statsTxt(CLASSES[cls].bonus)}. ${donTxt(CLASSES[cls].bonus)}.</p>`+(race?`<p class="don">${RACES[race].ico} <b>${RACES[race].nom}</b> : ${statsTxt(RACES[race].bonus)}. ${donTxt(RACES[race].bonus)}.</p>`:'');
+const bonusStat=(cls,race,k)=>(CLASSES[cls].bonus.stats[k]||0)+(race?RACES[race].bonus.stats[k]||0:0);
+const racesHtml=sel=>`<div class="chx races">${Object.entries(RACES).map(([k,r])=>`<button class="btn ${sel===k?'gold':''}" data-r="${k}">${r.ico} ${r.nom}</button>`).join('')}</div>${sel?`<p class="hint">${RACES[sel].desc}</p>`:''}`;
+/* les bonus de classe et de race comptent comme deux objets toujours portés */
+const DONC={};
+function dons(h){if(h.kind!=='hero')return[];const c=h.cls+'|'+(h.race||'')+'|'+h.lvl;return DONC[c]||(DONC[c]=[CLASSES[h.cls].bonus,h.race&&RACES[h.race]&&RACES[h.race].bonus].filter(Boolean).map(b=>({stats:b.stats,ca:b.ca||0,hit:b.hit||0,dmg:b.dmg||0,soin:b.soin||0,hp:(b.hp||0)+(b.hpn||0)*h.lvl})))}
+const aDon=(h,k)=>!h||h.kind!=='hero'?0:(CLASSES[h.cls].bonus[k]||0)+(h.race&&RACES[h.race]?RACES[h.race].bonus[k]||0:0);
+const pasDe=h=>2+(a_(h,'t3')?1:0)+aDon(h,'pas');
+/* un héros d'avant les races choisit la sienne une seule fois ; les PV suivent la Constitution */
+function poseRace(h,r){const a=mod(statOf(h,'CON')),m=maxHp(h);h.race=r;const g=h.lvl*(mod(statOf(h,'CON'))-a);h.hpMax+=g;if(!h.down)h.hp+=maxHp(h)-m;
+  try{const s=JSON.parse(localStorage.dd_save),o=s.heroes.find(x=>x.id===h.id&&x.cls===h.cls&&x.nom===h.nom);if(o&&!o.race){o.race=r;o.hpMax+=o.lvl*(g/h.lvl);localStorage.dd_save=JSON.stringify(s)}}catch(e){}if(G.mode==='explore')RE.sauve()}
+
+/* 81 compétences : la description est écrite à partir des chiffres, elle ne peut donc pas les contredire */
+{const T=n=>n+' tour'+(n>1?'s':''),ZN=['','3×3','5×5'],
+ EF={stun:s=>'étourdit '+T(s.t),root:s=>'immobilise '+T(s.t),slow:s=>'ralentit '+T(s.t),weak:s=>'−2 pour toucher pendant '+T(s.t),curse:s=>'maudit '+T(s.t)+' (−2 CA, +3 dégâts subis)',taunt:s=>'attire les attaques sur vous pendant '+T(s.t),ca:s=>`+${s.v} CA pendant ${T(s.t)}`,rage:s=>`+3 dégâts et dégâts subis divisés par deux pendant ${T(s.t)}`,inspire:s=>`+2 pour toucher et +2 dégâts pendant ${T(s.t-1)}`,invis:s=>'invisible '+T(s.t),ambush:()=>'prochaine attaque +2d6',mark:s=>'marque la cible (+1d6 dégâts subis) '+T(s.t-1)},
+ ef=L=>L.map(s=>EF[s.k](s)).join(', '),
+ decrit=(s,C)=>{const de=s.dice?s.dice.replace('W','arme').replace('+',' + ')+' + '+(s.heal||s.stat==='spell'?C.spell:C.atk):'',m=[];
+  if(s.bonusHit)m.push(`+${s.bonusHit} pour toucher`);
+  const u={enemy:()=>`${s.hits?s.hits+' attaques de ':''}${de} ${s.range>1?`à ${s.range} cases`:'au contact'}`,dash:()=>`fonce sur un ennemi à ${s.range} cases : ${de}`,area:()=>`zone ${ZN[s.r]} à ${s.range} cases : ${de}`,multi:()=>`vise ${s.n} ennemis à ${s.range} cases : ${de}${s.auto?' (touche automatiquement)':''}`,chain:()=>`${de}, rebondit sur 2 ennemis proches`,aroundSelf:()=>s.dice?`tous les ennemis à ${s.r} case${s.r>1?'s':''} : ${de} (touche automatiquement)`:`ennemis à ${s.r} cases`,ally:()=>`soigne un allié à ${s.range} cases de ${de}. Relève un héros à terre`,allAllies:()=>`alliés à ${s.r} cases${s.heal?` : soigne ${de}`:''}`,self:()=>ef(s.self),summon:()=>s.quoi}[s.type]();m.push(u);
+  if(s.st)m.push(ef(s.st));if(s.self&&s.type!=='self')m.push('vous gagnez '+ef(s.self));if(s.drain)m.push('vous rend la moitié des dégâts en PV');const t=m.join(', ')+'.';return t[0].toUpperCase()+t.slice(1)},
+ S=(k,t,v)=>v===undefined?{k,t}:{k,t,v};
+/* id : [nom, icône, recharge, effet visuel repris, type, réglages] */
+const N={
+ gardien:{peauRune:['Peau de pierre','🪨',4,'mur','aroundSelf',{r:3,st:[S('taunt',2)],self:[S('ca',2,4)]}],cercleRunes:['Cercle de runes','🔷',4,'garde','allAllies',{r:4,st:[S('ca',3,3)]}],montagne:['Cœur de montagne','⛰️',5,'rage','self',{self:[S('rage',4),S('ca',4,4)]}],
+  marteauTonnerre:['Coup de tonnerre','🔨',3,'tourbillon','aroundSelf',{r:1,dice:'W+1d4',auto:1,st:[S('slow',2)]}],lancerMarteau:['Marteau volant','🪃',2,'dagues','enemy',{range:5,dice:'W+1d8'}],tremblement:['Tremblement de terre','🌋',5,'carnage','aroundSelf',{r:2,dice:'4d8',auto:1,st:[S('stun',1)]}],
+  runeDefi:['Rune de défi','🗿',4,'cri','aroundSelf',{r:4,st:[S('taunt',2),S('weak',2)]}],runeVie:['Rune de vie','💠',4,'priere','allAllies',{r:4,heal:1,dice:'2d6'}],runeAncienne:['Rune ancienne','🔯',5,'jugement','area',{range:5,r:2,dice:'5d8',col:'#7ae8ff',st:[S('root',2)]}]},
+ chevnoir:{lameSang:['Lame de sang','🩸',2,'frappe','enemy',{range:1,dice:'W+1d6',drain:.5}],siphon:['Siphon de vie','🫗',3,'drain','enemy',{range:5,dice:'3d6',drain:.5,col:'#c0304a'}],moisson:["Moisson d'âmes",'⚰️',5,'assassinat','enemy',{range:1,dice:'W+6d8',drain:.5,bonusHit:2}],
+  defiNoir:['Défi des ténèbres','😈',4,'provocation','aroundSelf',{r:4,st:[S('taunt',2),S('curse',2)]}],voileNoir:['Voile de ténèbres','🌫️',5,'rage','self',{self:[S('ca',3,3),S('rage',3)]}],nuitNoire:['Nuit éternelle','🌚',5,'cadavre','area',{range:5,r:2,dice:'5d8',col:'#9a4ad5',st:[S('weak',2)]}],
+  chaineOmbre:["Chaîne d'ombre",'⛓️',3,'charge','dash',{range:5,dice:'W+1d4',st:[S('root',2)]}],regardGlace:['Regard glacial','🥶',3,'givre','enemy',{range:6,dice:'2d8',col:'#9ae0ff',st:[S('weak',3)]}],terreur:['Terreur noire','😱',5,'cri','aroundSelf',{r:3,dice:'4d8',auto:1,st:[S('stun',1)]}]},
+ chaman:{eauVive:['Eau vive','💧',1,'regeneration','ally',{range:6,heal:1,dice:'2d6'}],pluieSoin:['Pluie bienfaisante','🌦️',3,'priere','allAllies',{r:6,heal:1,dice:'2d6'}],maree:['Grande marée','🌊',6,'miracle','allAllies',{r:8,heal:1,dice:'4d8'}],
+  totemVie:['Totem de vie','🪵',4,'floraison','allAllies',{r:5,heal:1,dice:'1d8'}],totemPierre:['Totem de pierre','🗿',4,'ecorce','allAllies',{r:5,st:[S('ca',3,3)]}],ancetres:['Totem des ancêtres','🪶',5,'hymne','allAllies',{r:6,heal:1,dice:'2d6',st:[S('inspire',3),S('ca',2,2)]}],
+  eclairEsprit:["Éclair de l'esprit",'🌩️',3,'foudre','chain',{range:6,dice:'2d6',stat:'spell',col:'#bfe0ff'}],terreGronde:['Terre qui gronde','🏔️',3,'fracas','area',{range:6,r:1,dice:'3d6',stat:'spell',col:'#d8a85a',st:[S('stun',1)]}],orageEsprits:['Orage des esprits','⛈️',5,'colere','area',{range:6,r:2,dice:'5d8',stat:'spell',col:'#9ad8ff'}]},
+ alchimiste:{fioleVie:['Fiole de vie','🧪',1,'soin','ally',{range:5,heal:1,dice:'2d6'}],brumeVie:['Brume curative','💨',3,'priere','allAllies',{r:5,heal:1,dice:'2d6'}],panacee:['Panacée','🍯',6,'miracle','allAllies',{r:8,heal:1,dice:'4d8'}],
+  acide:["Fiole d'acide",'🫧',3,'malediction','area',{range:6,r:1,dice:'2d6',stat:'spell',col:'#b8e04a',st:[S('curse',3)]}],glue:['Bombe gluante','🍮',3,'ronces','area',{range:6,r:1,dice:'3d6',stat:'spell',col:'#6ad04a',st:[S('root',2)]}],grandBoum:['Grand boum','💥',6,'meteore','area',{range:7,r:2,dice:'6d6',stat:'spell',col:'#ff8a2a'}],
+  tonique:['Tonique du héros','🥤',4,'inspiration','allAllies',{r:5,st:[S('inspire',3)]}],peauFer:['Peau de fer','🥫',4,'aura','allAllies',{r:5,st:[S('ca',3,3)]}],elixir:['Élixir suprême','🏆',5,'hymne','allAllies',{r:7,heal:1,dice:'2d8',st:[S('inspire',3),S('ca',3,2)]}]},
+ samourai:{iaido:['Iaïdo','🗡️',2,'sournoise','enemy',{range:1,dice:'W+2d6',bonusHit:2}],doubleLame:['Double tranchant','⚔️',3,'frappe','enemy',{range:1,hits:2,dice:'W+1d8'}],cerisiers:['Mille cerisiers','🌸',5,'tournoyant','aroundSelf',{r:2,dice:'W+4d8',auto:1}],
+  regardAcier:["Regard d'acier",'👁️',3,'frappe','enemy',{range:1,dice:'W+1d8',st:[S('weak',2)]}],posture:['Posture du tigre','🐅',5,'rage','self',{self:[S('inspire',4),S('ca',3,3)]}],coupUltime:['Coup unique','🌅',5,'assassinat','enemy',{range:1,dice:'W+7d8',bonusHit:3}],
+  pasEclair:['Pas éclair','⚡',3,'bond','dash',{range:6,dice:'W+1d6'}],lameVent:['Lame de vent','🌬️',2,'precis','enemy',{range:6,dice:'W+1d8',col:'#bfe8ff'}],typhon:['Typhon','🌀',5,'tempete','area',{range:5,r:2,dice:'5d8',col:'#bfe8ff'}]},
+ artificier:{grenade:['Grenade','💣',3,'bouleFeu','area',{range:6,r:1,dice:'3d6',col:'#ff8a2a'}],bombeCollante:['Bombe collante','🧨',3,'bouleFeu','enemy',{range:6,dice:'4d6',bonusHit:2,col:'#ff8a2a'}],baril:['Baril de poudre','🛢️',6,'meteore','area',{range:7,r:2,dice:'7d6',col:'#ff8a2a'}],
+  carreau:['Carreau perceur','🎯',2,'precis','enemy',{range:9,dice:'2d8',bonusHit:4,col:'#e8d8a8'}],rafale:['Rafale','🏹',3,'multiple','multi',{range:8,n:3,dice:'W+1d6'}],canon:['Canon portatif','🚀',5,'tirMortel','enemy',{range:9,dice:'W+6d8',bonusHit:3,col:'#ffb04a'}],
+  fumigene:['Fumigène','🌁',3,'essaim','area',{range:6,r:1,dice:'1d8',col:'#c8c8d8',st:[S('weak',3)]}],piege:['Piège à mâchoires','🪤',3,'entrave','enemy',{range:7,dice:'3d6',col:'#cdd8e4',st:[S('root',2)]}],tourelle:['Tourelle folle','🤖',5,'multiple','multi',{range:8,n:5,dice:'4d6',auto:1}]},
+ dompteur:{loupFidele:['Loup fidèle','🐺',5,'squelette','summon',{quoi:'appelle un loup qui se bat à vos côtés (1 compagnon maximum, repart après le combat)',what:{key:'loup',nom:'Loup fidèle',cri:'🐺 Un loup accourt pour combattre à vos côtés !',fin:'repart soigner ses bosses dans la forêt.',col:'#9ad8ff'}}],morsure:['À l\'attaque !','🦴',2,'precis','enemy',{range:7,dice:'2d8',col:'#c8a07a',st:[S('weak',2)]}],meute:['La meute !','🐾',5,'multiple','multi',{range:8,n:5,dice:'4d6',auto:1,col:'#c8a07a'}],
+  griffeTigre:['Griffe du tigre','🐅',2,'bond','dash',{range:5,dice:'W+1d6'}],rugissement:['Rugissement','🦁',4,'cri','aroundSelf',{r:3,dice:'2d8',auto:1,st:[S('weak',2)]}],charge2:["Charge de l'ours",'🐻',5,'assaut','dash',{range:7,dice:'W+5d8',bonusHit:2,st:[S('stun',1)]}],
+  faucon:['Faucon','🦅',2,'dagues','enemy',{range:9,dice:'2d6',bonusHit:4,col:'#c89a5a'}],abeilles:['Abeilles en colère','🐝',3,'essaim','area',{range:7,r:1,dice:'3d6',col:'#f2c14e',st:[S('slow',2)]}],aigles:['Pluie de serres','🪽',5,'pluie','area',{range:8,r:2,dice:'5d8',col:'#e8d8a8'}]},
+ pirate:{botte:['Coup de sabre','🏴‍☠️',2,'sournoise','enemy',{range:1,dice:'W+2d6'}],abordage:["À l'abordage !",'🪝',3,'saut','dash',{range:7,dice:'W+2d6'}],corsaire:['Danse du corsaire','🌪️',5,'tournoyant','aroundSelf',{r:2,dice:'W+4d8',auto:1}],
+  pistolet:['Coup de pistolet','🔫',2,'precis','enemy',{range:6,dice:'2d8',bonusHit:1,col:'#ffb04a'}],tonnelet:['Tonnelet','🛢️',3,'bouleFeu','area',{range:6,r:1,dice:'3d8',col:'#ff8a2a'}],bordee:['Bordée de canons','⛵',6,'meteore','area',{range:8,r:2,dice:'7d6',col:'#ff8a2a'}],
+  sable:['Sable dans les yeux','🏖️',3,'essaim','area',{range:3,r:1,dice:'2d6',col:'#e8d09a',st:[S('weak',2)]}],chantMarin:['Chant de marins','🎶',4,'inspiration','allAllies',{r:6,st:[S('inspire',3)]}],tacheNoire:['Tache noire','⚫',5,'doigt','enemy',{range:6,dice:'6d8',bonusHit:2,col:'#5a4a7a',st:[S('curse',4)]}]},
+ illusionniste:{eclats:['Éclats de miroir','🪞',3,'projectiles','multi',{range:7,n:3,dice:'2d6',stat:'spell',auto:1,col:'#d8f0ff'}],doubleMoi:['Double illusoire','👥',5,'squelette','summon',{quoi:'crée un double qui se bat à vos côtés (1 allié maximum, disparaît après le combat)',what:{key:'illusionniste',nom:'Double illusoire',cri:'👥 Un double apparaît. Il prétend être l\'original.',fin:'disparaît dans un nuage de paillettes.',col:'#ff9ae0'}}],palais:['Palais des miroirs','🏰',5,'tempeteGlace','area',{range:7,r:2,dice:'5d8',stat:'spell',col:'#d8f0ff',st:[S('slow',2)]}],
+  spectre:['Peur bleue','👻',2,'nuee','enemy',{range:6,dice:'2d8',stat:'spell',col:'#8a9aff',st:[S('weak',2)]}],cauchemar:['Cauchemar','🌘',3,'malediction','area',{range:6,r:1,dice:'3d6',stat:'spell',col:'#9a4ad5',st:[S('curse',2)]}],folie:['Folie douce','🤪',6,'cadavre','area',{range:7,r:2,dice:'6d6',stat:'spell',col:'#ff7ad8',st:[S('stun',1)]}],
+  couleurs:['Gerbe de couleurs','🌈',3,'jugement','area',{range:5,r:1,dice:'4d6',stat:'spell',col:'#ff9ae0'}],pouf:['Pouf !','💫',4,'disparition','self',{self:[S('invis',2),S('ambush',4)]}],prisme:['Prisme','💎',5,'foudre','chain',{range:7,dice:'7d6',stat:'spell',col:'#ffd0f8'}]}
+};
+const V={gardien:[['Pierre','🪨'],['Marteau','🔨'],['Runes','💠']],chevnoir:[['Sang','🩸'],['Ténèbres','🌚'],['Effroi','😱']],chaman:[['Eaux','💧'],['Totems','🪶'],['Tonnerre','⛈️']],alchimiste:[['Remèdes','🧪'],['Explosifs','💥'],['Toniques','🥤']],samourai:[['Sabre','🗡️'],['Honneur','🌅'],['Vent','🌬️']],artificier:[['Bombes','💣'],['Arbalète','🎯'],['Gadgets','🪤']],dompteur:[['Meute','🐺'],['Fauves','🐅'],['Ciel','🦅']],pirate:[['Abordage','🏴‍☠️'],['Poudre','🔫'],['Filouterie','🏖️']],illusionniste:[['Miroirs','🪞'],['Cauchemars','🌘'],['Couleurs','🌈']]};
+for(const c in N){const ids=Object.keys(N[c]);VOIES[c]=V[c].map((v,i)=>[...v,...ids.slice(i*3,i*3+3)]);CLASSES[c].sk=ids.filter((_,i)=>i%3===0);CLASSES[c].sk2=ids.filter((_,i)=>i%3===1);
+  for(const id of ids){const[nom,ico,cd,fx,type,o]=N[c][id],s=SK[id]={nom,ico,cd,fx,type,...(o.dice&&!o.heal&&!o.stat?{stat:'atk'}:{}),...o};s.desc=decrit(s,CLASSES[c])}}}
 const TALENTS=[['🫀','Vigueur','+1 PV maximum par niveau.'],['🐢','Peau dure','+1 CA.'],['👁️','Œil vif','+1 pour toucher.'],['🦶','Pied léger','+1 case à chaque déplacement en combat et +2 à l\'initiative.']];
 /* une case de l'arbre : a/b/c = voie ; 0/1/2 = compétence ; p = Puissance, r = Rapidité (l'une OU l'autre) ; m = maîtrise de la voie ; t0…t3 = talents */
 const NIVN={0:1,'0p':2,'0r':2,1:3,'1p':4,'1r':4,2:8,m:10};
@@ -899,7 +986,7 @@ const ARB=(()=>{const N={};for(const v of'abc'){const n=(k,...req)=>N[v+k]={v,k,
   for(let i=0;i<4;i++)N['t'+i]={v:'t',k:i,niv:2+i*2,prix:1,req:[]};return N})();
 const prixArbre=a=>a.reduce((s,n)=>s+ARB[n].prix,0);
 const PRIXT=prixArbre(Object.keys(ARB).filter(n=>n[2]!=='r'));
-const ptsDe=h=>{const p=prixArbre(h.arbre||[]);return Math.min(h.lvl+1+(h.don||0)-p,PRIXT-p)};
+const ptsDe=h=>{const p=prixArbre(h.arbre||[]);return Math.min(h.lvl+1+(h.don||0)+aDon(h,'pts')-p,PRIXT-p)};
 const a_=(h,n)=>!!h.arbre&&h.arbre.includes(n);
 const skNoeud=(cls,n)=>VOIES[cls]['abc'.indexOf(n[0])][2+ +n[1]];
 /* raison pour laquelle une case ne peut pas être prise ('' = elle peut l'être) */
@@ -912,7 +999,7 @@ function conseil(h){const L=libres(h);if(!L.length)return null;const soin=CLASSE
   if(ptsDe(h)===1&&h.lvl>=8&&'abc'.split('').some(v=>a_(h,v+1)&&!a_(h,v+2)))return null;return L.sort((a,b)=>val(b)-val(a))[0]}
 const choisitPour=h=>{let n,k=0;while(k<30&&(n=conseil(h))){prendNoeud(h,n);k++}return k};
 /* héros d'avant l'arbre : il garde tout ce qu'il savait faire ; ce qu'il a appris ne lui est pas compté en trop */
-function migreArbre(h){if(Array.isArray(h.arbre)){const v=[];for(const n of h.arbre)if(Object.hasOwn(ARB,n)&&!v.includes(n)&&!(ARB[n].ou&&v.includes(ARB[n].ou)))v.push(n);h.arbre=v;h.don=Math.max(0,Math.min(12,+h.don||0));if(ptsDe(h)<0)h.don=prixArbre(v)-h.lvl-1;return h}
+function migreArbre(h){if(Array.isArray(h.arbre)){const v=[];for(const n of h.arbre)if(Object.hasOwn(ARB,n)&&!v.includes(n)&&!(ARB[n].ou&&v.includes(ARB[n].ou)))v.push(n);h.arbre=v;h.don=Math.max(0,Math.min(12,+h.don||0));if(ptsDe(h)<0)h.don=prixArbre(v)-h.lvl-1-aDon(h,'pts');return h}
   const C=CLASSES[h.cls],su=[...C.sk,...C.sk2.filter((x,i)=>h.lvl>=[3,6,9][i])];const N=['a','b','c'].flatMap(v=>[0,1,2].map(i=>v+i));h.arbre=su.map(id=>N.find(n=>skNoeud(h.cls,n)===id)).filter(Boolean);
   /* une case sans son prérequis reste acquise : l'ancien jeu l'avait donnée */
   h.don=Math.max(0,prixArbre(h.arbre)-h.lvl-1);return h}
@@ -920,7 +1007,7 @@ function migreArbre(h){if(Array.isArray(h.arbre)){const v=[];for(const n of h.ar
 function forceDes(d,f){const p=d.split('+');let i=p.findIndex(x=>/^\d+d\d+$/.test(x));if(i<0)return d+'+1d8';const[n,c]=p[i].split('d').map(Number),b=n*f;if(b>=.8){p[i]=(n+Math.max(1,Math.round(b)))+'d'+c;return p.join('+')}return d+'+'+Math.max(1,Math.round(n*(c+1)/2*f))}
 const SKM={};
 function skOf(h,id){const s=SK[id];if(!s||!h.arbre)return s;const v=VOIES[h.cls].findIndex(x=>x.indexOf(id)>1);if(v<0)return s;const c='abc'[v],i=VOIES[h.cls][v].indexOf(id)-2,p=a_(h,c+i+'p'),r=a_(h,c+i+'r'),m=a_(h,c+'m');if(!p&&!r&&!m)return s;const cle=id+(p?'p':'')+(r?'r':'')+(m?'m':'');if(SKM[cle])return SKM[cle];const o={...s},plus=[];
-  if(p){if(o.dice){const d=forceDes(o.dice,.3);o.desc=o.desc.includes(s.dice)?o.desc.replace(s.dice,d):o.desc;o.dice=d;plus.push('puissance')}else{if(o.st)o.st=o.st.map(x=>({...x,t:x.t+1}));if(o.self)o.self=o.self.map(x=>({...x,t:x.t+1}));if(o.type==='summon')o.fort=1;plus.push(o.type==='summon'?'squelette renforcé':'dure 1 tour de plus')}}
+  if(p){if(o.dice){const d=forceDes(o.dice,.3);o.desc=o.desc.includes(s.dice)?o.desc.replace(s.dice,d):o.desc;o.dice=d;plus.push('puissance')}else{if(o.st)o.st=o.st.map(x=>({...x,t:x.t+1}));if(o.self)o.self=o.self.map(x=>({...x,t:x.t+1}));if(o.type==='summon')o.fort=1;plus.push(o.type==='summon'?(o.what?'compagnon renforcé':'squelette renforcé'):'dure 1 tour de plus')}}
   if(r){if(o.cd>1){o.cd--;plus.push('recharge plus courte')}else{o.range=(o.range||1)+3;plus.push('portée '+o.range)}}
   if(m){if(o.dice){o.dice+='+4';plus.push('maîtrise : +4')}else if(o.cd>2){o.cd--;plus.push('maîtrise : recharge plus courte')}}
   o.desc+=` <span class="gold-t">⬆ ${plus.join(', ')}.</span>`;return SKM[cle]=o}
@@ -928,7 +1015,7 @@ const ptsEquipe=()=>G.heroes.reduce((s,h)=>s+Math.max(0,ptsDe(h)),0);
 const majArb=()=>document.querySelectorAll('#campList .arb').forEach((b,i)=>{const p=ptsDe(G.heroes[i]);b.className='btn arb'+(p>0?' gold':'');b.textContent=p>0?`🌳 ${p} point${p>1?'s':''} à dépenser`:'🌳 Compétences'});
 /* création : deux compétences de départ parmi les trois premières */
 const choixDepart=d=>{const s=d.sk||[0,1],C=CLASSES[d.cls];return VOIES[d.cls].map((x,v)=>{const k=SK[x[2]];return`<div class="spc dep ${s.includes(v)?'su':''}" data-v="${v}"><div class="i">${k.ico}</div><div><b>${k.nom}</b> <span class="hint">voie : ${x[1]} ${x[0]}</span>${s.includes(v)?' <span class="ok">✔</span>':''}<br>${k.desc}</div></div>`}).join('')+(C.role==='soin'&&!s.some(v=>SK[VOIES[d.cls][v][2]].heal)?'<p style="color:#ff9a7a">⚠️ Votre soigneur ne saura soigner personne ! Gardez au moins un soin.</p>':'')+`<p class="hint">Les autres s'apprendront avec l'arbre de compétences : ${C.nom} en a 9 en tout.</p>`};
-const textePlus=(s,k)=>k==='p'?['💪 Puissance',s.dice?`${s.dice.replace('W','arme')} → <b>${forceDes(s.dice,.3).replace('W','arme')}</b>`:s.type==='summon'?'Squelette bien plus costaud':'Dure 1 tour de plus']:s.cd>1?['⏱️ Rapidité',`Recharge ${s.cd} → <b>${s.cd-1}</b> tour${s.cd>2?'s':''}`]:['📏 Allonge',`Portée ${s.range} → <b>${s.range+3}</b> cases`];
+const textePlus=(s,k)=>k==='p'?['💪 Puissance',s.dice?`${s.dice.replace('W','arme')} → <b>${forceDes(s.dice,.3).replace('W','arme')}</b>`:s.type==='summon'?(s.what?'Compagnon':'Squelette')+' bien plus costaud':'Dure 1 tour de plus']:s.cd>1?['⏱️ Rapidité',`Recharge ${s.cd} → <b>${s.cd-1}</b> tour${s.cd>2?'s':''}`]:['📏 Allonge',`Portée ${s.range} → <b>${s.range+3}</b> cases`];
 /* --- Écran --- */
 let spellHero=0,arbRetour=null,arbVu='';
 function openSpells(ret,qui){if(!G.heroes.length)return;arbRetour=typeof ret==='function'?ret:null;const a=G.turnHero||(!arbRetour&&G.mode==='explore'&&G.heroes.find(h=>ptsDe(h)>0))||leader()||G.heroes[0];spellHero=Math.max(0,G.heroes.indexOf(a));if(arbRetour){const i=G.heroes.findIndex(h=>ptsDe(h)>0);spellHero=qui>=0?qui:Math.max(0,i)}renderSpells();show('sSpell')}
@@ -963,7 +1050,7 @@ function levelUp(h){const C=CLASSES[h.cls],r=1+rand(C.hd),gain=Math.max(1,Math.c
   float(h,'NIVEAU '+h.lvl+' !','#ffd24a',true);sparkle(h,'#ffd24a');G.fx.push({k:'pillar',x:h.x*16+8,y:h.y*16+14,col:'#ffd24a',t:0,d:.9});G.fx.push({k:'ring',x:h.x*16+8,y:h.y*16+8,r:14,t:0,d:.6,col:'#ffe9a8',w:2});
   log(`⭐ <b>${h.nom}</b> passe au niveau ${h.lvl} : +${gain} PV${up?', +1 '+STN[C.prim]:''} · +1 point de compétence 🌳`,'heal');return{h,gain,up}}
 function gainXp(n,e){if(!n)return;if(e)G.texts.push({x:e.x*16+8,y:e.y*16-2,txt:'+'+n+' XP',col:'#c9a8ff',t:-.25});const ups=[];
-  const P=e?partsXp(n):G.heroes.map(()=>n);G.heroes.forEach((h,i)=>{h.xp=(h.xp||0)+P[i];while(h.lvl<LVMAX&&h.xp>=XPN[h.lvl+1])ups.push(levelUp(h))});
+  const P=e?partsXp(n):G.heroes.map(()=>n);G.heroes.forEach((h,i)=>{h.xp=(h.xp||0)+(aDon(h,'xp')?Math.round(P[i]*1.1):P[i]);while(h.lvl<LVMAX&&h.xp>=XPN[h.lvl+1])ups.push(levelUp(h))});
   if(ups.length){sfx.level();const qui=[...new Set(ups.map(u=>u.h))];banner(qui.length===1?`⭐ ${qui[0].nom} : niveau ${qui[0].lvl} !`:qui.length===5?'⭐ Toute l\'équipe progresse !':`⭐ ${qui.length} héros progressent !`,'🌳 Un point de compétence à dépenser');
     toast(ups.map(u=>`<div><b>${u.h.nom}</b> niv. ${u.h.lvl} : +${u.gain} PV${u.up?' · +1 '+STN[CLASSES[u.h.cls].prim]:''}</div>`).join('')+'<div class="hint">Après le combat, bouton 🌳 Sorts pour choisir.</div>',4500);refreshUI()}}
 const ST_ICO={taunt:'😠',ca:'🛡',rage:'💢',invis:'👻',inspire:'🎵',root:'🌿',stun:'💫',slow:'❄',weak:'⬇',curse:'☠',mark:'🎯',ambush:'🗡'};
@@ -1090,7 +1177,7 @@ const LASTF=9; /* dernier étage officiel : l'étage secret vient après dans la
 
 /* ===================== Objets ===================== */
 const RAR=[{n:'Commun'},{n:'Peu commun'},{n:'Rare'},{n:'Épique'},{n:'Légendaire'}];
-const WEAP={lourde:[['Épée longue','1d8'],['Hache de guerre','1d10'],['Marteau de guerre','1d10'],['Espadon','2d6']],
+const WEAP={lourde:[['Épée longue','1d8'],['Hache de guerre','1d10'],['Marteau de guerre','1d10'],['Espadon','2d6'],['Katana','1d10']],
  legere:[['Rapière','1d6'],['Sabre court','1d6'],['Kama','1d6'],['Dague','1d4']],
  arcane:[['Baguette','1d8'],['Grimoire','1d8'],['Bâton runique','1d8'],['Orbe','1d10']],
  sacree:[['Masse','1d6'],['Bâton noueux','1d6'],['Sceptre','1d8'],['Fléau','1d8']],
@@ -1154,7 +1241,7 @@ function itemLines(it){
   for(const k in it.stats)L.push(`${sgn(it.stats[k])} ${STN[k]}`);
   if(it.hp)L.push(`+${it.hp} PV max`);if(it.soin)L.push(`+${it.soin} aux soins`);
   if(it.fx)L.push('★ '+FXN[it.fx]);if(it.drole)L.push('<i style="color:#ffe9a8">'+DROLE[it.drole].d+'</i>');
-  if(!it.set&&(it.slot==='arme'||ARMSLOTS.includes(it.slot))){const ok=Object.keys(CLASSES).filter(k=>canEquip({cls:k},it));const team=(G.heroes||[]).some(h=>canEquip(h,it));L.push(`<span style="color:${team?'#9fc59a':'#e07a6a'}">Équipable par : ${ok.map(k=>CLASSES[k].nom).join(', ')}${team?'':' — aucun héros de votre équipe'}</span>`)}
+  if(!it.set&&(it.slot==='arme'||ARMSLOTS.includes(it.slot))){const ok=Object.keys(CLASSES).filter(k=>canEquip({cls:k},it));const team=(G.heroes||[]).some(h=>canEquip(h,it));L.push(`<span style="color:${team?'#9fc59a':'#e07a6a'}">Équipable par : ${(ok.length>7?[...new Set((G.heroes||[]).map(h=>h.cls).filter(k=>ok.includes(k)))]:ok).map(k=>CLASSES[k].nom).join(', ')}${ok.length>7?(team?' et ':'')+(ok.length-new Set((G.heroes||[]).map(h=>h.cls).filter(k=>ok.includes(k))).size)+' autres classes':''}${team?'':' — aucun héros de votre équipe'}</span>`)}
   if(it.set){const S=SETS[it.set];L.push(`<span class="setc">◆ Ensemble « ${S.nom} » (${CLASSES[it.set].nom} uniquement) — 2 pièces : ${bonusTxt(setBonus(it.set,2))} · 4 pièces : ${bonusTxt(setBonus(it.set,4))}</span>`)}
   return L;
 }
@@ -1273,17 +1360,19 @@ function eyesI(I,L,y=.45){const{o,glow,d}=I,c=L.eye;
 function headI(I,L){
   const{g,p,f,l,d,e,o,el,at,glow}=I,sk=L.skin,hs=L.hairStyle||'short',hood=L.helm==='hood',dk=lum(sk,-.45);
   const mir=fn=>{fn();g.save();g.scale(-1,1);fn();g.restore()};
+  if(L.queueC)mir(()=>{p('M1 -3 L4.5 -6.6 L4 -1Z',sk);f('M2.1 -3.2 L4.1 -5.4 L3.7 -2.2Z','#ff9aa8',.9)});
+  if(L.dragon)mir(()=>{p('M2.4 .9 L6.2 -1.6 L5.2 .3 L6.4 1.1 L4.9 1.7 L5.4 3.2 L2.4 2.4Z','#f2b04a');d('M2.8 1.2 L5.6 -.9 M2.9 1.7 L5.6 1.2','#1a1122',.2,.6);p('M1.2 -2.8 C2.4 -4 3.6 -5.4 5.4 -6.4 C5 -4.6 4.2 -2.8 2.8 -1.4Z','#fff0cc')});
   if(L.horns)mir(()=>p('M1.4 -2.6 C2.6 -4 4.6 -4 4.8 -6 C6 -3.8 4.8 -1.6 2.9 -1.2Z',L.horns,1.6));
   if(L.crest)p('M-1.6 -2.6 L-2.6 -5.2 L-.8 -4.2 L.1 -6.3 L1 -4.2 L2.8 -5.2 L1.8 -2.6Z',L.crest);
   if(L.hair&&hs==='long'&&!hood)p('M-3.6 -1 C-4.4 -5 4.4 -5 3.6 -1 C4.6 1 3.9 3 4.5 4.6 L2.6 3.9 L-2.6 3.9 L-4.5 4.6 C-3.9 3 -4.6 1 -3.6 -1Z',L.hair);
   if(L.hair&&!hood)cheveuxDos(I,L);
   const ears=()=>mir(()=>{p('M2.6 -.6 C4.2 -1.6 5.6 -2 7 -1.9 C6 -.2 4.8 1.2 2.9 1.4Z',sk);d('M3.5 .1 Q4.6 -.7 5.6 -1.1',dk,.35)});
-  if(L.ears&&!hood)ears();
+  if((L.ears||L.oreilles)&&!hood)ears();
   if(hood){
     p('M-4.1 3 C-4.9 -2.4 -3 -4.6 .4 -5.7 C3.2 -4.8 4.7 -2.4 4.1 3 C2.8 4.4 -2.8 4.4 -4.1 3Z',L.hood);
     d('M-3.2 -1.8 C-2.6 -3.6 -1 -4.4 .5 -4.8',lum(L.hood,.4),.3,.7);
     f('M-3 1.5 C-3.4 -3.2 3.5 -3.2 3.3 1.5 C2.9 3.7 -2.5 3.7 -3 1.5Z','#120b18');
-    if(L.ears)ears();
+    if(L.ears||L.oreilles)ears();
     g.save();g.clip(new Path2D('M-2.8 1.4 C-3 -2 3.2 -2 3.1 1.4 C2.7 3.5 -2.4 3.5 -2.8 1.4Z'));
     f(el(.15,.9,2.9,3),lum(sk,-.12));o(.1,-1.5,3.4,1.6,'#120b18',.5);
     if(L.mask)f('M-3.4 1.15 Q.2 1.9 3.4 1.05 L3.4 5 L-3.4 5Z',L.mask);
@@ -1311,7 +1400,7 @@ function headI(I,L){
   if(L.hair&&hs!=='bald'&&L.helm!=='helm'&&L.helm!=='horned'&&L.helm!=='closed'&&!(!L.helm&&cheveuxDevant(I,L))){
     p('M-3.6 .5 C-4.5 -4.9 4.3 -5.3 3.6 .4 C3.4 -.7 3.1 -1.3 2.5 -1.8 C1.8 -1.3 .9 -1.4 .2 -1.9 C-.4 -1.2 -1.4 -1.3 -2 -1.8 C-2.7 -1.2 -3.2 -.6 -3.6 .5Z',L.hair);
     d('M-2.4 -2.9 Q-1 -4.1 .8 -3.9',lum(L.hair,.5),.35,.8)}
-  if(L.beard&&L.helm!=='closed')beardI(I,L);if(L.helm!=='closed')visageI(I,L);
+  if(L.beard&&(L.helm!=='closed'||L.race==='nain'))beardI(I,L);if(L.helm!=='closed')visageI(I,L);
   if(L.ivre){p('M-3.5 .3 C-4.3 -1.3 -3.7 -2.6 -2.9 -2.7 C-3 -1.6 -3 -.6 -3.5 .3Z','#8a6a4a');p('M3.5 .3 C4.3 -1.3 3.7 -2.6 2.9 -2.7 C3 -1.6 3 -.6 3.5 .3Z','#8a6a4a');o(-2.2,1.2,.9,.6,'#e0403a',.6);o(2.5,1.2,.8,.6,'#e0403a',.6);e(.2,1.1,.85,.75,'#e8463a');o(-.05,.85,.25,.2,'#fff',.8)}
   const H=L.helm;
   if(H==='helm'||H==='horned'){
@@ -1335,14 +1424,14 @@ function headI(I,L){
   }else if(H==='crown'){
     p('M-3 -1.9 L-3.7 -5 L-1.7 -3.7 L0 -6 L1.7 -3.7 L3.7 -5 L3 -1.9 Q0 -1.2 -3 -1.9Z','#f2c14e');
     o(0,-2.7,.55,.6,'#e0384a');o(-1.9,-2.7,.34,.4,'#4ab0ff');o(1.9,-2.7,.34,.4,'#4ab0ff');o(-.15,-2.9,.18,.18,'#fff',.8);
-  }else if(H==='circlet'){d('M-3.3 -1.3 Q0 -2.3 3.3 -1.3','#8a5a14',.85);d('M-3.3 -1.3 Q0 -2.3 3.3 -1.3','#ffd860',.5);p(el(.2,-1.8,.55,.6),'#4aa0ff')}
+  }else if(H==='kabuto'||H==='goggles'||H==='tricorne'||H==='haut'||H==='plumes')coiffeI(I,L);else if(H==='circlet'){d('M-3.3 -1.3 Q0 -2.3 3.3 -1.3','#8a5a14',.85);d('M-3.3 -1.3 Q0 -2.3 3.3 -1.3','#ffd860',.5);p(el(.2,-1.8,.55,.6),'#4aa0ff')}
 }
-function beardI(I,L){const n=L.helm==='wizard'?7.6:L.helm==='hood'?5.4:5,{p,d}=I;
+function beardI(I,L){const n=L.race==='nain'&&L.helm!=='wizard'?6.8:L.helm==='wizard'?7.6:L.helm==='hood'?5.4:5,{p,d}=I;
   p(`M-3.1 .9 C-2.2 2 -1.2 1.5 .2 1.4 C1.5 1.5 2.4 2 3.2 .9 C3.6 3.2 2.2 ${n-1.6} .5 ${n} C-1.6 ${n-1.4} -3.6 3.2 -3.1 .9Z`,L.beard);
   d(`M-1.4 3 Q-1 ${n-2.6} -.2 ${n-1.6} M1.6 3 Q1.4 ${n-2.6} .8 ${n-1.7}`,lum(L.beard,-.35),.28,.8);d('M-.5 2.3 Q.3 2.7 1.1 2.2','#4a2420',.4)}
 function weaponI(I,L,x,y,big){
   const{g,p,f,l,d,e,o,el,at,glow}=I,W='#6e4a2a',ST='#cdd8e4',GO='#e0b23e',s=big?1.2:1;
-  switch(L.weapon){
+  arme2(I,L,x,y,s);switch(L.weapon){
     case'sword':at(x,y,.2,s,()=>{p('M-.62 -1 L-.62 -7.4 L0 -8.9 L.62 -7.4 L.62 -1Z',ST);d('M0 -1.4 L0 -7.2','#7f90a4',.25);d('M-.35 -1.4 L-.35 -7','#fff',.22);l('M0 -.6 L0 1.2',W,.6);p('M-1.7 -1.3 L1.7 -1.3 L1.5 -.5 L-1.5 -.5Z',GO);e(0,1.6,.45,.45,GO)});break;
     case'rapier':at(x,y,.24,s,()=>{p('M-.3 -1 L-.22 -8 L0 -9.2 L.22 -8 L.3 -1Z',ST);l('M0 -.4 L0 1.1',W,.5);p('M-1.3 -.5 C-1.2 -1.7 1.2 -1.7 1.3 -.5 Q0 0 -1.3 -.5Z',GO);d('M1.1 -.5 Q1.7 .8 .1 1.3',GO,.35)});break;
     case'axe':at(big?x-.4:x,y,big?.02:.12,big?1.05:1,()=>{l('M0 3.2 L0 -6.8',W,.6);p('M.3 -6.6 C1.6 -7 2.4 -7.9 2.7 -8.4 C3.8 -6.3 3.8 -4 2.7 -2.2 C2.4 -2.9 1.6 -3.6 .3 -3.9Z',ST);d('M3 -7.4 Q3.7 -5.2 2.9 -3','#ffffff',.3);p('M-.3 -6.3 L-1.9 -7 L-1.9 -3.6 L-.3 -4.2Z',ST);d('M-.4 -1 L.4 -1.4 M-.4 0 L.4 -.4','#e8d8b8',.22)});break;
@@ -1363,6 +1452,8 @@ function drawHum(g,L){
   const mir=fn=>{fn();g.save();g.translate(2*cx,0);g.scale(-1,1);fn();g.restore()};
   if(L.wings)mir(()=>{p(`M${cx+tw-1} ${ty+2.4} C${cx+tw+1} ${ty-3} ${cx+tw+3} ${ty-5} 19.4 ${ty-5.4} C19 ${ty-3} 19.6 ${ty-1} 19.2 ${ty+3.4} Q18 ${ty+1.6} 16.9 ${ty+3.6} Q15.8 ${ty+2} ${cx+tw-1} ${ty+4.6}Z`,L.wings,1.3);d(`M${cx+tw} ${ty+1.6} L19 ${ty-4.6} M${cx+tw} ${ty+2} L18.9 ${ty+1.6}`,lum(L.wings,.25),.25,.7)});
   if(L.tail){l(`M${cx+1} ${hp+1} C${cx+5} 19.6 ${cx+7} 18.4 ${cx+6.4} 15.6`,L.tail,.9);p(`M${cx+5.4} 15.8 L${cx+6.4} 13.4 L${cx+7.5} 15.7Z`,L.tail)}
+  if(L.queueC){l(`M${cx+1} ${hp+1} C${cx+4} 19.4 ${cx+7.4} 18.6 ${cx+6.6} 14.6 Q${cx+6.2} 12.8 ${cx+7.6} 12.2`,L.queueC,1.15);d(`M${cx+6.6} 14.4 Q${cx+6.2} 12.8 ${cx+7.6} 12.2`,'#fff4e4',.9)}
+  if(L.ailes)mir(()=>{for(const[s,c]of[[`M${cx+1.4} ${ty+2.6} C${cx+3} ${ty-3} ${cx+7} ${ty-6.4} ${cx+9} ${ty-4.6} C${cx+10} ${ty-2} ${cx+7} ${ty+2.6} ${cx+1.4} ${ty+3.4}Z`,'#c8f0ff'],[`M${cx+1.4} ${ty+3} C${cx+5} ${ty+2.4} ${cx+8.4} ${ty+4.4} ${cx+7.6} ${ty+7} C${cx+6} ${ty+8.4} ${cx+3} ${ty+6} ${cx+1.4} ${ty+4}Z`,'#ffd0f0']]){f(s,c,.82);d(s,'#1a1122',.4,.75)}d(`M${cx+2} ${ty+2.4} L${cx+8} ${ty-4} M${cx+2.4} ${ty+3.6} L${cx+6.8} ${ty+6.2}`,'#ffffff',.3,.9)});
   if(L.cape){p(`M${cx-tw} ${ty+.3} C${cx-tw-1.6} ${ty+3} ${cx-tw-2.2} 16 ${cx-tw-1.9} 18.5 Q${cx-tw} 17.9 ${cx-1.6} 18.7 Q${cx} 18 ${cx+1.6} 18.7 Q${cx+tw} 17.9 ${cx+tw+1.9} 18.5 C${cx+tw+2.2} 16 ${cx+tw+1.6} ${ty+3} ${cx+tw} ${ty+.3}Z`,L.cape,1.2);d(`M${cx-tw-1} 17.6 L${cx-tw-.4} 13 M${cx+tw+1} 17.6 L${cx+tw+.4} 13`,lum(L.cape,-.5),.3,.7);d(`M${cx-tw-1.6} 17.7 Q${cx-tw} 17.1 ${cx-1.6} 17.9 Q${cx} 17.2 ${cx+1.6} 17.9 Q${cx+tw} 17.1 ${cx+tw+1.6} 17.7`,lum(L.cape,.45),.3,.75)}
   if(L.quiver)at(cx+2.6,ty+1,.45,1,()=>{for(const a of[-.6,.1,.8]){d(`M${a} -1 L${a} -3.2`,'#d8c8a0',.25);p(`M${a-.4} -4 L${a+.4} -4 L${a+.3} -2.8 L${a-.3} -2.8Z`,'#f4f0e8')}p('M-1.2 -1.4 L1.3 -1.4 L1 4 L-.9 4Z','#7a4f2c');d('M-1 -.6 L1.1 -.6','#e0b23e',.35)});
   /* jambes ou robe */
@@ -1685,14 +1776,59 @@ const ent=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:-1;
 function netLook(l){if(!l||typeof l!=='object')return null;const o={t:ent(l.t,TEINTES.length),c:ent(l.c,CHEV.length),p:ent(l.p,PEAUX.length),s:ent(l.s,COUPES.length),v:ent(l.v,VISAGE.length),k:l.k===0?0:1,b:l.b===0||l.b===1?l.b:-1};return Object.keys(o).every(k=>o[k]===(k==='k'?1:-1))?null:o}
 const lumH=(c,k)=>'#'+lum(c,k).match(/\d+/g).slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('');
 const cleLook=l=>l.t+'.'+l.c+'.'+l.p+'.'+l.s+'.'+l.v+'.'+l.k+'.'+l.b;
-function lookDe(cls,look){const B=LOOKS[cls],l=netLook(look);if(!l)return B;const L={...B};
+function lookDe0(cls,look){const B=LOOKS[cls],l=netLook(look);if(!l)return B;const L={...B};
   if(l.t>=0){const c=TEINTES[l.t];for(const k of TENUE[cls])if(B[k])L[k]=c;if(B.robe2&&cls!=='clerc'&&cls!=='necromancien')L.robe2=lumH(c,-.35);if(cls==='barde')L.legs=lumH(c,-.5)}
   if(l.p>=0){const c=PEAUX[l.p];for(const k of['arm','body'])if(B[k]===B.skin)L[k]=c;L.skin=c}
-  if(!l.k){L.plate=B.helm==='helm'||B.helm==='closed';L.plume=null;L.helm=null;L.mask=null;if(!B.hair)L.hair=B.beard||'#4a2f20';L.libre=1}
+  if(!l.k){L.plate=B.plate||B.helm==='helm'||B.helm==='closed';L.plume=null;L.helm=null;L.mask=null;if(!B.hair)L.hair=B.beard||'#4a2f20';L.libre=1}
   if(l.c>=0){L.hair=CHEV[l.c];if(L.beard)L.beard=CHEV[l.c]}
   if(l.s>=0){L.hairStyle=COUPES[l.s][0];if(!L.hair)L.hair='#4a2f20'}
   if(l.b===0)L.beard=null;if(l.b===1&&!L.mask)L.beard=L.beard||(l.c>=0?CHEV[l.c]:B.hair||'#6b4a2b');
   if(l.v>0)L.visage=VISAGE[l.v][0];return L}
+/* ===================== Allure des neuf nouvelles classes et des races ===================== */
+Object.assign(LOOKS,{
+ gardien:{t:'hum',skin:'#e8b890',hair:'#6b4a2b',helm:'helm',metal:'#8f9aa0',plume:'#2f9a86',body:'#8f9aa0',body2:'#4ad8c8',arm:'#7a868c',legs:'#6a767c',feet:'#3f484c',cape:'#1f6a60',weapon:'hammer',shield:'#2f9a86',emblem:'#a8fff0'},
+ chevnoir:{t:'hum',skin:'#c9c4b8',helm:'closed',metal:'#4a4658',plume:'#8a4ac0',body:'#4a4658',body2:'#c0304a',arm:'#3e3a4c',legs:'#35323f',feet:'#201e28',cape:'#5a2a7a',weapon:'sword',shield:'#5a2a7a',emblem:'#ff5a6a'},
+ chaman:{t:'hum',skin:'#c98d5e',hair:'#2a1e1a',hairStyle:'tresses',helm:'plumes',feather:'#4ac0d8',body:'#a86a3a',body2:'#3aa8c0',arm:'#a86a3a',robe:'#a86a3a',robe2:'#3aa8c0',feet:'#4a2e1a',fur:'#e8dcc0',weapon:'staff',orb:'#5ad8ff'},
+ alchimiste:{t:'hum',skin:'#f1c7a0',hair:'#b8341e',hairStyle:'boucles',helm:'goggles',body:'#6a8a4a',body2:'#e8c88a',arm:'#6a8a4a',robe:'#6a8a4a',robe2:'#e8c88a',feet:'#4a2e1a',weapon:'flask',orb:'#ff5ac0',strap:'#5a3a1e'},
+ samourai:{t:'hum',skin:'#f1c7a0',hair:'#1e1a22',helm:'kabuto',metal:'#a8323a',horn:'#f2c14e',plate:1,body:'#a8323a',body2:'#f2c14e',arm:'#7a2028',legs:'#3a2a3a',feet:'#1f1820',weapon:'katana'},
+ artificier:{t:'hum',skin:'#e8b890',hair:'#e0b050',hairStyle:'pics',helm:'goggles',body:'#8a5a30',body2:'#e07a2a',strap:'#e07a2a',arm:'#8a5a30',legs:'#4a5a6a',feet:'#2a2a30',weapon:'arbalete',quiver:1},
+ dompteur:{t:'hum',skin:'#cf9a6c',hair:'#4a2f20',hairStyle:'queue',body:'#b8863a',body2:'#5a3a1e',strap:'#4a2e1a',arm:'#cf9a6c',legs:'#5a4a32',feet:'#3a2a1a',fur:'#8a7a6a',cape:'#6a7a3a',weapon:'bow',quiver:1},
+ pirate:{t:'hum',skin:'#e8b890',hair:'#1e1a22',hairStyle:'long',helm:'tricorne',hat:'#2a2a38',hatBand:'#f2c14e',visage:'bandeau',body:'#a8323a',body2:'#f2c14e',arm:'#f0ead8',legs:'#33363f',feet:'#1a1a1e',weapon:'coutelas'},
+ illusionniste:{t:'hum',skin:'#fbe0cc',hair:'#5a4ad0',helm:'haut',hat:'#5a2a8a',hatBand:'#ff8ae0',body:'#5a2a8a',body2:'#ff8ae0',arm:'#5a2a8a',legs:'#2a2040',feet:'#1a1428',cape:'#c83aa0',weapon:'cartes'}
+});
+Object.assign(SETS,{gardien:{nom:'Runes du Colosse',suf:'du Colosse'},chevnoir:{nom:'Serment des Ténèbres',suf:'des Ténèbres'},chaman:{nom:'Souffle des Ancêtres',suf:'du Totem'},alchimiste:{nom:'Grand Œuvre',suf:'du Grand Œuvre'},samourai:{nom:'Honneur du Shogun',suf:'du Shogun'},artificier:{nom:'Poudre et Rouages',suf:'du Bricoleur'},dompteur:{nom:'Cœur de Meute',suf:'de la Meute'},pirate:{nom:'Trésor du Capitaine',suf:'du Capitaine'},illusionniste:{nom:'Théâtre des Songes',suf:'des Songes'}});
+Object.assign(TENUE,{gardien:['cape','plume','shield'],chevnoir:['cape','plume','shield'],chaman:['robe','body','arm'],alchimiste:['robe','body','arm'],samourai:['body','metal','arm'],artificier:['body','arm'],dompteur:['cape','body'],pirate:['body','hat'],illusionniste:['hat','body','arm','cape']});
+/* la race se voit : taille, oreilles, peau, ailes, queue… sauf ce que le joueur a choisi lui-même */
+function lookDe(cls,look,race){const B=lookDe0(cls,look);if(!race||race==='humain'||!Object.hasOwn(RACES,race))return B;const l=netLook(look)||{p:-1,c:-1,s:-1,b:-1},L={...B,race},peau=c=>{if(l.p>=0)return;for(const k of['arm','body'])if(B[k]===B.skin)L[k]=c;L.skin=c},cheveux=c=>{if(l.c<0){if(L.hair)L.hair=c;if(L.beard)L.beard=c}},nu=()=>{if(l.s<0)L.hairStyle='bald';if(l.b!==1)L.beard=null};
+  if(['nain','halfelin','gnome','fee'].includes(race))L.size='small';if(['elfe','gnome','fee','orque'].includes(race))L.oreilles=1;
+  if(race==='elfe'){cheveux('#f0dc9a');if(l.s<0&&(!B.hairStyle||B.hairStyle==='court'))L.hairStyle='long'}
+  else if(race==='nain'){cheveux('#b8541e');if(l.b!==0&&!L.mask&&!L.beard)L.beard=l.c>=0?CHEV[l.c]:L.hair||'#b8541e'}
+  else if(race==='halfelin'){if(l.s<0)L.hairStyle='boucles';cheveux('#8a5a30')}
+  else if(race==='orque')peau('#7fae5a');
+  else if(race==='gnome')cheveux('#f4f0f4');
+  else if(race==='drakeide'){peau('#3f9fb0');nu();L.dragon=L.skin;L.tail=L.skin}
+  else if(race==='felin'){peau('#e0a05a');nu();L.queueC=L.skin}
+  else if(race==='fee'){cheveux('#ff8ac8');L.ailes=1}return L}
+/* museau, défenses, moustaches : par-dessus le visage */
+function raceI(I,L){const{d,o,p,f}=I,sk=L.skin;if(!L.race||L.helm==='closed'||L.mask)return;
+  if(L.race==='orque'){f('M-1.15 2.55 L-.95 1.05 L-.4 2.5Z M1.75 2.5 L1.6 1 L1 2.5Z','#fff8e0');d('M-1.15 2.55 L-.95 1.05 L-.4 2.5 M1.75 2.5 L1.6 1 L1 2.5','#1a1122',.18)}
+  else if(L.race==='drakeide'){const cl=lumH(sk,.3);p('M-1 .7 C-.6 .1 1.1 .1 1.5 .7 C2.5 1.7 2.5 2.7 1.6 3.3 Q.25 3.9 -1.1 3.3 C-2 2.7 -2 1.7 -1 .7Z',cl);d('M-.55 1.35 l.42 .3 M1.05 1.35 l-.42 .3','#1a1122',.3);d('M-1.55 2.45 Q.25 3.25 2.05 2.45',lum(sk,-.55),.28);f('M-1.1 2.62 L-.6 2.82 L-.8 3.4Z M1.6 2.62 L1.1 2.82 L1.3 3.4Z','#ffffff');if(L.helm!=='hood'){for(const[x,y,s]of[[-2.3,-.9,1],[2.5,-.9,1],[-2.9,.5,.8],[3,.5,.8]])d(`M${x-.4*s} ${y-.2} q${.4*s} .6 ${.8*s} 0`,lum(sk,-.4),.24,.8);if(!L.helm)for(const[y,h]of[[-1.5,1.3],[-2.7,1.7]])p(`M-.45 ${y} L.1 ${y-h} L.65 ${y}Z`,'#f2b04a')}}
+  else if(L.race==='felin'){o(-.35,1.75,.95,.7,'#fff4e4',.9);o(.85,1.75,.95,.7,'#fff4e4',.9);f('M-.2 .95 L.75 .95 L.27 1.55Z','#ff7a8a');d('M.27 1.5 L.27 1.95 M-.5 2.05 Q-.1 2.4 .27 1.95 Q.65 2.4 1.05 2.05','#4a2420',.24);d('M-1.5 1.5 L-3.6 1.1 M-1.5 1.9 L-3.5 2.2 M2 1.5 L4 1.1 M2 1.9 L3.9 2.2','#fff8ee',.2,.95)}}
+/* couvre-chefs des nouvelles classes */
+function coiffeI(I,L){const{p,f,l,d,e,o,el}=I,H=L.helm,m=L.metal;
+  if(H==='kabuto'){p('M-3.7 -.8 C-4 -5.3 4 -5.3 3.7 -.8 Q0 -2 -3.7 -.8Z',m);p('M-3.6 -1.3 L-5.3 1.9 L-3.3 2.4 L-2.9 -.9Z',m);p('M3.6 -1.3 L5.3 1.9 L3.3 2.4 L2.9 -.9Z',m);d('M-4.3 .4 L-3 .7 M4.3 .4 L3 .7','#1a1122',.28);p('M-.5 -2.4 C-3 -3.2 -3.9 -4.8 -3.7 -6.7 C-2.6 -5 -1.4 -4.2 .1 -3.9 C1.6 -4.2 2.8 -5 3.9 -6.7 C4.1 -4.8 3.2 -3.2 .7 -2.4Z',L.horn);o(.1,-2.9,.55,.55,'#fff4c0')}
+  else if(H==='goggles'){d('M-3.4 -1.6 Q0 -2.7 3.4 -1.6','#1a1122',1.15);d('M-3.4 -1.6 Q0 -2.7 3.4 -1.6','#7a4a24',.75);for(const x of[-1.15,1.35]){p(el(x,-2.1,1.15,1.05),'#c8963a');o(x,-2.1,.72,.65,'#7ae0ff');o(x-.25,-2.35,.24,.2,'#ffffff',.95)}}
+  else if(H==='tricorne'){p('M-2.7 -1.9 C-2.9 -5.2 2.9 -5.2 2.7 -1.9Z',L.hat);p('M-5.6 -2.9 C-4.4 -1.9 -2.6 -3.6 0 -3.7 C2.6 -3.6 4.4 -1.9 5.6 -2.9 C5 -.6 2.6 -1 0 -1 C-2.6 -1 -5 -.6 -5.6 -2.9Z',L.hat);d('M-5.2 -2.5 C-4.2 -1.6 -2.4 -3.2 0 -3.3 C2.4 -3.2 4.2 -1.6 5.2 -2.5',L.hatBand,.4);o(0,-2.2,.7,.62,'#f4f0e8');o(-.25,-2.25,.17,.19,'#1a1122');o(.27,-2.25,.17,.19,'#1a1122')}
+  else if(H==='haut'){p('M-2.3 -1.9 L-2.7 -6.3 Q0 -7 2.8 -6.3 L2.4 -1.9 Q0 -1.2 -2.3 -1.9Z',L.hat);f('M-2.35 -2.3 Q0 -1.6 2.45 -2.3 L2.5 -3.3 Q0 -2.6 -2.45 -3.3Z',L.hatBand);p('M-4.5 -1.7 C-3.4 -2.7 3.4 -2.7 4.5 -1.7 C3 -.8 -3 -.8 -4.5 -1.7Z',L.hat);d('M-1.8 -5.6 L-1.6 -3.8','#ffffff',.35,.6)}
+  else if(H==='plumes'){for(const[a,c]of[[-.55,'#f4f0e8'],[.5,'#e07a2a'],[0,L.feather]])I.at(a*2.4,-2.2,a,1,()=>{p('M0 0 C-1.1 -1.4 -1 -3.4 0 -4.6 C1 -3.4 1.1 -1.4 0 0Z',c);d('M0 -.2 L0 -3.8','#1a1122',.18,.6)});d('M-3.4 -1.4 Q0 -2.5 3.4 -1.4','#1a1122',1.2);d('M-3.4 -1.4 Q0 -2.5 3.4 -1.4','#c0392f',.8);for(const x of[-1.8,0,1.8])o(x,-2+Math.abs(x)*.12,.25,.25,'#f2c14e')}}
+/* armes des nouvelles classes */
+function arme2(I,L,x,y,s){const{p,f,l,d,e,o,el,at,glow}=I,ST='#d8e2ec',W='#6e4a2a',GO='#e0b23e';
+  switch(L.weapon){
+    case'katana':at(x,y,.26,s,()=>{p('M-.4 -1 C-.5 -4 0 -7 1.3 -9.4 C1.4 -6.6 1 -3.6 .5 -1Z',ST);d('M.1 -1.4 C.1 -4 .5 -6.6 1.1 -8.4','#ffffff',.22);l('M0 -.4 L-.15 2.1','#33202a',.6);d('M-.35 .4 L.25 .7 M-.4 1.1 L.2 1.4','#e8d8b8',.2);p(el(0,-.8,1.05,.42),GO)});break;
+    case'coutelas':at(x,y,.24,s,()=>{p('M-.5 -.9 C-.7 -3.6 -.3 -6 1.9 -7.9 C1.9 -5 1.4 -2.6 .6 -.9Z',ST);d('M0 -1.4 C0 -3.6 .5 -5.4 1.5 -6.8','#ffffff',.22);l('M0 -.3 L0 1.3',W,.55);d('M-.9 -.8 Q2.2 -.9 1.3 .8 Q.9 1.5 .1 1.4','#1a1122',.75);d('M-.9 -.8 Q2.2 -.9 1.3 .8 Q.9 1.5 .1 1.4',GO,.42)});break;
+    case'flask':at(x,y,.1,s,()=>{glow(0,-2.6,3.2,L.orb,.5);p('M-.5 -6 L.6 -6 L.6 -4.4 C2.6 -3.6 2.5 -.6 .1 -.5 C-2.4 -.6 -2.5 -3.6 -.5 -4.4Z','#dff4f8');f('M-1.75 -2.8 Q0 -2.3 1.85 -2.8 C2 -1.4 1.2 -.9 .1 -.9 C-1.1 -.9 -1.9 -1.5 -1.75 -2.8Z',L.orb);o(-.5,-1.8,.25,.25,'#fff',.8);o(.6,-3.1,.2,.2,L.orb);p('M-.7 -6.8 L.8 -6.8 L.65 -5.8 L-.55 -5.8Z','#a8743a')});break;
+    case'arbalete':at(x,y,.12,s,()=>{l('M0 1.4 L0 -5.6',W,.95);l('M-3 -3.4 Q0 -6.6 3 -3.4','#8a929c',.6);d('M-3 -3.4 L0 -1.8 L3 -3.4','#f0ead8',.2);l('M0 -1.8 L0 -7','#d8c8a0',.22);p('M-.45 -6.8 L0 -8.2 L.45 -6.8Z',ST)});break;
+    case'cartes':glow(x,y-2.4,3.2,L.hatBand||'#ff8ae0',.5);for(const[a,c]of[[-.45,'#ff8ae0'],[0,'#8ad8ff'],[.45,'#ffe06a']])at(x,y,a+.15,s,()=>{p('M-1 -4.8 L1 -4.8 L1 -1.2 L-1 -1.2Z','#fffaf0');f('M0 -4 L.6 -3 L0 -2 L-.6 -3Z',c)});break}}
 /* coiffures dessinées derrière la tête, puis devant */
 function cheveuxDos(I,L){const{p,d,e}=I,h=L.hair,s=L.hairStyle;
   if(s==='queue'){p('M2 -2.6 C5 -4.6 7.2 -1.6 6 1.6 C5.6 3.2 6 4 6.6 4.8 C4.6 4.8 3.6 3 4 .8 C4.2 -.6 3.4 -1.4 2 -1.4Z',h);d('M4 -2.4 C5.6 -1.6 5.4 .6 5 2.6',lum(h,.4),.28,.7)}
@@ -1703,7 +1839,7 @@ function cheveuxDevant(I,L){const{p,d,e,o}=I,h=L.hair,s=L.hairStyle;
   if(s==='boucles')for(const[x,y,r]of[[-2.7,-2.6,1.35],[-1,-3.6,1.5],[1,-3.6,1.5],[2.7,-2.5,1.35]])e(x,y,r,r,h);
   else if(s==='pics'){p('M-3.6 -.2 L-4.6 -3 L-3 -2.7 L-3.2 -5.4 L-1.3 -4 L-.4 -6.6 L.9 -4.2 L2.8 -5.8 L2.8 -3 L4.6 -3.2 L3.6 -.2 C3 -1.6 1 -1.9 0 -1.6 C-1.4 -1.9 -3 -1.5 -3.6 -.2Z',h);d('M-1.9 -3.2 L-1.4 -2.4 M.4 -4.4 L.3 -3 M2.1 -3.8 L1.7 -2.6',lum(h,.45),.3,.8)}
   else return false;return true}
-function visageI(I,L){const{d,o,p,f,el}=I,v=L.visage;if(!v)return;
+function visageI(I,L){raceI(I,L);const{d,o,p,f,el}=I,v=L.visage;if(!v)return;
   if(v==='cils'||v==='levres'||v==='paillettes')d('M-1.75 -.1 L-2.35 -.5 M-1.6 -.35 L-2 -.85 M2.05 -.1 L2.65 -.5 M1.9 -.35 L2.3 -.85','#1a1122',.3);
   if(v==='levres'&&!L.beard&&!L.mask)f('M-.55 1.95 Q-.05 1.6 .3 1.85 Q.65 1.6 1.15 1.95 Q.3 2.85 -.55 1.95Z','#d8345a');
   if(v==='paillettes')for(const[x,y,c]of[[-2.2,1.4,'#ffe06a'],[-1.6,1.8,'#ff9ad0'],[-2.6,.9,'#a8e0ff'],[2.4,1.4,'#ffe06a'],[1.9,1.85,'#ff9ad0'],[2.8,.9,'#a8e0ff']])o(x,y,.24,.24,c);
@@ -1712,7 +1848,7 @@ function visageI(I,L){const{d,o,p,f,el}=I,v=L.visage;if(!v)return;
   if(v==='bandeau'){d('M-3.2 -1.4 L3.3 -.2','#1a1420',.4);p('M.5 -.6 L2.4 -.35 Q2.5 1.4 1.4 1.5 Q.4 1.3 .5 -.6Z','#2a2230')}}
 /* dessine le personnage à la taille exacte demandée (w pixels de large) : net à tous les zooms */
 function getSpr(key,w=160,h){
-  const lk=h&&h.look&&TENUE[key]?h.look:null;w=Math.max(20,Math.round(w));const id=key+'@'+w+(lk?'#'+cleLook(lk):'');if(SPR[id])return SPR[id];const L=lk?lookDe(key,lk):LOOKS[key],H=Math.ceil(w*1.1);
+  const lk=h&&h.look&&TENUE[key]?h.look:null,ra=h&&h.race&&TENUE[key]?h.race:'';w=Math.max(20,Math.round(w));const id=key+'@'+w+(lk?'#'+cleLook(lk):'')+(ra?'~'+ra:'');if(SPR[id])return SPR[id];const L=lk||ra?lookDe(key,lk,ra):LOOKS[key],H=Math.ceil(w*1.1);
   const c=mk(w,H),cg=c.getContext('2d');cg.scale(w/20,w/20);DRAW[L.t](cg,L);relief(c,w,H);
   const der=fn=>{const o=mk(w,H);fn(o.getContext('2d'));return o};
   const f=der(g=>{g.translate(w,0);g.scale(-1,1);g.drawImage(c,0,0)});
@@ -1729,7 +1865,7 @@ const monsterAt=(x,y)=>G.monsters.find(m=>!m.dead&&m.x===x&&m.y===y)||null;
 const friendAt=(x,y)=>G.heroes.find(h=>h.x===x&&h.y===y)||G.allies.find(a=>!a.dead&&a.x===x&&a.y===y)||null;
 const chestAt=(x,y)=>G.chests.find(c=>c.x===x&&c.y===y)||null;
 function leader(){const l=G.heroes[G.leaderIdx];if(l&&!l.down)return l;return G.heroes.find(h=>!h.down)}
-const items=h=>Object.values(h.equip).filter(Boolean).concat(setBonusObjs(h));
+const items=h=>Object.values(h.equip).filter(Boolean).concat(setBonusObjs(h),dons(h));
 const isum=(h,k)=>items(h).reduce((s,i)=>s+(i.drole&&trempe(i,k)?0:i[k]||0),0);
 const statOf=(h,k)=>h.stats[k]+items(h).reduce((s,i)=>s+((i.stats&&i.stats[k])||0),0);
 const maxHp=h=>h.kind==='hero'?h.hpMax+isum(h,'hp')+(a_(h,'t0')?h.lvl:0):h.hpMax;
@@ -1752,7 +1888,7 @@ function atkBonus(e,stat){const b=(hasSt(e,'inspire')?2:0)-(hasSt(e,'weak')?2:0)
 function dmgBonus(h,stat){return mod(statOf(h,stat))+isum(h,'dmg')+(hasSt(h,'rage')?3:0)+(hasSt(h,'inspire')?2:0)}
 function healBonus(h){return mod(statOf(h,CLASSES[h.cls].spell))+isum(h,'soin')}
 function basicRange(h){const c=h.equip.arme&&h.equip.arme.cat;return c==='arc'?7:c==='arcane'?6:1}
-function critMin(h){return h.kind==='hero'&&h.equip.arme&&h.equip.arme.fx==='crit'?18:20}
+function critMin(h){return h.kind==='hero'&&h.equip.arme&&h.equip.arme.fx==='crit'?18:aDon(h,'crit')?19:20}
 function canEquip(h,it){const C=CLASSES[h.cls];if(it.slot==='arme')return C.weap.includes(it.cat);if(it.set&&it.set!==h.cls)return false;if(ARMSLOTS.includes(it.slot))return ARMORD.indexOf(it.cat)<=ARMORD.indexOf(C.armor);return true}
 const isVisTile=(x,y)=>G.map&&x>=0&&y>=0&&x<G.map.W&&y<G.map.H&&G.map.vis[y*G.map.W+x]===1;
 
@@ -1834,7 +1970,7 @@ function renderGaston(msg){VX.ecran(gastC.ok?'avait jamais trouvé':msg||'Halte-
     <div class="gastb">${c.ord.map(i=>`<button class="btn" data-g="${i}" ${c.bad.includes(i)?'disabled':''}>${GAST.r[i][0]}</button>`).join('')}<button class="btn red" id="gNo">Laisser Gaston cuver</button></div>`;
   $('#gNo').onclick=closeGaston;document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;if(GAST.r[i][1]===1){c.ok=1;sfx.win();renderGaston('')}else{c.bad.push(i);if(c.bad.length>=4)honte('gaston');sfx.bourde();renderGaston(GAST.r[i][1])}})}
 function closeGaston(){hideScreens();refreshUI()}
-function itScore(h,it){if(!it)return-1;const C=CLASSES[h.cls];let v=it.ca*3+it.hit*3+it.dmg*3+it.hp*.5+it.soin*(C.role==='soin'?3:0);for(const k in it.stats)v+=it.stats[k]*(k===C.prim||k===C.atk?2.5:k==='CON'?2:.5);if(it.slot==='arme')v+=dAvg(it.dice)*1.5+(it.fx?4:0)+(h.cls==='rodeur'&&it.cat==='arc'?12:0);return v}
+function itScore(h,it){if(!it)return-1;const C=CLASSES[h.cls];let v=it.ca*3+it.hit*3+it.dmg*3+it.hp*.5+it.soin*(C.role==='soin'?3:0);for(const k in it.stats)v+=it.stats[k]*(k===C.prim||k===C.atk?2.5:k==='CON'?2:.5);if(it.slot==='arme')v+=dAvg(it.dice)*1.5+(it.fx?4:0)+((h.cls==='rodeur'||h.cls==='dompteur')&&it.cat==='arc'?12:0);return v}
 /* rattrapage : même niveau, même équipement et même bourse qu'une équipe arrivée à pied */
 function gastonBoost(){const neuf=new Set();if(G.q&&G.q.leg)return neuf;
   for(const h of G.heroes){h.down=false;h.st=[];h.cds={};h.xp=Math.max(h.xp||0,GAST.xp);while(h.lvl<LVMAX&&h.xp>=XPN[h.lvl+1])levelUp(h)}
@@ -2767,7 +2903,8 @@ let toastT;function toast(html,ms=2600){const t=$('#toast');t.innerHTML=html;t.s
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 function hideScreens(){VX.stop();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'))}
 const screenOpen=()=>!!document.querySelector('.screen.on');
-function setHud(on){['#top','#tools','#log','#bar','#party','#miniW','#skInfo'].forEach(s=>$(s).style.display=on?'':'none')}
+let raceDit=0;
+function setHud(on){if(on&&!raceDit&&G.heroes.some(h=>!h.race)){raceDit=1;setTimeout(()=>toast('🧬 Nouveau : vos héros peuvent choisir une race ! Touchez un héros pour ouvrir sa fiche.',6000),2500)}['#top','#tools','#log','#bar','#party','#miniW','#skInfo'].forEach(s=>$(s).style.display=on?'':'none')}
 function itemTag(it,extra=''){return `<span class="it bor${it.rar} ${extra}" data-id="${it.id}"><span>${icoOf(it)}</span><span class="rar${it.rar}">${it.nom}</span></span>`}
 
 function refreshUI(){
@@ -2795,7 +2932,7 @@ function renderBar0(){
   if(!h){const a=G.active;b.innerHTML=a?`<div class="who"><img src="${getSpr(a.kind==='hero'?a.cls:a.key,160,a).url}"><div><b>${a.nom}</b><small>${a.side==='M'?'tour de l\'ennemi…':'allié'}</small></div></div>`:'';return}
   const C=CLASSES[h.cls];
   b.innerHTML=`<div class="who"><img src="${getSpr(h.cls,160,h).url}"><div><b>${h.nom}</b><small>${C.nom} · ${h.acted?'action utilisée':'1 action disponible'}</small></div></div>
-   <button class="btn ${h.rolled?'':'gold'}" id="bRoll" ${h.rolled?'disabled':''} title="Espace">🎲 Déplacement (1d6+${a_(h,'t3')?3:2})</button><span class="mv">${h.rolled?G.moves+' pas':'—'}</span>
+   <button class="btn ${h.rolled?'':'gold'}" id="bRoll" ${h.rolled?'disabled':''} title="Espace">🎲 Déplacement (1d6+${pasDe(h)})</button><span class="mv">${h.rolled?G.moves+' pas':'—'}</span>
    <button class="sk ${G.pending&&G.pending.type==='basic'?'sel':''}" id="bAtk" ${h.acted?'disabled':''} title="Attaque de base (A) : ${h.equip.arme?h.equip.arme.dice:'1d4'} ${sgn(dmgBonus(h,wStat(h)))}, portée ${basicRange(h)}"><span class="k">A</span>⚔️</button>
    ${heroSk(h).map((id,i)=>{const sk=skOf(h,id),cd=h.cds[id]||0;return `<button class="sk ${G.pending&&G.pending.id===id?'sel':''} ${h.acted||cd>0?'off':''}" data-sk="${id}" title="${sk.nom} — ${sk.desc.replace(/<[^>]*>/g,'')} (recharge ${sk.cd} t.)"><span class="k">${i+1}</span>${sk.ico}${cd>0?`<span class="cd">${cd}</span>`:''}</button>`}).join('')}
    <button class="btn" id="bPot" ${G.potions&&!h.acted?'':'disabled'}>🧪 ${G.potions}</button>${peutBisou()?'<button class="btn gold" id="bBisou" title="Bisou de Papa">💋</button>':''}${peutBalle()?'<button class="btn gold" id="bBalle" title="Lancer la balle : Lilly passera son tour à la chercher">🎾 Balle</button>':''}
@@ -2842,7 +2979,7 @@ async function rollMove(){
     if(G.moves>0&&G.reachRes&&G.reachRes.dist.some((d,i)=>d>0&&!occupantAt(i%G.map.W,Math.floor(i/G.map.W)))){toast(`Il vous reste ${G.moves} pas : cliquez une case en surbrillance`,1600);return}
     G.busy=true;const r=rollExpr('2d6+3');await showDice(r.dice,`Déplacement de l'équipe : ${r.txt} = ${r.total} pas`);G.moves=r.total;G.busy=false;computeReach();refreshUI();return}
   const h=G.turnHero;if(!h||h.rolled)return;
-  G.busy=true;const r=rollExpr(a_(h,'t3')?'1d6+3':'1d6+2');let mv=r.total;if(porte(h,'bottes')){if(rand(5))mv++;else{mv=Math.max(1,mv-2);say(h,'Je… tourne… en rond !')}}if(hasSt(h,'slow'))mv=Math.max(1,Math.floor(mv/2));if(hasSt(h,'root'))mv=0;
+  G.busy=true;const r=rollExpr('1d6+'+pasDe(h));let mv=r.total;if(porte(h,'bottes')){if(rand(5))mv++;else{mv=Math.max(1,mv-2);say(h,'Je… tourne… en rond !')}}if(hasSt(h,'slow'))mv=Math.max(1,Math.floor(mv/2));if(hasSt(h,'root'))mv=0;
   await showDice(r.dice,`${h.nom} se déplace : ${r.txt} = ${r.total}${hasSt(h,'slow')?' (ralenti : '+mv+')':''}`);
   G.moves=mv;h.rolled=true;G.busy=false;afterAction(h);
 }
@@ -2884,7 +3021,7 @@ function afterAction(h){
 }
 function endTurn(){if(!G.turnHero||G.busy)return;G.turnId++;const r=G.endRes;G.turnHero=null;G.pending=null;G.moves=0;G.reachRes=null;G.hoverPath=null;G.endRes=null;refreshUI();r&&r()}
 async function attackRoll(src,tgt,bonus,cmin=20){
-  const r=1+rand(20),ca=caOf(tgt),tot=r+bonus,crit=r>=cmin,hit=crit||(r!==1&&tot>=ca);
+  let r=1+rand(20);if(r===1&&aDon(src,'chance')){r=1+rand(20);float(src,'🍀 Relance !','#8ef08e')}const ca=caOf(tgt),tot=r+bonus,crit=r>=cmin,hit=crit||(r!==1&&tot>=ca);
   await showDice([{f:20,v:r}],`${src.nom} → ${tgt.nom} : ${r} ${sgn(bonus)} = ${tot} contre CA ${ca}${crit?' — CRITIQUE !':hit?' — touché':r===1?' — échec critique':' — raté'}`,hit);
   return{hit,crit,r,tot};
 }
@@ -2909,7 +3046,7 @@ async function heroStrike(h,tgt,o){
 async function dealDamage(src,tgt,dmg,crit){
   if(tgt.dead||tgt.down)return 0;
   if(hasSt(tgt,'curse'))dmg+=3;if(hasSt(tgt,'mark'))dmg+=1+rand(6);if(hasSt(tgt,'rage'))dmg=Math.ceil(dmg/2);
-  merite(src,Math.min(dmg,tgt.hp));merite(tgt,dmg*.6);tgt.hp-=dmg;tgt.flash=.15;float(tgt,(crit?'💥 ':'')+'-'+dmg,crit?'#ffd24a':'#ff6a5a',crit);sfx.touche(src,tgt,crit);const mel=src&&cheb(src,tgt)<=1;goreFx(tgt,crit);recoil(tgt,src,mel?(crit?4:2.5):1.5);if(mel)G.hitStop=Math.max(G.hitStop||0,crit?.09:.045);sparks(tgt.x*16+8,tgt.y*16+6,'#ffd27a',crit?10:4);if(crit){shake(3);G.fx.push({k:'flash',x:tgt.x*16+8,y:tgt.y*16+6,r:16,t:0,d:.25,col:'#ffd24a'})}
+  merite(src,Math.min(dmg,tgt.hp));merite(tgt,dmg*.6);tgt.hp-=dmg;if(tgt.hp<=0&&!tgt.ach&&aDon(tgt,'acharne')){tgt.ach=1;tgt.hp=1;float(tgt,'Même pas mal !','#ffd24a',true);log(`👹 <b>${tgt.nom}</b> refuse de tomber !`,'sys')}tgt.flash=.15;float(tgt,(crit?'💥 ':'')+'-'+dmg,crit?'#ffd24a':'#ff6a5a',crit);sfx.touche(src,tgt,crit);const mel=src&&cheb(src,tgt)<=1;goreFx(tgt,crit);recoil(tgt,src,mel?(crit?4:2.5):1.5);if(mel)G.hitStop=Math.max(G.hitStop||0,crit?.09:.045);sparks(tgt.x*16+8,tgt.y*16+6,'#ffd27a',crit?10:4);if(crit){shake(3);G.fx.push({k:'flash',x:tgt.x*16+8,y:tgt.y*16+6,r:16,t:0,d:.25,col:'#ffd24a'})}
   if(tgt.hp<=0)await kill(tgt,src);
   refreshUI();await sleep(120);return dmg;
 }
@@ -2920,14 +3057,14 @@ async function kill(e,src){
   if(e.def.vies&&!e.neuf){e.neuf=1;e.hp=Math.ceil(e.hpMax*.25);e.st=[];sfx.boss();banner('Les chats ont neuf vies !','Et de une…');say(e,'Vous croyiez vraiment que c\'était fini ?');SPELL.heal(e);refreshUI();await sleep(700);return}
   if(e.def.fin)say(e,e.def.fin);else if(e.stag)say(e,rnd(['Je vais mettre ça dans mon rapport de stage…','Je n\'aurai jamais ma validation…','Finalement, je vais faire du commerce.']));else if(e.def.poule)say(e,'Cooooot…');
   e.dead=true;sfx.mort(e);burst(e,e.side==='M'?'#a02a2a':'#e8e2cc',16,60);
-  if(e.kind==='ally'){G.allies=G.allies.filter(a=>a!==e);log(`${e.nom} retombe en poussière.`);return}
+  if(e.kind==='ally'){G.allies=G.allies.filter(a=>a!==e);log(`${e.nom} ${e.fin||'retombe en poussière.'}`);return}
   G.monsters=G.monsters.filter(m=>m!==e);log(`☠️ ${e.nom} est vaincu${e.def.f?'e':''}.`,'sys');gainXp(xpOf(e),e);
   if(e.boss){G.bossDead=true;sfx.win();banner(`${e.nom} est vaincu${e.def.f?'e':''} !`,G.floor===4?'Le sol se fend : un passage descend plus bas…':G.floor<LASTF?'L\'escalier vers les profondeurs s\'ouvre…':'Plus personne ne vous fera de câlin… pour aujourd\'hui.');
     G.stairs={x:e.x,y:e.y};G.map.lights.push({x:e.x,y:e.y,r:3});
     const loot=[randomLoot(G.floor,2),randomLoot(G.floor,Math.random()<.3?3:2)];if(Math.random()<.3){const sl=rnd(['arme','armure','tete','bras','jambes','anneau','amulette']);loot[1]=makeItem(sl,G.floor,4,partyCat(sl))}if(Math.random()<.5)loot.push(makeSetItem(rnd(G.heroes).cls,rnd(ARMSLOTS),G.floor));
-    const gold=40+etq()*30+rand(20);G.gold+=gold;G.bag.push(...loot);G.potions+=2;lootMsg(loot,2,gold);return}
+    const flair=G.heroes.some(h=>aDon(h,'or'))?1.25:1,gold=Math.round((40+etq()*30+rand(20))*flair);G.gold+=gold;G.bag.push(...loot);G.potions+=2;lootMsg(loot,2,gold);return}
   const loot=[];let pot=0;if(rand(100)<17)loot.push(randomLoot(G.floor));if(rand(100)<10)pot=1;
-  const gold=2+rand(5)+etq()*3;G.gold+=gold;
+  const gold=Math.round((2+rand(5)+etq()*3)*(G.heroes.some(h=>aDon(h,'or'))?1.25:1));G.gold+=gold;
   if(loot.length||pot)G.bag.push(...loot),G.potions+=pot,lootMsg(loot,pot,gold);else{log(`💰 +${gold} pièces d'or`,'loot');float(e,'+'+gold+' or','#f2c14e')}
 }
 function lootMsg(loot,pot,gold=0){const parts=loot.map(it=>itemTag(it));if(gold)parts.unshift(`<span class="it bor4">💰 <span class="gold-t">${gold} or</span></span>`);if(gold)log(`💰 +${gold} pièces d'or`,'loot');if(pot)parts.push(`<span class="it bor1">🧪 <span class="rar1">${pot} potion${pot>1?'s':''}</span></span>`);toast('<b>Butin !</b><br>'+parts.join(''),3200);loot.forEach(it=>log(`🎁 Butin : <span class="rar${it.rar}">${it.nom}</span> (${RAR[it.rar].n})`,'loot'));if(pot)log(`🧪 +${pot} potion(s)`,'loot')}
@@ -2940,7 +3077,7 @@ async function openChest(c){
 }
 async function usePotion(h,t){
   if(!G.potions||!t)return;G.busy=true;G.potions--;const per=G.q&&G.q.perimee>0;if(per)G.q.perimee--;if(G.mode==='combat')h.acted=true;
-  const r=rollExpr(`2d4+${4+etq()*3}`);await showDice(r.dice,`Potion : ${r.txt} = ${r.total} PV`);sfx.potion();healEnt(t,r.total);log(`🧪 ${t.nom} boit une potion (+${r.total})`,'heal');apresPotion(t,per);
+  const r=rollExpr(`2d4+${4+etq()*3}`),pq=aDon(h,'potion')?Math.round(r.total*1.5):r.total;await showDice(r.dice,`Potion : ${r.txt} = ${r.total} PV${pq>r.total?` × 1,5 = ${pq}`:''}`);sfx.potion();healEnt(t,pq);log(`🧪 ${t.nom} boit une potion (+${pq})`,'heal');apresPotion(t,per);
   G.busy=false;G.pending=null;if(G.mode==='combat')afterAction(h);else refreshUI();
 }
 async function heroBasic(h,m){
@@ -2972,8 +3109,8 @@ async function execSkill(h,sk,t){
       if(sk.st)for(const m of tg)if(!m.dead)for(const s of sk.st)addSt(m,s.k,s.t,s.k==='taunt'?h.id:s.v);
       if(sk.self)for(const s of sk.self)addSt(h,s.k,s.t,s.v);if(!tg.length&&!sk.self)log('Aucun ennemi à portée.');break}
     case 'summon':{G.allies.filter(a=>!a.dead).forEach(a=>{a.dead=true;burst(a,'#e8e2cc')});G.allies=[];const tile=freeTilesNear(h,1)[0];
-      if(tile){const a={id:'a'+(++UID),kind:'ally',side:'H',key:'skelAllie',nom:'Squelette relevé',def:{spd:4,rng:1,dmg:`1d8+${1+etq()}`},x:tile.x,y:tile.y,rx:tile.x,ry:tile.y,hp:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)),hpMax:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)),ca:12+etq(),atk:prof(h)+(sk.fort?5:3),st:[],ph:0};
-        G.allies.push(a);a.init=0;G.order.splice(G.turnIdx+1,0,a);SPELL.summon(a);log('💀 Un squelette se relève pour combattre à vos côtés !','sys')}break}
+      if(tile){const a={id:'a'+(++UID),kind:'ally',side:'H',key:sk.what?sk.what.key:'skelAllie',nom:sk.what?sk.what.nom:'Squelette relevé',fin:sk.what&&sk.what.fin,look:h.look,race:h.race,def:{spd:4,rng:1,dmg:`1d8+${1+etq()}`},x:tile.x,y:tile.y,rx:tile.x,ry:tile.y,hp:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)*(aDon(h,'bete')?1.4:1)),hpMax:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)*(aDon(h,'bete')?1.4:1)),ca:12+etq(),atk:prof(h)+(sk.fort?5:3),st:[],ph:0};
+        G.allies.push(a);a.init=0;G.order.splice(G.turnIdx+1,0,a);SPELL.summon(a,sk.what?sk.what.col:undefined);log(sk.what?sk.what.cri:'💀 Un squelette se relève pour combattre à vos côtés !','sys')}break}
   }
   G.act=null;G.busy=false;afterAction(h);
 }
@@ -2982,6 +3119,21 @@ async function execSkill(h,sk,t){
 const plusTard=(ms,fn)=>{const M=G.map;setTimeout(()=>{if(G.map===M&&!G.over)fn()},ms)};
 /* --- Chamailleries : [moment, [qui, réplique], ...]. qui = une classe, ou a/b/c = n'importe quel héros --- */
 const DIAL=[
+ ['debut',['gardien','Je ne bouge plus.'],['a','C\'est une stratégie ?'],['gardien','C\'est mon armure.']],
+ ['debut',['chevnoir','La nuit tombe sur vous !'],['a','Il est quatorze heures.']],
+ ['debut',['samourai','Un seul coup suffira.'],['a','Tu avais dit ça hier. Quatorze fois.']],
+ ['debut',['pirate','À l\'abordage !'],['a','On est sous terre.'],['pirate','… À l\'abordage quand même !']],
+ ['debut',['artificier','Reculez tous, je l\'ai fabriqué ce matin !'],['a','RECULEZ TOUS !']],
+ ['debut',['illusionniste','Lequel de nous deux est le vrai ?'],['a','Celui qui parle.'],['illusionniste','Zut.']],
+ ['explore',['dompteur','Qui a encore donné du saucisson au loup ?'],['a','Pas moi.'],['b','Il avait l\'air triste.']],
+ ['explore',['alchimiste','Ne buvez pas la fiole verte.'],['a','Et si c\'est fait ?'],['alchimiste','Alors ne courez pas.']],
+ ['explore',['chaman','Les esprits disent d\'aller à gauche.'],['a','C\'est un mur.'],['chaman','Ils traversent les murs, eux.']],
+ ['explore',['pirate','D\'après ma carte, le trésor est ici.'],['a','C\'est une carte de restaurant.']],
+ ['rate',['samourai','C\'était un avertissement. Très honorable.']],
+ ['rate',['artificier','C\'est un prototype.']],
+ ['rate',['illusionniste','Vous avez cru que je ratais. C\'était l\'illusion.']],
+ ['fin',['chevnoir','Je ne souris pas. C\'est l\'armure qui fait ça.']],
+ ['fin',['alchimiste','Quelqu\'un a vu mon autre sourcil ?']],
  ['debut',['chevalier','Je charge !'],['voleur','Il est où, le monstre ?'],['chevalier','… Derrière nous.']],
  ['debut',['a','On a un plan ?'],['b','Oui : ne pas mourir.'],['a','C\'était déjà le plan la dernière fois.']],
  ['debut',['paladin','Au nom de la Lumière !'],['a','Elle a un nom, au moins, sur le contrat ?']],
@@ -3066,12 +3218,15 @@ async function bourde(h,m){
     burst(m,'#ffffff',22,70);say(m,'Cot ?');fin('Sort raté !',`${nom} devient une poule. Elle est plus forte.`);honte('poulet');return true};
   const casque=()=>{addSt(h,'stun',2);say(h,'Mmmpf ! Mmmmpf !!');fin('Coincé dans son casque !',h.nom+' passera son prochain tour à tirer dessus.');honte('casque')};
   const C=h.cls;
-  if(C==='chevalier'||C==='paladin'||C==='barbare')casque();
-  else if(C==='sorcier'||C==='druide'){if(!poule()){addSt(h,'weak',2);say(h,'C\'était… un tir de sommation.');fin('Pouf !','Le sort sort par le mauvais bout : sourcils brûlés, attaque affaiblie.')}}
-  else if(C==='voleur'){const v=Math.min(G.gold,4+rand(6)+G.floor*4);G.gold-=v;say(h,'Belle prise ! … Attendez, c\'est ma bourse.');fin('Se vole tout seul !',v?`${v} or disparaissent dans la manœuvre.`:'Heureusement, la bourse était vide.');honte('voleur')}
-  else if(C==='rodeur'){const a=rnd(G.heroes.filter(x=>x!==h&&!x.down));if(a){const v=Math.min(a.hp-1,2+G.floor);if(v>0){a.hp-=v;a.flash=.15;float(a,'-'+v,'#ff6a5a')}say(a,'AÏE ! Mon derrière !');fin('Tir ami !',`La flèche finit dans le postérieur de ${a.nom}.`);honte('fleche')}}
-  else if(C==='clerc'){const v=Math.ceil(m.hpMax*.1);if(!m.dead)healEnt(m,v);say(h,'Oups. L\'habitude.');fin('Mauvais patient !',`${h.nom} vient de soigner ${m.nom}.`);honte('soin')}
+  if(CLASSES[C].role==='tank')casque();
+  else if(C==='sorcier'||C==='druide'||C==='illusionniste'){if(!poule()){addSt(h,'weak',2);say(h,'C\'était… un tir de sommation.');fin('Pouf !','Le sort sort par le mauvais bout : sourcils brûlés, attaque affaiblie.')}}
+  else if(C==='voleur'||C==='pirate'){const v=Math.min(G.gold,4+rand(6)+G.floor*4);G.gold-=v;say(h,'Belle prise ! … Attendez, c\'est ma bourse.');fin('Se vole tout seul !',v?`${v} or disparaissent dans la manœuvre.`:'Heureusement, la bourse était vide.');honte('voleur')}
+  else if(C==='rodeur'||C==='dompteur'){const a=rnd(G.heroes.filter(x=>x!==h&&!x.down));if(a){const v=Math.min(a.hp-1,2+G.floor);if(v>0){a.hp-=v;a.flash=.15;float(a,'-'+v,'#ff6a5a')}say(a,'AÏE ! Mon derrière !');fin('Tir ami !',`La flèche finit dans le postérieur de ${a.nom}.`);honte('fleche')}}
+  else if(C==='clerc'||C==='alchimiste'){const v=Math.ceil(m.hpMax*.1);if(!m.dead)healEnt(m,v);say(h,'Oups. L\'habitude.');fin('Mauvais patient !',`${h.nom} vient de soigner ${m.nom}.`);honte('soin')}
   else if(C==='barde'){addSt(h,'weak',2);say(h,'♪ …SCROUITCH ♪');fin('Corde cassée !','Même les monstres ont grimacé. Attaque affaiblie.')}
+  else if(C==='samourai'){addSt(h,'stun',2);say(h,'Mon honneur… et mon dos.');fin('Salut trop bas !','Il a salué l\'adversaire et reste coincé : prochain tour perdu.')}
+  else if(C==='artificier'){addSt(h,'weak',2);say(h,'Ça devait exploser LÀ-BAS.');fin('Pétard mouillé !','Il lui reste un sourcil. Attaque affaiblie.')}
+  else if(C==='chaman'){addSt(h,'weak',2);say(h,'Les ancêtres sont sur messagerie.');fin('Esprits absents !','Veuillez rappeler après le combat. Attaque affaiblie.')}
   else if(C==='moine'){addSt(h,'stun',2);say(h,'Aïe. Mon dos.');fin('Tour de reins !','Le grand écart était de trop : prochain tour perdu.')}
   else{addSt(h,'weak',2);say(h,'Je me suis maudit tout seul…');fin('Malédiction à l\'envers !','Il fallait lire l\'étiquette dans l\'autre sens. Attaque affaiblie.')}
   refreshUI();await sleep(900);
@@ -3419,7 +3574,7 @@ function finLilly(){const q=G.q;soigneTous();let or=0,L=[];
   if(!q.lilly){q.lilly=1;or=500;const c=makeItem('amulette',ETS,4);Object.assign(c,{base:'Collier',nom:'Collier de Lilly',hp:45,ca:3,soin:3,hit:2,dmg:0,stats:{}});for(const k of STATS)c.stats[k]=1;L=[c,randomLoot(ETS,3),randomLoot(ETS,3)];G.bag.push(...L);G.potions+=3;G.gold+=or;saveGame(8)}
   setHud(false);pnjC={pnj:'lilly'};const va=n=>ecranPnj(n>2?'🐶 Lilly vous adopte':'🐶 Lilly, sur le dos',p_(GRATTE[n])+(n>2?p_("Lilly rapporte alors ses trésors les plus précieux : une chaussette, un demi-biscuit… et ceci :")+'<p>'+L.map(i=>itemTag(i)).join(' ')+`<br>💰 +${or} pièces d'or · 🧪 +3 potions</p>`:''),n>2?[['🐾 Remonter à l\'étage 9',()=>{setHud(true);sortLilly()},'gold']]:[[['🤚 Gratter le ventre','🤚 Encore !','🤚 ENCORE !'][n],()=>{if(!n)honte('lilly');n===2?wouf():pouic();va(n+1)},'gold']]);va(0)}
 /* --- Équipe victorieuse : retour à l'étage 9 --- */
-const etatJeu=fi=>JSON.stringify({floor:fi,potions:G.potions,gold:G.gold,bag:G.bag,uid:UID,q:G.q||{},heroes:G.heroes.map(h=>({id:h.id,cls:h.cls,nom:h.nom,stats:h.stats,lvl:h.lvl,xp:h.xp||0,arbre:h.arbre,don:h.don||0,look:h.look||null,titre:h.titre||'',hpMax:h.hpMax,equip:h.equip}))});
+const etatJeu=fi=>JSON.stringify({floor:fi,potions:G.potions,gold:G.gold,bag:G.bag,uid:UID,q:G.q||{},heroes:G.heroes.map(h=>({id:h.id,cls:h.cls,nom:h.nom,stats:h.stats,lvl:h.lvl,xp:h.xp||0,arbre:h.arbre,don:h.don||0,look:h.look||null,race:h.race||null,titre:h.titre||'',hpMax:h.hpMax,equip:h.equip}))});
 function retourFini(){if(!localStorage.dd_fini)return;localStorage.dd_save=localStorage.dd_fini;RE.efface();G.garde=null;showIntro(loadGame())}
 /* --- Pièges : les crottes de chien. Celles qu'on voit sont contournées si possible ; pour les cachées, il n'y a que les mouches --- */
 HONTES.crotte=['💩','Il fallait regarder où l\'on marche',"Marcher trois fois dans une crotte, dans le monde de Lilly.","Du pied gauche, il paraît que ça porte bonheur."];
@@ -3567,10 +3722,10 @@ async function entrerSalle(){
   for(const m of marche){m.h.x=m.p.x;m.h.y=m.p.y;face(m.h,foes[0])}
   updateFOV();wakeCheck()}
 async function startCombat(){
-  G.mode='combat';G.moves=0;G.pending=null;G.round=1;G.pendingJoin=[];G.reachRes=null;G.busy=true;G.order=[];
+  G.mode='combat';G.moves=0;G.pending=null;G.round=1;G.pendingJoin=[];G.reachRes=null;G.busy=true;G.order=[];G.heroes.forEach(h=>h.ach=0);
   await entrerSalle();G.busy=false;if(G.over)return;
   const ents=[...G.heroes.filter(h=>!h.down),...G.allies.filter(a=>!a.dead),...G.monsters.filter(m=>m.awake&&!m.dead)];
-  for(const e of ents)e.init=1+rand(20)+(e.kind==='hero'?mod(statOf(e,'DEX'))+(a_(e,'t3')?2:0):(e.def.init||0));
+  for(const e of ents)e.init=1+rand(20)+(e.kind==='hero'?mod(statOf(e,'DEX'))+(a_(e,'t3')?2:0)+aDon(e,'init'):(e.def.init||0));
   G.order=ents.sort((a,b)=>b.init-a.init);
   if(!G.monsters.some(m=>m.awake&&m.boss))banner('⚔️ Combat !','Jet d\'initiative : d20 + DEX');
   log('⚔️ <b>Combat !</b> Initiative : '+G.order.map(e=>`${e.nom} ${e.init}`).join(', '),'sys');
@@ -3636,13 +3791,13 @@ let blagueV=null;
 /* une blague au hasard par victoire : [message, petite phrase de la carte] */
 function tireBlague(){const H=shuffle([...G.heroes]).map(h=>h.nom),[a,b]=H,n=Object.keys(HONTES).filter(k=>TROF[k]).length,or=G.gold,E=LASTF+1;
   const L=[
-   [`🏆 J'ai vaincu les ${E} étages de Donjons & Dés ! ${a} a tout donné, ${b} a surtout donné son avis.`,'Aucun dé n’a été maltraité. Enfin, presque.'],
+   [`🏆 J'ai vaincu les ${E} étages de Dice & Donjon ! ${a} a tout donné, ${b} a surtout donné son avis.`,'Aucun dé n’a été maltraité. Enfin, presque.'],
    [`🏆 ${E} étages, des dizaines de monstres et une seule question : qui a encore oublié les potions ? (C'est ${a}.) Donjon terminé !`,'C’était pas dans le contrat.'],
    [`🏆 Donjon terminé ! Bilan comptable : ${or} pièces d'or, zéro facture, et ${a} qui réclame déjà ses heures supplémentaires.`,'Heures supplémentaires non payées.'],
-   [`🏆 J'ai fini Donjons & Dés grâce à une stratégie très fine : foncer dans le tas et accuser ${a}.`,'Stratégie : foncer dans le tas.'],
+   [`🏆 J'ai fini Dice & Donjon grâce à une stratégie très fine : foncer dans le tas et accuser ${a}.`,'Stratégie : foncer dans le tas.'],
    [`🏆 Le donjon est vaincu ! ${a} raconte déjà que c'était facile. ${b} raconte la vérité.`,'C’était facile. (C’est faux.)'],
    [`🏆 ${E} étages nettoyés, et personne n'a passé la serpillière. Les monstres vont laisser un avis : une étoile.`,'Avis des monstres : une étoile.']];
-  if(n)L.push([`🏆 J'ai vaincu les ${E} étages de Donjons & Dés ! Avec ${n} trophée${n>1?'s':''} de la honte, mais on ne parlera que de la victoire.`,'On ne parlera que de la victoire.']);
+  if(n)L.push([`🏆 J'ai vaincu les ${E} étages de Dice & Donjon ! Avec ${n} trophée${n>1?'s':''} de la honte, mais on ne parlera que de la victoire.`,'On ne parlera que de la victoire.']);
   if(G.q&&G.q.kevin)L.push([`🏆 Donjon terminé ! Merci à ${a}, à ${b}, et surtout à Kevin, le petit coffre à pattes qui a mangé la moitié de mon équipement.`,'Kevin a mangé le reste du butin.']);
   return rnd(L)}
 function texteVictoire(){return blagueV[0]+' '+"Et vous, vous tiendrez combien d'étages ? 🎲"}
@@ -3652,14 +3807,14 @@ function dessineCarte(){const W=1080,c=document.createElement('canvas');c.width=
   for(let i=0;i<90;i++){g.fillStyle=['#ffd66e','#ff9ac8','#7ad0ff','#9be88a'][i%4];g.save();g.translate((i*397)%W,(i*211)%W);g.rotate(i);g.globalAlpha=.75;g.fillRect(-7,-4,14,8);g.restore()}
   g.strokeStyle='#f2c14e';g.lineWidth=10;g.strokeRect(22,22,W-44,W-44);g.lineWidth=3;g.strokeRect(40,40,W-80,W-80);
   g.textAlign='center';g.lineJoin='round';const T=(t,x,y,px,col,mx)=>{g.font='bold '+px+'px Trebuchet MS, sans-serif';while(mx&&px>16&&g.measureText(t).width>mx){px-=2;g.font='bold '+px+'px Trebuchet MS, sans-serif'}g.strokeStyle='#120a20';g.lineWidth=px/6;g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)};
-  T('DONJONS & DÉS',W/2,125,56,'#e8dcff');T('VICTOIRE !',W/2,262,140,'#ffd66e');T('Les '+(LASTF+1)+' étages sont vaincus',W/2,335,46,'#ffffff');
+  T('DICE & DONJON',W/2,125,56,'#e8dcff');T('VICTOIRE !',W/2,262,140,'#ffd66e');T('Les '+(LASTF+1)+' étages sont vaincus',W/2,335,46,'#ffffff');
   const H=G.heroes,p=(W-120)/H.length;H.forEach((h,i)=>{const x=60+p*(i+.5),y=i%2?430:465;g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(x,y+205,72,16,0,0,7);g.fill();g.drawImage(getSpr(h.cls,400,h).c,x-100,y,200,220);
     T(h.nom,x,y+262,34,'#ffffff',p-12);T(CLASSES[h.cls].nom,x,y+298,26,'#d8c8f4',p-12);T('niveau '+h.lvl,x,y+330,26,'#ffd66e',p-12)});
   T('💰 '+G.gold+' or   ·   🏆 '+Object.keys(HONTES).filter(k=>TROF[k]).length+'/'+Object.keys(HONTES).length+' trophées',W/2,888,42,'#ffe9a8',W-140);
   T('« '+blagueV[1]+' »',W/2,956,40,'#ff9ac8',W-140);T(JEU_URL.replace('https://','').replace(/\/$/,''),W/2,1014,32,'#ffffff',W-120);return c}
-function prepareCarte(){carteV=null;blagueV=tireBlague();const c=dessineCarte();c.toBlob(b=>{if(b)carteV={f:new File([b],'ma-victoire-donjons-et-des.png',{type:'image/png'}),u:URL.createObjectURL(b)}},'image/png')}
+function prepareCarte(){carteV=null;blagueV=tireBlague();const c=dessineCarte();c.toBlob(b=>{if(b)carteV={f:new File([b],'ma-victoire-dice-et-donjon.png',{type:'image/png'}),u:URL.createObjectURL(b)}},'image/png')}
 async function copie(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}}
-async function partageVictoire(){const text=texteVictoire(),tout=text+' '+JEU_URL,titre='Ma victoire à Donjons & Dés';
+async function partageVictoire(){const text=texteVictoire(),tout=text+' '+JEU_URL,titre='Ma victoire à Dice & Donjon';
   for(let i=0;i<25&&!carteV;i++)await new Promise(r=>setTimeout(r,100));
   if(carteV&&navigator.canShare&&navigator.canShare({files:[carteV.f]})){try{await navigator.share({files:[carteV.f],title:titre,text:tout});return}catch(e){if(e.name==='AbortError')return}}
   $('#shImg').style.display=$('#bShImg').style.display=carteV?'':'none';if(carteV){$('#shImg').src=carteV.u;$('#bShImg').href=carteV.u}
@@ -3753,22 +3908,25 @@ const rname=()=>rnd(SY1)+rnd(SY2)+(Math.random()<.25?rnd(SY2):'');
 function openCreate(){DRAFT=[null,null,null,null,null];DQ={};curSlot=0;show('sCreate');renderCreate()}
 function rollStats(d){d.stats={};d.dice={};for(const k of STATS){const r=[1,2,3,4].map(()=>1+rand(6));const s=[...r].sort((a,b)=>a-b);d.dice[k]=r;d.stats[k]=s[1]+s[2]+s[3]}d.swap=null}
 function renderCreate(){
-  $('#slots').innerHTML=SLOT_ROLE.map((r,i)=>{const d=DRAFT[i];return `<div class="slot ${i===curSlot?'on':''}" data-i="${i}"><div class="rl">${RICO[r]} ${ROLES[r]}</div>${d?`<img src="${getSpr(d.cls,160,d).url}"><b>${d.name}</b><small>${CLASSES[d.cls].nom}${d.stats?'':' · dés à lancer'}</small>`:`<div class="q">?</div><small>Choisir</small>`}</div>`}).join('');
+  $('#slots').innerHTML=SLOT_ROLE.map((r,i)=>{const d=DRAFT[i];return `<div class="slot ${i===curSlot?'on':''}" data-i="${i}"><div class="rl">${RICO[r]} ${ROLES[r]}</div>${d?`<img src="${getSpr(d.cls,160,d).url}"><b>${d.name}</b><small>${RACES[d.race].ico} ${CLASSES[d.cls].nom}${d.stats?'':' · dés à lancer'}</small>`:`<div class="q">?</div><small>Choisir</small>`}</div>`}).join('');
   document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{curSlot=+s.dataset.i;renderCreate()});
   const role=SLOT_ROLE[curSlot],d=DRAFT[curSlot];
   $('#clist').innerHTML=Object.entries(CLASSES).filter(([k,c])=>c.role===role).map(([k,c])=>`<div class="cc ${d&&d.cls===k?'on':''}" data-k="${k}"><img src="${getSpr(k).url}"><div><b>${c.nom}</b><small>${c.desc}</small></div></div>`).join('');
-  document.querySelectorAll('.cc').forEach(c=>c.onclick=()=>{const k=c.dataset.k;if(DRAFT[curSlot]){DRAFT[curSlot].cls=k;DRAFT[curSlot].sk=null}else DRAFT[curSlot]={cls:k,name:rname(),stats:null,rerolls:3};renderCreate()});
+  document.querySelectorAll('.cc').forEach(c=>c.onclick=()=>{const k=c.dataset.k;if(DRAFT[curSlot]){DRAFT[curSlot].cls=k;DRAFT[curSlot].sk=null}else DRAFT[curSlot]={cls:k,name:rname(),stats:null,rerolls:3,race:'humain'};renderCreate()});
   if(!d){$('#cdet').innerHTML=`<p class="hint">Choisissez une classe de <b>${ROLES[role]}</b> dans la liste.</p>`}
   else{const C=CLASSES[d.cls];
     $('#cdet').innerHTML=`<div class="dtop"><img src="${getSpr(d.cls,160,d).url}"><div style="flex:1"><input id="nmIn" value="${d.name}" maxlength="14"> <button class="btn" id="bRn" title="Nom au hasard">🎲</button> <button class="btn" id="bLk">🎨 Apparence</button>
       <h3 style="margin-top:8px">${C.nom} — ${RICO[C.role]} ${ROLES[C.role]}</h3><p>${C.desc}</p>
       <p class="hint">PV de base ${C.hp} (+CON) · dé de vie d${C.hd} · armure ${ARMCN[C.armor]} · armes : ${C.weap.map(w=>CATN[w]).join(', ')} · caractéristique principale : ${STN[C.prim]}</p></div></div>
+      <h3>Race</h3>${racesHtml(d.race)}
+      <h3>Bonus de classe et de race</h3>${bonusTxtDe(d.cls,d.race)}
       <h3>Caractéristiques (4d6, on garde les 3 meilleurs)</h3>
-      ${d.stats?`<div class="stats">${STATS.map(k=>{const s=[...d.dice[k]].sort((a,b)=>a-b);let dropped=false;return `<div class="st ${d.swap===k?'sel':''} ${C.prim===k||C.atk===k||C.spell===k?'prim':''}" data-k="${k}"><div class="lb">${STN[k]}</div><b>${d.stats[k]}</b><div class="md">${sgn(mod(d.stats[k]))}</div><div class="dd">${d.dice[k].map(v=>{const x=!dropped&&v===s[0];if(x)dropped=true;return `<span class="${x?'x':''}">${v}</span>`}).join('')}</div></div>`}).join('')}</div>
-        <p class="hint">Cliquez sur deux caractéristiques pour les échanger. Les cases surlignées sont utiles à cette classe.</p>
+      ${d.stats?`<div class="stats">${STATS.map(k=>{const s=[...d.dice[k]].sort((a,b)=>a-b);let dropped=false;return `<div class="st ${d.swap===k?'sel':''} ${C.prim===k||C.atk===k||C.spell===k?'prim':''}" data-k="${k}"><div class="lb">${STN[k]}</div><b>${d.stats[k]+bonusStat(d.cls,d.race,k)}</b><div class="md">${sgn(mod(d.stats[k]+bonusStat(d.cls,d.race,k)))}</div><div class="bo">${bonusStat(d.cls,d.race,k)?'dont +'+bonusStat(d.cls,d.race,k):'&nbsp;'}</div><div class="dd">${d.dice[k].map(v=>{const x=!dropped&&v===s[0];if(x)dropped=true;return `<span class="${x?'x':''}">${v}</span>`}).join('')}</div></div>`}).join('')}</div>
+        <p class="hint">Cliquez sur deux caractéristiques pour échanger leurs dés (les bonus de classe et de race restent en place). Les cases surlignées sont utiles à cette classe.</p>
         <button class="btn" id="bReroll" ${d.rerolls?'':'disabled'}>🎲 Relancer tous les dés (${d.rerolls} restant${d.rerolls>1?'s':''})</button>${statHelpHtml(C)}`
       :`<div class="center" style="margin:14px"><button class="btn gold big" id="bRollSt">🎲 Lancer les dés de caractéristiques</button></div>${statHelpHtml(C)}`}
       <h3>Compétences de départ : choisissez-en 2</h3>${choixDepart(d)}`;
+    document.querySelectorAll('#cdet [data-r]').forEach(b=>b.onclick=()=>{d.race=b.dataset.r;sfx.hit();renderCreate()});
     document.querySelectorAll('#cdet .dep').forEach(e=>e.onclick=()=>{const v=+e.dataset.v,s=d.sk||[0,1];if(!s.includes(v)){d.sk=[s[1],v];sfx.hit();renderCreate()}});
     $('#nmIn').oninput=e=>{d.name=e.target.value.trim()||'Sans-nom';$('#slots .slot.on b')&&($('#slots .slot.on b').textContent=d.name)};
     $('#bRn').onclick=()=>{d.name=rname();renderCreate()};$('#bLk').onclick=()=>{const L=DRAFT.filter(Boolean);LK.ouvre({heroes:L,q:DQ,i:L.indexOf(d),fini(){show('sCreate');renderCreate()}})};
@@ -3779,8 +3937,8 @@ function renderCreate(){
   }
   $('#bGo').disabled=!DRAFT.every(d=>d&&d.stats);
 }
-function newHero(d,i){const C=CLASSES[d.cls];const hp=Math.max(6,C.hp+mod(d.stats.CON));
-  return{id:'h'+i,kind:'hero',side:'H',cls:d.cls,nom:d.name,look:d.look||null,titre:d.titre||'',stats:{...d.stats},lvl:1,xp:0,arbre:[...(d.sk||[0,1])].sort().map(v=>'abc'[v]+'0'),don:0,hpMax:hp,hp,equip:{arme:makeItem('arme',0,0,C.start[0],C.start[1]),armure:makeItem('armure',0,0,C.armor),tete:null,bras:null,jambes:null,anneau1:null,anneau2:null,amulette:null},st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}}
+function newHero(d,i){const C=CLASSES[d.cls],race=d.race===undefined?'humain':raceOk(d.race);const hp=Math.max(6,C.hp+mod(d.stats.CON+bonusStat(d.cls,race,'CON')));
+  return{id:'h'+i,kind:'hero',side:'H',cls:d.cls,nom:d.name,look:d.look||null,race,titre:d.titre||'',stats:{...d.stats},lvl:1,xp:0,arbre:[...(d.sk||[0,1])].sort().map(v=>'abc'[v]+'0'),don:0,hpMax:hp,hp,equip:{arme:makeItem('arme',0,0,C.start[0],C.start[1]),armure:makeItem('armure',0,0,C.armor),tete:null,bras:null,jambes:null,anneau1:null,anneau2:null,amulette:null},st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}}
 /* --- Inventaire --- */
 let invSel=null;
 function openInv(){if(!G.heroes.length)return;invSel=null;renderInv();show('sInv')}
@@ -3807,7 +3965,7 @@ function renderInv(){
   document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{const h=G.heroes[+b.dataset.eq],k=b.dataset.k;const old=h.equip[k];const before=maxHp(h);h.equip[k]=it;G.bag=G.bag.filter(x=>x!==it);if(old)G.bag.push(old);const diff=maxHp(h)-before;if(diff>0)h.hp+=diff;h.hp=Math.min(h.hp,maxHp(h));sfx.chest();invSel=null;renderInv();refreshUI()});
 }
 function dAvg(d){const m=/(\d+)d(\d+)/.exec(d||'');return m?(+m[1])*(+m[2]+1)/2:0}
-function heroMetrics(h){const st=wStat(h),w=h.equip.arme;const o={'CA':caOf(h),'PV max':maxHp(h),'Toucher':atkBonus(h,st),'Dégâts moy.':Math.round((dAvg(w?w.dice:'1d4')+dmgBonus(h,st))*10)/10};if(CLASSES[h.cls].spell!==CLASSES[h.cls].atk||h.cls==='clerc'||h.cls==='druide'||h.cls==='paladin')o['Soins']=healBonus(h);for(const k of STATS)o[STN[k]]=statOf(h,k);return o}
+function heroMetrics(h){const st=wStat(h),w=h.equip.arme;const o={'CA':caOf(h),'PV max':maxHp(h),'Toucher':atkBonus(h,st),'Dégâts moy.':Math.round((dAvg(w?w.dice:'1d4')+dmgBonus(h,st))*10)/10};if(CLASSES[h.cls].spell!==CLASSES[h.cls].atk||CLASSES[h.cls].role==='soin'||h.cls==='paladin')o['Soins']=healBonus(h);for(const k of STATS)o[STN[k]]=statOf(h,k);return o}
 function compareHtml(it){if(!it||!(it.slot))return'';const rows=[];
   for(const h of G.heroes||[]){if(!canEquip(h,it)||Object.values(h.equip).includes(it))continue;const k=keysFor(h,it)[0],old=h.equip[k];
     const a=heroMetrics(h),ra=basicRange(h);h.equip[k]=it;const b=heroMetrics(h),rb=basicRange(h);h.equip[k]=old;
@@ -3822,21 +3980,22 @@ document.addEventListener('mouseover',e=>{if(typeof TOUCH!=='undefined'&&TOUCH.a
   const r=el.getBoundingClientRect();const tw=tip.offsetWidth,th=tip.offsetHeight;let x=r.right+8,y=r.top;if(x+tw>innerWidth-4)x=Math.max(4,r.left-tw-8);if(y+th>innerHeight-4)y=Math.max(4,innerHeight-th-4);tip.style.left=x+'px';tip.style.top=y+'px'});
 function setLinesHtml(h){const seen={};let o='';for(const i of Object.values(h.equip))if(i&&i.set&&!seen[i.set]){seen[i.set]=1;const n=setCount(h,i.set);o+=`<div class="hint" style="margin-top:3px"><span class="setc">◆ ${SETS[i.set].nom} ${n}/4</span> · <span class="${n>=2?'setc':'setoff'}">2 p. : ${bonusTxt(setBonus(i.set,2))}</span> · <span class="${n>=4?'setc':'setoff'}">4 p. : ${bonusTxt(setBonus(i.set,4))}</span></div>`}return o}
 /* --- Fiche --- */
-let sheetHero=null;
-function openSheet(h){sheetHero=h;const C=CLASSES[h.cls],w=h.equip.arme,ws=wStat(h);
-  $('#sheetC').innerHTML=`<h2>${h.nom} — ${C.nom} niveau ${h.lvl}</h2><div class="sheet"><div><img class="big" src="${getSpr(h.cls,160,h).url}">${titreDe(h)?`<div class="gold-t"><i>${titreDe(h)}</i></div>`:''}${G.mode==='combat'?'':'<button class="btn" id="bLkS">🎨 Apparence</button>'}<p class="hint">${RICO[C.role]} ${ROLES[C.role]}</p></div>
-  <div><table class="kv">${STATS.map(k=>`<tr><td>${STN[k]}</td><td><b>${statOf(h,k)}</b> (${sgn(mod(statOf(h,k)))})${statOf(h,k)!==h.stats[k]?` <span class="hint">base ${h.stats[k]}</span>`:''}</td></tr>`).join('')}
+let sheetHero=null,raceVue=null;
+function openSheet(h){if(sheetHero!==h)raceVue=null;sheetHero=h;const C=CLASSES[h.cls],w=h.equip.arme,ws=wStat(h);
+  $('#sheetC').innerHTML=`<h2>${h.nom} — ${C.nom}${h.race?' '+RACES[h.race].nom.toLowerCase():''} niveau ${h.lvl}</h2>${h.race||G.mode==='combat'?'':`<div class="spc su"><div class="i">🧬</div><div style="flex:1;min-width:0"><b>Choisissez la race de ${h.nom}</b> <span class="hint">(une seule fois)</span>${racesHtml(raceVue)}${raceVue?bonusTxtDe(h.cls,raceVue).split('</p>')[1]+'</p><button class="btn gold" id="bRace">✔ '+h.nom+' devient '+RACES[raceVue].nom.toLowerCase()+'</button>':''}</div></div>`}<div class="sheet"><div><img class="big" src="${getSpr(h.cls,160,h).url}">${titreDe(h)?`<div class="gold-t"><i>${titreDe(h)}</i></div>`:''}${G.mode==='combat'?'':'<button class="btn" id="bLkS">🎨 Apparence</button>'}<p class="hint">${RICO[C.role]} ${ROLES[C.role]}</p></div>
+  <div>${bonusTxtDe(h.cls,h.race)}<table class="kv">${STATS.map(k=>`<tr><td>${STN[k]}</td><td><b>${statOf(h,k)}</b> (${sgn(mod(statOf(h,k)))})${statOf(h,k)!==h.stats[k]?` <span class="hint">base ${h.stats[k]}</span>`:''}</td></tr>`).join('')}
    <tr><td>Expérience</td><td><b>${h.xp||0}</b>${h.lvl<LVMAX?` / ${XPN[h.lvl+1]} XP <span class="hint">(niveau ${h.lvl+1})</span>`:' XP <span class="hint">(niveau max)</span>'}<div class="bar xpb"><i style="width:${xpPct(h)}%"></i></div></td></tr><tr><td>Points de vie</td><td><b>${h.hp} / ${maxHp(h)}</b></td></tr><tr><td>Classe d'armure</td><td><b>${caOf(h)}</b></td></tr>
    <tr><td>Attaque</td><td><b>${sgn(atkBonus(h,ws))}</b> pour toucher</td></tr><tr><td>Dégâts</td><td>${w?w.dice:'1d4'} ${sgn(dmgBonus(h,ws))} · portée ${basicRange(h)}</td></tr>
-   <tr><td>Soins</td><td>${sgn(healBonus(h))}</td></tr><tr><td>Déplacement</td><td>1d6+${a_(h,'t3')?3:2} par tour</td></tr></table>${statHelpHtml(C)}</div>
+   <tr><td>Soins</td><td>${sgn(healBonus(h))}</td></tr><tr><td>Déplacement</td><td>1d6+${pasDe(h)} par tour</td></tr></table>${statHelpHtml(C)}</div>
   <div><h3>Équipement</h3>${setLinesHtml(h)}${SLOTS.map(k=>h.equip[k]).filter(Boolean).map(it=>`<div style="margin:4px 0">${itemTag(it)}<div class="ilines">${itemLines(it).join(' · ')}</div></div>`).join('')}
   <h3>Compétences</h3><div class="skl">${heroSk(h).map(id=>{const s=skOf(h,id);return`<div>${s.ico} <b>${s.nom}</b> — ${s.desc} <span class="hint">(recharge ${s.cd} t.)</span></div>`}).join('')}${TALENTS.map((x,i)=>a_(h,'t'+i)?`<div>${x[0]} <b>${x[1]}</b> — ${x[2]}</div>`:'').join('')}</div></div></div>`;
+  document.querySelectorAll('#sheetC [data-r]').forEach(b=>b.onclick=()=>{raceVue=b.dataset.r;openSheet(h)});if($('#bRace'))$('#bRace').onclick=()=>{poseRace(h,raceVue);raceVue=null;sfx.level();if(G.mode==='camp')saveGame(G.floor+1);refreshUI();openSheet(h)};
   if($('#bLkS'))$('#bLkS').onclick=()=>LK.enJeu(G.heroes.indexOf(h),()=>openSheet(h));
   $('#bLead').style.display=G.mode==='explore'&&!h.down?'':'none';show('sSheet')}
 
 /* ===================== Sauvegarde ===================== */
 function saveGame(fi){localStorage.dd_save=etatJeu(fi);RE.efface()}
-function loadGame(){const s=JSON.parse(localStorage.dd_save);UID=Math.max(UID,s.uid||0);G.potions=s.potions;G.gold=s.gold||0;G.q=s.q||{};G.bag=s.bag;G.heroes=s.heroes.map(h=>({...h,xp:h.xp!==undefined?h.xp:(XPN[h.lvl]||0),equip:migrateEquip(h.equip||{}),kind:'hero',side:'H',hp:0,st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}));G.heroes.forEach(h=>{migreArbre(h);h.look=netLook(h.look);h.hp=maxHp(h)});G.leaderIdx=0;return s.floor}
+function loadGame(){const s=JSON.parse(localStorage.dd_save);UID=Math.max(UID,s.uid||0);G.potions=s.potions;G.gold=s.gold||0;G.q=s.q||{};G.bag=s.bag;G.heroes=s.heroes.map(h=>({...h,xp:h.xp!==undefined?h.xp:(XPN[h.lvl]||0),equip:migrateEquip(h.equip||{}),kind:'hero',side:'H',hp:0,st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}));G.heroes.forEach(h=>{h.race=raceOk(h.race);migreArbre(h);h.look=netLook(h.look);h.hp=maxHp(h)});G.leaderIdx=0;return s.floor}
 
 /* ===================== Entrées ===================== */
 function screenToTile(mx,my){return{x:Math.floor((mx/S+camX())/16),y:Math.floor((my/S+camY())/16)}}
@@ -3907,11 +4066,11 @@ const EQ=(()=>{const CL='dd_equipes',N=3,lis=k=>{try{return JSON.parse(localStor
   function victoire(){const T=tout(),q=G.q=G.q||{};let i=T.findIndex(e=>e&&e.id===q.eq);if(i<0){i=T.indexOf(null);if(i<0)return null;q.eq=neuf();T[i]={v:1,id:q.eq,nom:'',vic:0,leg:0}}
     const s=JSON.parse(etatJeu(8)),e=T[i];Object.assign(e,{nom:propre(q.nomEq)||e.nom||nomDe(s),date:Date.now(),s,leg:Math.max(e.leg||0,q.leg||0),vic:(e.vic||0)+1});return pose(T)?e:null}
   /* niveau 1 : mêmes noms, mêmes classes, mêmes dés de départ */
-  function depart(e){const s=e.s;G.garde=null;RE.efface();G.heroes=s.heroes.map((h,i)=>{migreArbre(h);const st={...h.stats};st[CLASSES[h.cls].prim]-=Math.floor(h.lvl/2);const b=h.arbre.filter(n=>n[1]==='0'&&n.length===2).map(n=>'abc'.indexOf(n[0])),sk=[...new Set([...b,0,1])].slice(0,2);return newHero({cls:h.cls,name:h.nom,stats:st,sk,look:netLook(h.look),titre:h.titre},i)});
+  function depart(e){const s=e.s;G.garde=null;RE.efface();G.heroes=s.heroes.map((h,i)=>{migreArbre(h);const st={...h.stats};st[CLASSES[h.cls].prim]-=Math.floor(h.lvl/2);const b=h.arbre.filter(n=>n[1]==='0'&&n.length===2).map(n=>'abc'.indexOf(n[0])),sk=[...new Set([...b,0,1])].slice(0,2);return newHero({cls:h.cls,name:h.nom,stats:st,sk,look:netLook(h.look),race:raceOk(h.race),titre:h.titre},i)});
     G.bag=[];G.potions=3;G.gold=0;G.q={nomEq:e.nom,blason:e.s.q&&e.s.q.blason};G.leaderIdx=0;saveGame(0);showIntro(0)}
   function charge(e,legende){RE.efface();G.garde=null;const s=JSON.parse(JSON.stringify(e.s));s.q={...s.q,eq:e.id};if(legende){s.floor=0;s.q={eq:e.id,nomEq:e.nom,blason:e.s.q&&e.s.q.blason,leg:(e.leg||0)+1};s.potions=Math.max(5,s.potions)}localStorage.dd_save=JSON.stringify(s);showIntro(loadGame())}
   const etage=s=>s.floor===ETS?'Royaume de Lilly':'étage '+(s.floor+1);
-  const vignette=s=>`<div class="tparty eqp">${s.heroes.map(h=>(h.look=netLook(h.look),h)).map(h=>`<span><img src="${getSpr(h.cls,160,h).url}"><small>${h.nom}<br>niv. ${h.lvl}</small></span>`).join('')}</div>`;
+  const vignette=s=>`<div class="tparty eqp">${s.heroes.map(h=>(h.look=netLook(h.look),h.race=raceOk(h.race),h)).map(h=>`<span><img src="${getSpr(h.cls,160,h).url}"><small>${h.nom}<br>niv. ${h.lvl}</small></span>`).join('')}</div>`;
   let ren=-1;
   function ecran(){const T=tout(),svg=lis('dd_save'),fini=lis('dd_fini'),libre=T.includes(null),X=$('#eqC'),connu=s=>s&&s.q&&s.q.eq&&T.some(e=>e&&e.id===s.q.eq);
     const cand=[];if(fini&&!connu(fini))cand.push(['dd_fini','🏆 Votre dernière équipe victorieuse',fini]);if(svg&&!connu(svg))cand.push(['dd_save','⚔️ L\'équipe de la partie en cours',svg]);
@@ -3946,11 +4105,11 @@ const LK=(()=>{let S=null,i=0;
   /* S = {heroes:[…], q:{nomEq,blason}, ret, fini()} : les mêmes réglages servent à la création, en jeu et dans « Mes équipes » */
   function ouvre(o){S=o;i=Math.max(0,o.i||0);dessine();show('sLook');$('#sLook .box').scrollTop=0}
   function regle(k,v){const h=S.heroes[i],l={t:-1,c:-1,p:-1,s:-1,v:-1,k:1,b:-1,...(h.look||{})};l[k]=v;h.look=netLook(l);dessine()}
-  function dessine(){const h=S.heroes[i],B=LOOKS[h.cls],l={t:-1,c:-1,p:-1,s:-1,v:-1,k:1,b:-1,...(h.look||{})},L=lookDe(h.cls,h.look),im=(x,w)=>getSpr(x.cls,w,x).url;
+  function dessine(){const h=S.heroes[i],B=LOOKS[h.cls],l={t:-1,c:-1,p:-1,s:-1,v:-1,k:1,b:-1,...(h.look||{})},L=lookDe(h.cls,h.look,h.race),im=(x,w)=>getSpr(x.cls,w,x).url;
     const pal=(k,T,nom)=>`<h3>${nom}</h3><div class="pal"><button class="${l[k]<0?'on':''}" data-k="${k}" data-v="-1" title="Couleur d'origine">↺</button>${T.map((c,j)=>`<button class="${l[k]===j?'on':''}" data-k="${k}" data-v="${j}" style="background:${c}" aria-label="couleur ${j+1}"></button>`).join('')}</div>`;
     const choix=(k,T,nom,note)=>`<h3>${nom}</h3><div class="chx">${T.map(([v,n])=>`<button class="btn ${l[k]===v||l[k]<0&&v===T.def?'gold':''}" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>${note?`<p class="hint">${note}</p>`:''}`;
-    const casque={helm:'Casque',horned:'Casque',closed:'Heaume',hood:'Capuche',wizard:'Chapeau',beret:'Béret',circlet:'Diadème'}[B.helm],cache=['hood','closed','helm','horned'].includes(L.helm);
-    const cp=COUPES.map((c,j)=>[j,c[1]]);cp.def=COUPES.findIndex(c=>c[0]===(B.hairStyle||'court'));const vs=VISAGE.map((c,j)=>[j,c[1]]);vs.def=0;const co=[[1,'Avec'],[0,'Sans']],ba=[[1,'Avec'],[0,'Sans']];ba.def=B.beard?1:0;
+    const casque={helm:'Casque',horned:'Casque',closed:'Heaume',hood:'Capuche',wizard:'Chapeau',beret:'Béret',circlet:'Diadème',kabuto:'Casque',goggles:'Lunettes de protection',tricorne:'Tricorne',haut:'Haut-de-forme',plumes:'Coiffe'}[B.helm],cache=['hood','closed','helm','horned','kabuto'].includes(L.helm);
+    const cp=COUPES.map((c,j)=>[j,c[1]]);cp.def=COUPES.findIndex(c=>c[0]===(B.hairStyle||'court'));const vs=VISAGE.map((c,j)=>[j,c[1]]);vs.def=0;const co=[[1,'Avec'],[0,'Sans']],ba=[[1,'Avec'],[0,'Sans']];ba.def=B.beard||h.race==='nain'?1:0;
     const T=S.titres?Object.entries(TITRES).filter(([k,t])=>t[1](h)):[],reste=Object.keys(TITRES).length-T.length;
     $('#lookC').innerHTML=`<div class="eqt"><button class="btn" id="lkB" title="Changer de blason" style="font-size:22px">${blasonDe(S.q)}</button><input id="lkN" maxlength="24" placeholder="Nom de l'équipe" value="${EQ.propre(S.q.nomEq)}"></div>
      <div class="sptabs" style="margin-top:8px">${S.heroes.map((x,j)=>`<button class="${j===i?'on':''}" data-i="${j}"><img src="${im(x,160)}">${x.nom||x.name}</button>`).join('')}</div>
@@ -4051,13 +4210,13 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
     X.innerHTML=`<h2>💾 Emmener ma partie</h2>${a?`<p class="hint">Pour continuer sur un autre téléphone ou un autre navigateur : envoyez-vous ce lien, puis ouvrez-le là-bas. Il contient toute la partie, telle qu'elle est maintenant.</p><div class="shB"><button class="btn gold" id="tfEnv">📤 Envoyer</button><a class="btn gold" id="tfWa" target="_blank" rel="noopener">💬 WhatsApp</a><button class="btn" id="tfCop">📋 Copier le lien</button></div>`:'<p class="hint">Il n\'y a pas encore de partie enregistrée dans ce navigateur.</p>'}
       <h3 style="margin-top:18px">📥 Récupérer une partie</h3><p class="hint">Collez ici le lien reçu.</p><textarea id="tfTxt" rows="2" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;background:#0006;border:2px solid var(--ln);color:var(--tx);font-size:16px;border-radius:4px;padding:6px"></textarea><div class="shB"><button class="btn" id="tfRec">📥 Récupérer</button><button class="btn" id="tfX">Retour</button></div>`;
     show('sTransf');$('#tfX').onclick=fin;$('#tfRec').onclick=async()=>{const r=await lit($('#tfTxt').value);r?propose(r):toast('Ce lien ne contient pas de partie complète. Copiez-le en entier.',3500)};
-    if(a){const msg='💾 Ma partie de Donjons & Dés. Ouvre ce lien pour la continuer :';$('#tfEnv').style.display=navigator.share?'':'none';$('#tfEnv').onclick=()=>navigator.share({text:msg+'\n'+lien}).catch(()=>{});$('#tfWa').href='https://wa.me/?text='+encodeURIComponent(msg+'\n'+lien);$('#tfCop').onclick=async()=>toast(await copie(lien)?'📋 Lien copié !':'La copie a échoué. Essayez « Envoyer ».')}};
+    if(a){const msg='💾 Ma partie de Dice & Donjon. Ouvre ce lien pour la continuer :';$('#tfEnv').style.display=navigator.share?'':'none';$('#tfEnv').onclick=()=>navigator.share({text:msg+'\n'+lien}).catch(()=>{});$('#tfWa').href='https://wa.me/?text='+encodeURIComponent(msg+'\n'+lien);$('#tfCop').onclick=async()=>toast(await copie(lien)?'📋 Lien copié !':'La copie a échoué. Essayez « Envoyer ».')}};
   const arrivee=async()=>{if(!/partie=/.test(location.hash))return;if(!$('#sTitle').classList.contains('on')&&!$('#sTransf').classList.contains('on')){toast('📥 Une partie vous attend : rechargez la page pour la récupérer. Celle-ci est enregistrée.',5000);return}
     const r=await lit(location.hash);if(r)propose(r);else{fin();toast('Ce lien de partie est incomplet. Renvoyez-le en entier.',4500)}};
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612271419';let majVue='';
+const VER='202612271422';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
