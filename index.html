@@ -228,6 +228,7 @@ table.kv td:first-child{color:var(--mut)}
   <button class="ib" id="tInv" title="Sac et équipement (I)">🎒</button>
   <button class="ib" id="tSpeed" title="Vitesse d'animation">⏩</button>
   <button class="ib" id="tSnd" title="Son">🔊</button>
+  <button class="ib" id="tMus" title="Musique">🎵</button>
   <button class="ib" id="tHelp" title="Aide">❔</button>
   <button class="ib" id="tMap" title="Carte de l'étage (M)">🗺️</button>
   <button class="ib" id="tZin" title="Zoom avant">➕</button>
@@ -259,6 +260,7 @@ table.kv td:first-child{color:var(--mut)}
   <button class="btn big" id="bHelp0">❔ Règles</button>
   <button class="btn big" id="bTro">🏆 Trophées</button>
   <button class="btn big" id="bTransf">💾 Emmener ma partie</button>
+  <button class="btn" id="bMus">🎵 Musique</button>
 </div></section>
 
 <!-- Emmener sa partie -->
@@ -370,6 +372,7 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Boss :</b> chaque étage a son seigneur. Battez-le pour faire apparaître l'escalier, puis montez dessus pour descendre.</li>
     <li>La partie est sauvegardée toute seule, même en plein étage. Un combat interrompu recommence à son début.</li>
     <li><b>Classes et races :</b> 20 classes (5 tanks, 5 soigneurs, 10 dégâts) et 9 races. Chaque classe et chaque race apporte ses caractéristiques en plus et un petit don rien qu'à elle. Un héros créé avant les races choisit la sienne une seule fois, sur sa fiche.</li>
+    <li><b>Sons :</b> 🎵 coupe seulement la musique, 🔊 coupe tout.</li>
     <li><b>Apparence :</b> 🎨 à la création, sur la fiche d'un héros ou dans « Mes équipes » : couleurs, coiffure, casque ou pas, blason de l'équipe, et titres à gagner.</li>
     <li><b>Mes équipes :</b> à l'accueil, 🛡️ garde jusqu'à trois équipes. Une équipe victorieuse peut repartir du 1er étage en <b>mode Légende</b> avec ses niveaux et son équipement, contre des monstres bien plus forts, ou recommencer une aventure au niveau 1.</li>
     <li><b>Sur téléphone :</b> touchez une case pour agir, glissez un doigt pour déplacer la vue (🎯 pour recentrer), pincez avec deux doigts ou utilisez ➕ ➖ pour zoomer, <b>appui long</b> sur une case pour voir les infos d'un monstre ou d'un héros, bouton <b>✖ Annuler</b> pour annuler une compétence.</li>
@@ -440,9 +443,9 @@ const NIV={ELAN:{epee:1.18,hache:1.24,marteau:1.93,masse:2.2,fleau:2.11,dague:1.
  CRI:{rat:1.86,bat:2.25,wolf:1.86,spider:2,ghost:2.73,bone:1.36,rot:2.58,gob:.81,big:1.31,imp:.86,dragon:.94,hydra:.47,slime:2.75,chat:1.53,poule:1.45,crystal:2.92,eye:3.11,beetle:2.8,mec:1.63,harpie:4.57,lezard:.57,cape:2.3,garde:1.74,calin:1.89,licorne:3.33,orage:1.76,papillon:4.11,dame:2.01},
  SOL:{0:4.65,1:2.92,2:2.52,3:4.53,4:5.44,5:4.33,6:1.86,7:5.68,8:5.68,9:7.18},
  sfx:{clac:4.13,bourde:2.42,soin:1.87,potion:2.35,mortH:1.36,coffre:2.78,boss:2.46,niveau:2.31,victoire:2.12,de:1.75}};
-const AU=(()=>{let bus=null,wet=null,vox=null,nb=null,own=null,J=1,K=1,KS=1,recents=[];const last={};
+const AU=(()=>{let bus=null,wet=null,mus=null,vox=null,nb=null,own=null,J=1,K=1,KS=1,recents=[];const last={};
   function prep(){if(!SND)return false;try{AC=AC||new AudioContext()}catch(e){return false}
-    if(own!==AC){own=AC;const c=AC.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=5;c.attack.value=.003;c.release.value=.18;const hp=AC.createBiquadFilter(),lim=AC.createWaveShaper(),cu=new Float32Array(1025);for(let i=0;i<1025;i++){const x=(i/512-1)*2,m=Math.abs(x);cu[i]=Math.sign(x)*(m<.5?m:.5+.42*Math.tanh((m-.5)/.42))}lim.curve=cu;hp.type='highpass';hp.frequency.value=95;const dm=AC.createGain();dm.gain.value=.5;c.connect(hp);hp.connect(dm);dm.connect(lim);lim.connect(AC.destination);
+    if(own!==AC){own=AC;const c=AC.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=5;c.attack.value=.003;c.release.value=.18;const hp=AC.createBiquadFilter(),lim=AC.createWaveShaper(),cu=new Float32Array(1025);for(let i=0;i<1025;i++){const x=(i/512-1)*2,m=Math.abs(x);cu[i]=Math.sign(x)*(m<.5?m:.5+.42*Math.tanh((m-.5)/.42))}lim.curve=cu;hp.type='highpass';hp.frequency.value=95;const dm=AC.createGain();dm.gain.value=.5;c.connect(hp);hp.connect(dm);dm.connect(lim);lim.connect(AC.destination);mus=AC.createGain();mus.connect(dm);
       bus=AC.createGain();bus.gain.value=.8;bus.connect(c);vox=AC.createGain();vox.gain.value=.95;vox.connect(c);
       const R=AC.sampleRate,L=Math.floor(R*.9),ir=AC.createBuffer(2,L,R);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)}
       const cv=AC.createConvolver();cv.buffer=ir;wet=AC.createGain();wet.gain.value=.22;wet.connect(cv);cv.connect(c);
@@ -472,8 +475,8 @@ const AU=(()=>{let bus=null,wet=null,vox=null,nb=null,own=null,J=1,K=1,KS=1,rece
   const ton=k=>{J*=k};
   const OPT={ELAN:a=>({contact:a[0]}),TIR:a=>({max:Math.max(.3,a[0]+.25)}),SOL:a=>({v:a[0]/.17,max:.24})};
   const regle=(T,g)=>{for(const k in T){const f=T[k];T[k]=(...a)=>{if(ech(g+'_'+k+(g==='SOL'?(piedG?'a':'b'):''),OPT[g]?OPT[g](a):{}))return;const o=K;K=o*((NIV[g]||{})[k]||1);try{f(...a)}finally{K=o}}}};
-  const baisse=on=>{if(!bus)return;const u=AC.currentTime;for(const[g,v]of[[bus,on?.2:.8],[wet,on?.05:.22]]){g.gain.cancelScheduledValues(u);g.gain.setTargetAtTime(v,u,on?.04:.2)}};
-  return{play,O,N,M,B,W,C,V,prep,regle,ech,ton,NB,decode,index:()=>BI,baisse,sortie:()=>vox}})();
+  const baisse=on=>{if(!bus)return;const u=AC.currentTime;for(const[g,v]of[[bus,on?.2:.8],[wet,on?.05:.22],[mus,on?.4:1]]){g.gain.cancelScheduledValues(u);g.gain.setTargetAtTime(v,u,on?.04:.2)}};
+  return{play,O,N,M,B,W,C,V,prep,regle,ech,ton,NB,decode,index:()=>BI,baisse,sortie:()=>vox,musique:()=>own===AC?mus:null}})();
 for(const ev of['pointerdown','pointerup','keydown'])addEventListener(ev,()=>{if(!AC||AC.state!=='running')AU.prep()},true);
 const {O:sO,N:sN,M:sM,B:sB,W:sW,C:sC,V:sV,ech}=AU;
 
@@ -4216,13 +4219,31 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612271422';let majVue='';
+const VER='202612271501';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
     else{majVue=v;toast("🆕 Nouvelle version du jeu ! Rechargez la page quand aucun combat n'est en cours : votre partie est gardée.",7000)}}catch(e){}}
 if(VER[0]!=='@')$('#sTitle .box').insertAdjacentHTML('beforeend',`<div style="opacity:.55;font-size:12px;margin-top:12px">Version du ${VER.slice(6,8)}/${VER.slice(4,6)} à ${VER.slice(8,10)} h ${VER.slice(10,12)}</div>`);
 verifMaj();addEventListener('pageshow',e=>{if(e.persisted)verifMaj()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifMaj()});setInterval(()=>{if(!document.hidden)verifMaj()},600000);
+/* ===================== Musique : une par étage, plus accueil et camp, boss, victoire ===================== */
+/* Un fichier par lieu, chargé seulement quand on y arrive. Le mp3 répète sa première seconde à la fin : la boucle va de D à D+P sans coupure. */
+const MUS=(()=>{const D=.3,P=56.97,VOL=.35,cache=new Map(),rates={};let on=localStorage.dd_mus!=='0',cur=null,veut=null;
+  const vis=id=>{const e=document.getElementById(id);return !!e&&e.classList.contains('on')};
+  const choix=()=>{if(!on||!SND||document.hidden)return null;if(vis('sOver'))return $('#ovTitle').textContent==='DÉFAITE'?null:'victoire';if(vis('sTitle')||vis('sCamp')||vis('sCreate')||!['explore','combat'].includes(G.mode))return'accueil';
+    if(G.mode==='combat'&&G.monsters.some(m=>m.boss&&m.awake&&!m.dead))return'boss';return G.floor===ETS?'lilly':'e'+(G.floor+1)};
+  const charge=(id,cx)=>{if(cache.has(id)){const b=cache.get(id);cache.delete(id);cache.set(id,b);return b}if(rates[id]>performance.now())return Promise.resolve(null);
+    const p=fetch((location.protocol==='file:'?JEU_URL:'')+'musique/'+id+'.mp3?v=e53134ad').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>cx.decodeAudioData(b)).catch(()=>{cache.delete(id);rates[id]=performance.now()+20000;return null});
+    cache.set(id,p);while(cache.size>2)cache.delete(cache.keys().next().value);return p};
+  const arret=(d=.8)=>{if(!cur)return;const c=cur;cur=null;try{const t=c.cx.currentTime;c.g.gain.cancelScheduledValues(t);c.g.gain.setTargetAtTime(0,t,d/3);c.s.stop(t+d*1.6)}catch(e){}};
+  async function tour(){const id=choix(),cx=AC;if(cur&&cur.cx!==cx)cur=null;if(!id){veut=null;arret(.4);return}
+    if(cur&&cur.id===id){veut=id;return}if(veut===id)return;if(!cx||cx.state!=='running'||!AU.musique())return;
+    veut=id;const b=await charge(id,cx);if(veut!==id)return;veut=null;if(!b||AC!==cx||choix()!==id||cur&&cur.id===id)return;arret(1.2);
+    const s=cx.createBufferSource(),g=cx.createGain(),t=cx.currentTime;s.buffer=b;s.loop=true;s.loopStart=D;s.loopEnd=Math.min(b.duration,D+P);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(VOL,t+1.2);s.connect(g).connect(AU.musique());s.start(t,D);cur={s,g,id,cx}}
+  setInterval(()=>tour().catch(()=>{}),350);document.addEventListener('visibilitychange',()=>tour().catch(()=>{}));
+  const B=()=>[$('#tMus'),$('#bMus')],aff=()=>{B()[0].style.opacity=on?'':'.4';B()[0].title=on?'Musique : oui':'Musique : non';B()[1].textContent=on?'🎵 Musique : oui':'🎵 Musique : non'};
+  B().forEach(b=>b.onclick=()=>{on=!on;localStorage.dd_mus=on?'1':'0';if(on&&!SND)$('#tSnd').click();aff();tour().catch(()=>{})});aff();
+  return{etat:()=>({on,joue:cur&&cur.id,veut,cache:[...cache.keys()]}),choix}})();
 requestAnimationFrame(frame);
 </script>
 </body>
