@@ -1176,7 +1176,7 @@ const LOOKS={
  rodeur:{t:'hum',skin:'#e8b890',helm:'hood',hood:'#3f6b3a',body:'#5a7a3a',body2:'#6b4a2b',arm:'#4a6a32',legs:'#5a4a32',feet:'#3a2a1a',cape:'#3f6b3a',weapon:'bow',quiver:1},
  gaston:{t:'hum',skin:'#f0b890',hairStyle:'bald',beard:'#b8a894',ivre:1,body:'#7a4e2c',body2:'#e8dcc0',arm:'#7a4e2c',robe:'#7a4e2c',robe2:'#5a3820',feet:'#4a2e1a',weapon:'chope'},
  kevin:{t:'kev'},levier:{t:'levier'},porte:{t:'porte'},wc:{t:'wc'},papa:{t:'papa',skin:'#f1c7a0',hair:'#5a3a22',beard:'#5a3a22',body:'#3a6aa8',arm:'#3a6aa8',legs:'#3b3a5a',feet:'#2a1a1a',weapon:'none'},marchand:{t:'hum',skin:'#e8b890',beard:'#8a7a6a',helm:'beret',hat:'#6a3a8a',feather:'#f2d060',body:'#8a5a2a',body2:'#f2d060',arm:'#8a5a2a',robe:'#8a5a2a',robe2:'#5a3820',feet:'#3a2418',cape:'#6a3a8a',weapon:'none'},
- poule:{t:'poule',c:'#fdf6ee'},guichet:{...SKEL,t:'guichet',shield:null,weapon:'none',body:'#3a4660',arm:'#3a4660',robe:'#3a4660'},greviste:{...GOB,t:'greve',weapon:'none'},coffrePoli:{t:'poli'},formb12:{t:'form'},
+ poule:{t:'poule',c:'#fdf6ee'},guichet:{...SKEL,t:'guichet',shield:null,weapon:'none',body:'#3a4660',arm:'#3a4660',robe:'#3a4660',robe2:'#c8a04a'},greviste:{...GOB,t:'greve',weapon:'none'},coffrePoli:{t:'poli'},formb12:{t:'form'},
  moine:{t:'hum',skin:'#e0b48c',hairStyle:'bald',body:'#e07a2a',body2:'#8a3a1a',arm:'#e0b48c',legs:'#e07a2a',feet:'#6b4a2b',weapon:'fists',sash:1},
  rat:{t:'rat',body:'#7a6a5a',belly:'#a89080',eye:'#ff4a4a',tail:'#d09aa0',dark:'#4a3a2a'},
  gobelin:GOB,
@@ -4057,7 +4057,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612271359';let majVue='';
+const VER='202612271419';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
