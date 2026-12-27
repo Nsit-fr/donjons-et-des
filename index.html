@@ -1212,7 +1212,18 @@ function keysFor(h,it){if(it.slot!=='anneau')return[it.slot];const e=['anneau1',
 function migrateEquip(e){e={...e};if('anneau' in e){if(!e.anneau1)e.anneau1=e.anneau;delete e.anneau}for(const k of SLOTS)if(!(k in e))e[k]=null;return e}
 const FXN={vampire:'Vol de vie : soigne 25 % des dégâts infligés',crit:'Critique sur 18-20',feu:'+1d6 dégâts de feu'};
 /* Légendaires de classe : [catégorie, arme, nom, effet, petite phrase] */
-const SIG={gardien:['lourde','Marteau runique','Boum-le-Grave','feu','Les runes disent : « Poser délicatement. » Personne ne les a jamais lues.'],
+const SIG={paladin:['lourde','Épée longue','La Très Très Sainte','feu','Bénie trois fois. Le prêtre avait un doute.'],
+ barbare:['lourde','Hache de guerre','Argument Final','crit','Elle a mis fin à beaucoup de discussions. Et à quelques tables.'],
+ chevalier:['lourde','Épée longue','La Lame du Vouvoiement','vampire','Elle dit « Veuillez m\'excuser » avant chaque coup.'],
+ druide:['sacree','Bâton noueux','Branche du Chêne Grognon','vampire','L\'arbre voudrait la récupérer. Il a envoyé deux courriers.'],
+ clerc:['sacree','Masse','La Bonne Parole','feu','Pour ceux qui n\'écoutaient pas au fond de la salle.'],
+ barde:['legere','Rapière','La Fausse Note','crit','Un la bémol pointu. Très pointu.'],
+ voleur:['legere','Sabre court','Pas Vu, Pas Pris','crit','L\'ancien propriétaire la cherche encore.'],
+ sorcier:['arcane','Baguette','La Baguette Pas Trop Cuite','feu','Croustillante dehors, explosive dedans.'],
+ necromancien:['arcane','Grimoire','Les Morts pour les Nuls','vampire','Le chapitre 3 s\'est relevé et il est parti.'],
+ rodeur:['arc','Arc long','Plein dans le Mille','crit','La cible était à dix pas. Mais quand même.'],
+ moine:['legere','Kama','Kama de la Patience Perdue','feu','Mille ans de méditation, et quelqu\'un a mâché trop fort.'],
+ gardien:['lourde','Marteau runique','Boum-le-Grave','feu','Les runes disent : « Poser délicatement. » Personne ne les a jamais lues.'],
  chevnoir:['lourde','Lame maudite','La Lame Qui Soupire','vampire','Elle soupire à chaque coup. Pas de douleur : de lassitude.'],
  chaman:['sacree','Totem','Totem de la Grand-Tante','vampire','Elle veille sur vous, et elle trouve que vous ne mangez pas assez.'],
  alchimiste:['arcane','Fiole','La Fiole à Ne Pas Secouer','feu','Le mode d\'emploi tient en cinq mots. Ils sont dans le nom.'],
@@ -4256,7 +4267,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612271518';let majVue='';
+const VER='202612271521';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
