@@ -187,6 +187,8 @@ h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 
 .it{border:2px solid;border-radius:6px;padding:4px 8px;background:#0006;cursor:pointer;font-size:12px;display:flex;gap:5px;align-items:center}
 .it.sel{background:#3a2f50}
 .shB{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.shB a{text-decoration:none;color:inherit}
+.eqm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:8px}.eqm .hint{flex:1 1 150px}
+.eqmr{line-height:1.5}.eqmr p{margin:4px 0}
 .bvite{font-size:12px;padding:5px 9px;margin-left:6px}
 .vl{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:#0006;border:2px solid var(--ln);border-radius:6px;padding:7px 9px;margin-bottom:5px;color:inherit;font:inherit;cursor:pointer}
 .vl.on{border-color:var(--gold);background:#5a421066}.vl .vc{font-size:18px;width:22px;flex:none;text-align:center}.vl .vt{flex:1;min-width:0;font-size:13px}.vl .hint{display:block}.vl .vp{flex:none;font-size:13px}
@@ -344,6 +346,7 @@ table.kv td:first-child{color:var(--mut)}
 <section class="screen" id="sInv"><div class="box">
   <h2>🎒 Équipement de l'équipe <span class="hint" id="invPot"></span></h2>
   <div class="hint" id="invNote" style="margin-bottom:8px"></div>
+  <div class="eqm"><button class="btn gold" id="bMieux">✨ Équiper au mieux</button><span class="hint" id="mieuxT"></span></div>
   <div class="invh" id="invH"></div>
   <h3>Sac <button class="btn gold bvite" id="bViteInv"></button></h3><div class="bag" id="invBag"></div>
   <div class="idet" id="invDet"><span class="hint">Cliquez sur un objet pour voir ses caractéristiques et l'équiper.</span></div>
@@ -400,6 +403,7 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Sur téléphone :</b> touchez une case pour agir, glissez un doigt pour déplacer la vue (🎯 pour recentrer), pincez avec deux doigts ou utilisez ➕ ➖ pour zoomer, <b>appui long</b> sur une case pour voir les infos d'un monstre ou d'un héros, bouton <b>✖ Annuler</b> pour annuler une compétence.</li>
     <li><b>Un 1 au dé d'attaque :</b> c'est la bourde. Casque coincé, flèche perdue, monstre changé en poule… Les plus belles hontes sont gardées dans 🏆 <b>Trophées</b>.</li>
     <li><b>Kevin :</b> le petit coffre à pattes vous suit partout. Il mange parfois un objet ordinaire du sac, puis le recrache après un combat.</li>
+    <li><b>Équiper au mieux :</b> le bouton ✨ du sac répartit tout seul les meilleurs objets entre les cinq héros. Un bouton « Annuler » remet tout comme avant.</li>
     <li><b>Vente rapide :</b> le bouton 🧹 du sac et du marchand coche tout seul les objets inutiles à l'équipe. Vérifiez la liste, puis vendez tout d'un coup.</li>
     <li><b>Rencontres (halo doré et flèche) :</b> guichet, gobelins en grève, coffre trop poli, levier, toilettes… Approchez-vous et touchez-les.</li>
     <li><b>Carte :</b> la petite carte montre ce que vous avez déjà exploré. Touchez-la, ou le bouton 🗺️, pour l'agrandir.</li>
@@ -4445,19 +4449,56 @@ function valeurPour(h,it){if(!it)return-1;it=pourLui(h,it);const C=CLASSES[h.cls
   if(it.slot==='arme')v+=dAvg(it.dice)*1.3;
   for(const k in it.stats||{})v+=it.stats[k]*(k===C.prim?2:k==='CON'?1.2:k==='DEX'?1:.3);
   return v}
+/* Équiper au mieux : la force d'un héros avec tout ce qu'il porte (ensembles, race et arme comprises) */
+function forceDe(h){const C=CLASSES[h.cls],tank=C.role==='tank',w=h.equip.arme,loin=c=>c==='arc'||c==='arcane';
+  let v=caOf(h)*(tank?2:1.5)+maxHp(h)*(tank?.35:.25)+(isum(h,'hit')+isum(h,'dmg'))*1.3+isum(h,'soin')*(C.role==='soin'?1.6:.2);
+  for(const k of STATS)v+=statOf(h,k)*(k===C.prim?.7:k==='CON'?.8:.15);
+  v+=(mod(statOf(h,C.atk))+mod(statOf(h,C.spell))+mod(statOf(h,wStat(h))))*.8;
+  return v+(w?dAvg(w.dice)*1.3+(w.fx?4:0):0)-(loin(C.start[0])&&!(w&&loin(w.cat))?12:0)}
+/* Meilleure répartition du sac et de l'équipement entre les héros, calculée pour de faux. Les objets amusants restent où ils sont. */
+let planMem=null;
+function planEquip(){const cle=[G.floor,G.bag.map(i=>i.id),G.heroes.map(h=>[h.cls,h.race,h.lvl,h.hpMax,(h.arbre||[]).length,SLOTS.map(k=>h.equip[k]&&h.equip[k].id)].join())].join('|');
+  if(!planMem||planMem.H!==G.heroes||planMem.cle!==cle)planMem={H:G.heroes,cle,p:calculeEquip()};return planMem.p}
+function calculeEquip(){const H=G.heroes.map(h=>({...h,equip:{...h.equip}})),sac=new Set(G.bag.filter(i=>!i.drole)),F=H.map(forceDe);
+  const clef=it=>it.slot==='anneau'?['anneau1','anneau2']:[it.slot],libre=(i,k)=>!(H[i].equip[k]&&H[i].equip[k].drole);
+  const gain=(i,ch)=>{const e=H[i].equip,o={};for(const k in ch){o[k]=e[k];e[k]=ch[k]}const g=forceDe(H[i])-F[i];Object.assign(e,o);return g};
+  const pose=(i,k,it)=>{const o=H[i].equip[k];if(o)sac.add(o);if(it)sac.delete(it);H[i].equip[k]=it};
+  for(let n=0;n<300;n++){let b=null;const top={},vu=(g,min,f)=>{if(g>min&&(!b||g>b.g))b={g,f}};
+    H.forEach((h,i)=>{for(const it of sac)if(canEquip(h,it))for(const k of clef(it))if(libre(i,k)){const g=gain(i,{[k]:it});if(!top[i+k]||g>top[i+k].g)top[i+k]={g,it,i,k}}});
+    /* un objet par héros à chaque passage, du plus utile au moins utile */
+    {const vus=new Set();for(const c of Object.values(top).sort((a,b)=>b.g-a.g))if(c.g>.3&&!vus.has(c.i)&&sac.has(c.it)){vus.add(c.i);pose(c.i,c.k,c.it)}
+      if(vus.size){for(const i of vus)F[i]=forceDe(H[i]);continue}}
+    /* plusieurs pièces d'un même ensemble d'un coup */
+    if(!b)H.forEach((h,i)=>{const P={};for(const it of sac)if(it.set===h.cls&&canEquip(h,it)&&libre(i,it.slot)){const g=gain(i,{[it.slot]:it});if(!P[it.slot]||g>P[it.slot].g)P[it.slot]={g,it}}
+      const S=Object.keys(P);for(let m=1;m<1<<S.length;m++){const ch={};S.forEach((k,j)=>{if(m>>j&1)ch[k]=P[k].it});vu(gain(i,ch),.3,()=>{for(const k in ch)pose(i,k,ch[k])})}});
+    /* un objet porté par l'un sert mieux à l'autre */
+    if(!b)H.forEach((A,i)=>{for(const ka of SLOTS){const it=A.equip[ka];if(!it||it.drole)continue;
+      H.forEach((B,j)=>{if(j===i||!canEquip(B,it))return;for(const kb of clef(it)){if(!libre(j,kb))continue;const o=B.equip[kb],g=gain(j,{[kb]:it});if(g<=0)continue;
+        let r={g:gain(i,{[ka]:null}),it:null};const s=top[i+ka];if(s&&s.g>r.g)r=s;if(o&&canEquip(A,o)){const x=gain(i,{[ka]:o});if(x>=r.g)r={g:x,it:o}}
+        vu(g+r.g,1,()=>{B.equip[kb]=it;A.equip[ka]=null;if(o)sac.add(o);if(r.it)pose(i,ka,r.it)})}})}});
+    if(!b)break;b.f();H.forEach((h,i)=>F[i]=forceDe(h))}
+  const L=[];H.forEach((h,i)=>{for(const k of SLOTS)if(h.equip[k]!==G.heroes[i].equip[k])L.push({i,k,it:h.equip[k],old:G.heroes[i].equip[k]})});
+  return{L,sac:[...G.bag.filter(i=>i.drole),...sac]}}
+let mieuxAvant=null;
+function equiperMieux(){if(G.mode==='combat')return;const p=planEquip();if(!p.L.length)return;
+  mieuxAvant={L:p.L,bag:G.bag,hp:G.heroes.map(h=>h.hp)};const max=G.heroes.map(maxHp);
+  for(const c of p.L)G.heroes[c.i].equip[c.k]=c.it;G.bag=p.sac;
+  G.heroes.forEach((h,i)=>{const m=maxHp(h);if(!h.down)h.hp=Math.min(m,h.hp+Math.max(0,m-max[i]))});
+  invSel=null;sfx.chest();log('✨ Équipement réparti au mieux entre les héros','loot');renderInv();refreshUI();toast('✨ Toute l\'équipe est équipée au mieux !')}
+function annuleMieux(){const a=mieuxAvant;if(!a||G.mode==='combat')return;for(const c of a.L)G.heroes[c.i].equip[c.k]=c.old;G.bag=a.bag;G.heroes.forEach((h,i)=>h.hp=Math.min(a.hp[i],maxHp(h)));mieuxAvant=null;invSel=null;renderInv();refreshUI();toast('↩ Équipement remis comme avant')}
+function mieuxHtml(){return'<div class="eqmr"><b>✨ Voici ce qui a changé :</b>'+G.heroes.map((h,i)=>{const L=mieuxAvant.L.filter(c=>c.i===i);return L.length?'<p><b>'+h.nom+'</b> : '+L.map(c=>c.it?icoOf(c.it)+' <span class="rar'+c.it.rar+'">'+c.it.nom+'</span>'+(c.old?' <span class="hint">(remplace '+c.old.nom+')</span>':''):'<span class="hint">donne '+c.old.nom+'</span>').join(', ')+'</p>':''}).join('')+'<button class="btn" id="bMieuxX">↩ Annuler</button></div>'}
 /* On équipe l'équipe au mieux, pour de faux : ce qui reste au fond du sac est inutile */
-function trieSac(){const P=[],R=new Map(),pris=new Map();
+function trieSac(){const P=[],R=new Map(),pris=new Map(planEquip().L.filter(c=>c.it).map(c=>[c.it,G.heroes[c.i]]));
   for(const h of G.heroes)for(const k of SLOTS){const o=h.equip[k];P.push({h,k,s:k.startsWith('anneau')?'anneau':k,it:o,v:valeurPour(h,o)+(o&&o.set?4:0)})}
   const L=G.bag.filter(it=>{const H=G.heroes.filter(h=>canEquip(h,it));
+    if(pris.has(it)){R.set(it.id,{t:'À équiper sur '+pris.get(it).nom});return false}
     if(it.drole){R.set(it.id,{t:'Objet amusant, à garder ?'});return false}
     if(!H.length){R.set(it.id,{x:1,t:'Personne ne peut le porter'});return false}
     if(it.set&&P.some(p=>p.s===it.slot&&H.includes(p.h)&&!(p.it&&p.it.set===it.set&&p.v>=valeurPour(p.h,it)+4))){R.set(it.id,{t:"Pièce d'ensemble pour "+H[0].nom});return false}
     {const h=relDe(it)&&H.find(h=>relOk(h,it));if(h){R.set(it.id,{t:'Relique pour '+h.nom});return false}}
     if(it.rar===4){R.set(it.id,{t:'Légendaire, à garder ?'});return false}
     return true});
-  for(;;){let b=null;for(const p of P)for(const it of L)if(it.slot===p.s&&!pris.has(it)&&canEquip(p.h,it)){const g=valeurPour(p.h,it)-p.v;if(g>.01&&(!b||g>b.g))b={g,p,it}}
-    if(!b)break;if(pris.get(b.p.it)===b.p)pris.delete(b.p.it);b.p.it=b.it;b.p.v+=b.g;pris.set(b.it,b.p)}
-  for(const it of L){const p=pris.get(it);R.set(it.id,p?{t:'À équiper sur '+p.h.nom}:{x:1,t:"L'équipe a déjà mieux"})}
+  for(const it of L)R.set(it.id,{x:1,t:"L'équipe a déjà mieux"});
   return R}
 const inutiles=()=>{const R=trieSac();return G.bag.filter(it=>R.get(it.id).x)},orDe=L=>L.reduce((a,it)=>a+sellPrice(it),0);
 let venteSel=null,venteRet=null;
@@ -4466,7 +4507,7 @@ function renderVente(){const why=trieSac(),L=[...G.bag].sort((a,b)=>(why.get(b.i
   $('#venteL').innerHTML=L.map(it=>{const on=venteSel.has(it.id);return `<button class="vl ${on?'on':''}" data-v="${it.id}" aria-pressed="${on}"><span class="vc">${on?'✅':'⬜'}</span><span class="vt">${icoOf(it)} <b class="rar${it.rar}">${it.nom}</b><span class="hint">${why.get(it.id).t}</span></span><span class="vp gold-t">+${sellPrice(it)} 💰</span></button>`}).join('')||'<span class="hint">Le sac est vide.</span>';
   document.querySelectorAll('#venteL .vl').forEach(e=>e.onclick=()=>{const id=+e.dataset.v;venteSel.has(id)?venteSel.delete(id):venteSel.add(id);renderVente()});
   const b=$('#bVendTout');b.disabled=!S.length;b.innerHTML=S.length?`Vendre ${S.length} objet${S.length>1?'s':''} (+${orDe(S)} 💰)`:'Rien de coché';
-  b.onclick=()=>{const or=orDe(S);G.bag=G.bag.filter(i=>!venteSel.has(i.id));G.gold+=or;invSel=null;shopSel=null;sfx.chest();log(`💰 Vente rapide : ${S.length} objet${S.length>1?'s':''} (+${or} or)`,'loot');venteRet();refreshUI();toast(`💰 <b>+${or} or</b> pour ${S.length} objet${S.length>1?'s':''}`)};
+  b.onclick=()=>{const or=orDe(S);mieuxAvant=null;G.bag=G.bag.filter(i=>!venteSel.has(i.id));G.gold+=or;invSel=null;shopSel=null;sfx.chest();log(`💰 Vente rapide : ${S.length} objet${S.length>1?'s':''} (+${or} or)`,'loot');venteRet();refreshUI();toast(`💰 <b>+${or} or</b> pour ${S.length} objet${S.length>1?'s':''}`)};
   $('#bVenteX').onclick=()=>venteRet()}
 function renderShop(){
   boutonVite($('#bViteShop'),()=>{renderShop();show('sShop')});
@@ -4544,10 +4585,12 @@ function newHero(d,i){const C=CLASSES[d.cls],race=d.race===undefined?'humain':ra
   return{id:'h'+i,kind:'hero',side:'H',cls:d.cls,nom:d.name,look:d.look||null,race,titre:d.titre||'',stats:{...d.stats},lvl:1,xp:0,arbre:[...(d.sk||[0,1])].sort().map(v=>'abc'[v]+'0'),don:0,hpMax:hp,hp,equip:{arme:makeItem('arme',0,0,C.start[0],C.start[1]),armure:makeItem('armure',0,0,C.armor),tete:null,bras:null,jambes:null,anneau1:null,anneau2:null,amulette:null},st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}}
 /* --- Inventaire --- */
 let invSel=null;
-function openInv(){if(!G.heroes.length)return;invSel=null;renderInv();show('sInv')}
+function openInv(){if(!G.heroes.length)return;invSel=null;mieuxAvant=null;renderInv();show('sInv')}
 function renderInv(){
   boutonVite($('#bViteInv'),()=>{renderInv();show('sInv')});
   const locked=G.mode==='combat';$('#invPot').textContent=`· 🧪 ${G.potions} potion(s) · 💰 ${G.gold} or`;
+  if(invSel)mieuxAvant=null;
+  {const n=locked?0:planEquip().L.filter(c=>c.it).length,b=$('#bMieux');b.disabled=!n;b.onclick=equiperMieux;$('#mieuxT').textContent=locked?'Après le combat.':mieuxAvant?'✅ C\'est fait ! Le détail et le bouton « Annuler » sont tout en bas.':n?n+(n>1?' objets iraient':' objet irait')+' mieux à vos héros.':'✅ Vos héros portent déjà ce qu\'ils ont de mieux.'}
   $('#invNote').textContent=locked?'⚠️ Impossible de changer d\'équipement pendant un combat.':'Cliquez sur un objet du sac pour l\'équiper, ou sur un objet porté pour le retirer.';
   $('#invH').innerHTML=G.heroes.map((h,i)=>`<div class="ih"><div class="t"><img src="${getSpr(h.cls,160,h).url}"><div><b>${h.nom}</b><br><span class="hint">${CLASSES[h.cls].nom} niv. ${h.lvl} · CA ${caOf(h)} · ${h.hp}/${maxHp(h)} PV</span></div></div>
     <div class="slots">${SLOTS.map(s=>{const it=h.equip[s];return `<div class="slotI ${it?'f bor'+it.rar:''}" data-h="${i}" data-s="${s}"><div class="sl">${SLN[s]}${it&&it.set?' <span class="setc">◆</span>':''}</div>${it?`${icoOf(it)} <span class="rar${it.rar}">${it.nom}</span>`:'<span class="hint">— vide —</span>'}</div>`}).join('')}</div>${setLinesHtml(h)}</div>`).join('');
@@ -4556,6 +4599,7 @@ function renderInv(){
   document.querySelectorAll('#invBag .it').forEach(e=>e.onclick=()=>{invSel={it:G.bag.find(x=>x.id==e.dataset.id)};renderInv()});
   document.querySelectorAll('.slotI.f').forEach(e=>e.onclick=()=>{const h=G.heroes[+e.dataset.h];invSel={it:h.equip[e.dataset.s],h,k:e.dataset.s};renderInv()});
   const det=$('#invDet');
+  if(mieuxAvant&&!locked){det.innerHTML=mieuxHtml();$('#bMieuxX').onclick=annuleMieux;return}
   if(!invSel||!invSel.it){det.innerHTML='<span class="hint">Cliquez sur un objet pour voir ses caractéristiques et l\'équiper.</span>';return}
   const it=invSel.it;let html=`${itemTag(it)} <span class="hint">${RAR[it.rar].n} · objet de niveau ${it.lvl}</span><div class="ilines">${itemLines(it).map(l=>'• '+l).join('<br>')}</div>`;
   if(!invSel.h)html+=compareHtml(it);
@@ -4820,7 +4864,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612271820';let majVue='';
+const VER='202612271828';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
