@@ -101,6 +101,7 @@ canvas#cv{position:fixed;inset:0;display:block;touch-action:none}
 .center{text-align:center}
 h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 #6a2a10,0 0 40px #f2c14e44;letter-spacing:4px;text-align:center;line-height:1}
 .sub{color:var(--mut);text-align:center;margin:8px 0 18px;letter-spacing:2px}
+.eq{background:var(--pn2);border:2px solid var(--ln);border-radius:8px;padding:10px;margin:8px 0}.eq.cand{border-color:var(--gold)}.eq.vide{border-style:dashed;text-align:center;color:var(--mut);padding:18px}.eqt{display:flex;gap:8px;align-items:center;justify-content:space-between}.eqt input{flex:1;min-width:0;background:#0006;border:2px solid var(--ln);color:var(--tx);font:inherit;font-size:16px;border-radius:4px;padding:5px}.eqb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.eqb .btn{flex:1 1 auto;white-space:normal}.tparty.eqp{margin:8px 0;gap:4px}.eqp span{flex:1 1 0;min-width:0;text-align:center}.eqp img{width:44px;height:48px;animation:none}.eqp small{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
 .tparty{display:flex;justify-content:center;gap:6px;margin:16px 0}
 .tparty img{width:80px;height:88px;image-rendering:auto;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
@@ -253,6 +254,7 @@ table.kv td:first-child{color:var(--mut)}
   <button class="btn big" id="bCont" style="display:none">▶ Continuer</button>
   <button class="btn" id="bDebut" style="display:none;white-space:normal;max-width:100%"></button>
   <button class="btn big" id="bFini" style="display:none;white-space:normal;max-width:100%">🐾 Équipe victorieuse : retour à l'étage 9</button>
+  <button class="btn big" id="bEquipes">🛡️ Mes équipes</button>
   <button class="btn big" id="bHelp0">❔ Règles</button>
   <button class="btn big" id="bTro">🏆 Trophées</button>
   <button class="btn big" id="bTransf">💾 Emmener ma partie</button>
@@ -340,6 +342,9 @@ table.kv td:first-child{color:var(--mut)}
   <div class="center" style="margin-top:12px"><button class="btn gold" id="bTrClose">Fermer</button></div>
 </div></section>
 
+<!-- Mes équipes -->
+<section class="screen" id="sEquipes"><div class="box" style="max-width:640px"><h2>🛡️ Mes équipes</h2><div id="eqC"></div>
+  <div class="center" style="margin-top:12px"><button class="btn" id="bEqClose">← Retour</button></div></div></section>
 <!-- Sorts -->
 <section class="screen" id="sSpell"><div class="box" style="max-width:640px"><h2>🌳 Compétences</h2><div id="spellC"></div>
   <div class="center" style="margin-top:12px"><button class="btn gold" id="bSpellClose">Fermer</button></div>
@@ -360,6 +365,7 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Marchand :</b> au campement, entre deux étages, le marchand 🛒 propose des objets de meilleure qualité et des potions. Son étal change à chaque camp.</li>
     <li><b>Boss :</b> chaque étage a son seigneur. Battez-le pour faire apparaître l'escalier, puis montez dessus pour descendre.</li>
     <li>La partie est sauvegardée toute seule, même en plein étage. Un combat interrompu recommence à son début.</li>
+    <li><b>Mes équipes :</b> à l'accueil, 🛡️ garde jusqu'à trois équipes. Une équipe victorieuse peut repartir du 1er étage en <b>mode Légende</b> avec ses niveaux et son équipement, contre des monstres bien plus forts, ou recommencer une aventure au niveau 1.</li>
     <li><b>Sur téléphone :</b> touchez une case pour agir, glissez un doigt pour déplacer la vue (🎯 pour recentrer), pincez avec deux doigts ou utilisez ➕ ➖ pour zoomer, <b>appui long</b> sur une case pour voir les infos d'un monstre ou d'un héros, bouton <b>✖ Annuler</b> pour annuler une compétence.</li>
     <li><b>Un 1 au dé d'attaque :</b> c'est la bourde. Casque coincé, flèche perdue, monstre changé en poule… Les plus belles hontes sont gardées dans 🏆 <b>Trophées</b>.</li>
     <li><b>Kevin :</b> le petit coffre à pattes vous suit partout. Il mange parfois un objet ordinaire du sac, puis le recrache après un combat.</li>
@@ -382,6 +388,7 @@ table.kv td:first-child{color:var(--mut)}
   <button class="btn gold big" id="bShare" style="display:none">📤 Partager ma victoire</button>
   <button class="btn gold big" id="bRetry">↻ Réessayer l'étage</button>
   <button class="btn big" id="bFini2" style="display:none;white-space:normal;max-width:100%">🐾 Retourner à l'étage 9 avec cette équipe</button>
+  <button class="btn big" id="bEq2">🛡️ Mes équipes</button>
   <button class="btn big" id="bNew2">Nouvelle partie</button>
   <button class="btn big" id="bTro2">🏆 Trophées de la honte</button>
 </div></section>
@@ -813,7 +820,7 @@ const SK={
  centPoings:{nom:'Cent poings',ico:'🤜',cd:3,type:'enemy',range:1,hits:5,dice:'1d8',stat:'atk',desc:'5 attaques de 1d8 + DEX.'},
  vibratoire:{nom:'Paume vibratoire',ico:'🌀',cd:5,type:'enemy',range:1,dice:'6d10',stat:'atk',st:[{k:'stun',t:2}],desc:'6d10 + DEX et étourdit 2 tours.'}
 };
-const XPN={2:90,3:200,4:400,5:650,6:950,7:1300,8:1750,9:2250,10:2800,11:3500,12:4300,13:5600,14:7200,15:9000,16:11100,17:13500,18:16300,19:19500,20:23000},LVMAX=20;
+const XPN={2:90,3:200,4:400,5:650,6:950,7:1300,8:1750,9:2250,10:2800,11:3500,12:4300,13:5600,14:7200,15:9000,16:11100,17:13500,18:16300,19:19500,20:23000,21:27000,22:31500,23:36500,24:42000,25:48000,26:54500,27:61500,28:69000,29:77000,30:85500},LVMAX=30;
 /* compétences apprises, dans l'ordre où elles l'ont été */
 const heroSk=h=>(h.arbre||[]).filter(n=>/^[abc][012]$/.test(n)).map(n=>skNoeud(h.cls,n));
 const STAID={FOR:['💪','frapper plus fort et plus juste avec les armes lourdes (épée, hache, marteau).'],DEX:['🏹','viser et frapper avec les arcs et les armes légères, esquiver les coups et jouer plus tôt en combat.'],CON:['❤️','avoir plus de points de vie, au départ puis à chaque niveau.'],INT:['🔮','rendre plus puissants les sorts du sorcier et du nécromancien.'],SAG:['✨','soigner davantage et renforcer la magie du clerc, du druide, du barde et du paladin.']};
@@ -886,7 +893,8 @@ const NIVN={0:1,'0p':2,'0r':2,1:3,'1p':4,'1r':4,2:8,m:10};
 const ARB=(()=>{const N={};for(const v of'abc'){const n=(k,...req)=>N[v+k]={v,k,niv:NIVN[k],prix:k===2?2:1,req:req.map(x=>v+x)};n(0);n('0p',0);n('0r',0);n(1,0);n('1p',1);n('1r',1);n(2,1);n('m',2);for(const i of[0,1]){N[v+i+'p'].ou=v+i+'r';N[v+i+'r'].ou=v+i+'p'}}
   for(let i=0;i<4;i++)N['t'+i]={v:'t',k:i,niv:2+i*2,prix:1,req:[]};return N})();
 const prixArbre=a=>a.reduce((s,n)=>s+ARB[n].prix,0);
-const ptsDe=h=>h.lvl+1+(h.don||0)-prixArbre(h.arbre||[]);
+const PRIXT=prixArbre(Object.keys(ARB).filter(n=>n[2]!=='r'));
+const ptsDe=h=>{const p=prixArbre(h.arbre||[]);return Math.min(h.lvl+1+(h.don||0)-p,PRIXT-p)};
 const a_=(h,n)=>!!h.arbre&&h.arbre.includes(n);
 const skNoeud=(cls,n)=>VOIES[cls]['abc'.indexOf(n[0])][2+ +n[1]];
 /* raison pour laquelle une case ne peut pas être prise ('' = elle peut l'être) */
@@ -1108,7 +1116,7 @@ function keysFor(h,it){if(it.slot!=='anneau')return[it.slot];const e=['anneau1',
 function migrateEquip(e){e={...e};if('anneau' in e){if(!e.anneau1)e.anneau1=e.anneau;delete e.anneau}for(const k of SLOTS)if(!(k in e))e[k]=null;return e}
 const FXN={vampire:'Vol de vie : soigne 25 % des dégâts infligés',crit:'Critique sur 18-20',feu:'+1d6 dégâts de feu'};
 function icoOf(it){if(it.drole)return DROLE[it.drole].i;if(it.slot==='arme')return{lourde:'⚔️',legere:'🗡️',arcane:'🪄',sacree:'🔱',arc:'🏹'}[it.cat];return{armure:'🥋',tete:'⛑️',bras:'🧤',jambes:'👢',anneau:'💍',amulette:'📿'}[it.slot]}
-function makeItem(slot,fl,rar,cat,base){
+function makeItem(slot,fl,rar,cat,base){if(G.q&&G.q.leg)fl=Math.max(fl,etq());
   const p=fl+rar,it={id:++UID,slot,rar,lvl:fl+1,stats:{},hit:0,dmg:0,ca:0,hp:0,soin:0};
   if(slot==='arme'){cat=cat||rnd(Object.keys(WEAP));const b=(base&&WEAP[cat].find(w=>w[0]===base))||rnd(WEAP[cat]);it.cat=cat;it.dice=b[1];it.base=b[0];it.hit=Math.floor(p*.6);it.dmg=Math.floor(p*.8);if(rar>=2)it.stats[{lourde:'FOR',legere:'DEX',arcane:'INT',sacree:'SAG',arc:'DEX'}[cat]]=rar-1}
   else if(slot==='armure'){cat=cat||rnd(ARMORD);it.cat=cat;it.base=base||rnd(ARMN[cat]);it.ca=ARMCA[cat]+Math.floor(p*.5);if(rar>=1)it.hp=rar*2+fl*2;if(rar>=3)it.stats.CON=rar-2}
@@ -1124,14 +1132,14 @@ function makeItem(slot,fl,rar,cat,base){
 }
 function rollRarity(fl,min=0){const r=rand(100)+Math.min(fl,4)*5+Math.max(0,fl-4)*2;let i=r<52?0:r<78?1:r<92?2:r<99?3:4;return Math.max(i,min)}
 function partyCat(slot){if(!G.heroes.length||!(slot==='arme'||ARMSLOTS.includes(slot)))return null;const C=CLASSES[rnd(G.heroes).cls];return slot==='arme'?rnd(C.weap):C.armor}
-function randomLoot(fl,min=0){
+function randomLoot(fl,min=0){if(G.q&&G.q.leg)fl=Math.max(fl,etq());
   if(G.heroes.length&&rand(100)<5+Math.min(fl,6)*2)return makeSetItem(rnd(G.heroes).cls,rnd(ARMSLOTS),fl);
   const rar=rollRarity(fl,min),r=rand(100),slot=r<28?'arme':r<46?'armure':r<56?'tete':r<66?'bras':r<76?'jambes':r<90?'anneau':'amulette';
   return makeItem(slot,fl,rar,partyCat(slot));
 }
 function itemPrice(it){return Math.round([25,55,120,260,550][it.rar]*(1+(it.lvl-1)*.5))}
 function sellPrice(it){return Math.max(1,Math.floor(itemPrice(it)/3))}
-function potPrice(){return 20+G.floor*10}
+function potPrice(){return 20+etq()*10}
 function itemLines(it){
   const L=[];
   if(it.slot==='arme')L.push(`${CATN[it.cat]} · dégâts ${it.dice}${it.dmg?' '+sgn(it.dmg):''}${it.hit?' · '+sgn(it.hit)+' pour toucher':''}`);
@@ -1784,7 +1792,7 @@ function renderGaston(msg){VX.ecran(gastC.ok?'avait jamais trouvé':msg||'Halte-
 function closeGaston(){hideScreens();refreshUI()}
 function itScore(h,it){if(!it)return-1;const C=CLASSES[h.cls];let v=it.ca*3+it.hit*3+it.dmg*3+it.hp*.5+it.soin*(C.role==='soin'?3:0);for(const k in it.stats)v+=it.stats[k]*(k===C.prim||k===C.atk?2.5:k==='CON'?2:.5);if(it.slot==='arme')v+=dAvg(it.dice)*1.5+(it.fx?4:0)+(h.cls==='rodeur'&&it.cat==='arc'?12:0);return v}
 /* rattrapage : même niveau, même équipement et même bourse qu'une équipe arrivée à pied */
-function gastonBoost(){const neuf=new Set();
+function gastonBoost(){const neuf=new Set();if(G.q&&G.q.leg)return neuf;
   for(const h of G.heroes){h.down=false;h.st=[];h.cds={};h.xp=Math.max(h.xp||0,GAST.xp);while(h.lvl<LVMAX&&h.xp>=XPN[h.lvl+1])levelUp(h)}
   for(let f=G.floor;f<GAST.to;f++)for(let i=0;i<GAST.loot;i++){const it=randomLoot(f);neuf.add(it);let bh=null,bk=null,bg=.01;
     for(const h of G.heroes)if(canEquip(h,it))for(const k of it.slot==='anneau'?['anneau1','anneau2']:[it.slot]){const g=itScore(h,it)-Math.max(0,itScore(h,h.equip[k]));if(g>bg)bg=g,bh=h,bk=k}
@@ -1794,8 +1802,19 @@ function gastonBoost(){const neuf=new Set();
 function gastonSlide(){if(G.floor>=GAST.to||G.mode!=='explore')return;const neuf=gastonBoost();sfx.level();G.glisse=1;G.floor=GAST.to-1;G.moves=0;G.reachRes=null;saveGame(GAST.to);descend();
   $('#campTi').textContent='🍺 Quelle glissade ! Vous voilà juste avant l’étage 8';$('#campTx').textContent='Cinq étages en tonneau, ça secoue, mais ça forme : vos héros sont montés au niveau '+Math.max(...G.heroes.map(h=>h.lvl))+' et portent un nouvel équipement. Un détour chez le marchand, et en avant !';
   document.querySelectorAll('#campList .l>div').forEach((e,i)=>e.insertAdjacentHTML('beforeend','<div style="font-size:12px;line-height:1.5;margin-top:3px">🎁 <b>Cadeaux de Gaston :</b> '+Object.values(G.heroes[i].equip).filter(it=>neuf.has(it)).map(it=>icoOf(it)+' <span class="rar'+it.rar+'">'+it.nom+'</span>').join(', ')+'</div>'))}
+/* ===================== Mode Légende : une équipe victorieuse repart du 1er étage, les monstres sont remis à sa hauteur ===================== */
+const etq=()=>G.q&&G.q.leg?8+G.q.leg:G.floor;
+const moyDes=e=>e.split('+').reduce((s,p)=>{const m=/^(\d+)d(\d+)$/.exec(p);return s+(m?m[1]*(+m[2]+1)/2:+p||0)},0);
+/* multiplie des dés : 10 dés au plus, le reste en points fixes */
+function desFois(e,r){let k=0;const o=e.split('+').map(p=>{const m=/^(\d+)d(\d+)$/.exec(p);if(!m){k+=(+p||0)*r;return''}const v=m[1]*r,n=Math.max(1,Math.min(10,Math.floor(v)));k+=(v-n)*(+m[2]+1)/2;return n+'d'+m[2]}).filter(Boolean);k=Math.round(k);return o.join('+')+(k>0?'+'+k:'')}
+const REFL={};
+function refEtage(f,boss){const c=f+(boss?'b':'');if(REFL[c])return REFL[c];const F=FLOORS[f],L=(boss?[F.boss]:[...new Set(F.mons)]).map(k=>MON[k]),m=fn=>L.reduce((s,d)=>s+fn(d),0)/L.length;return REFL[c]={hp:m(d=>d.hp),atk:m(d=>d.atk),ca:m(d=>d.ca),dg:m(d=>moyDes(d.dmg))}}
+const DEFL={};
+function defLeg(key,l,f){const c=key+l+'_'+f;if(DEFL[c])return DEFL[c];const d=MON[key],a=f<LASTF?refEtage(f,d.boss):null,z=refEtage(LASTF,d.boss),e=Math.min(f,LASTF),m=(.85+.035*e)*(1+.17*(l-1)),rp=(a?Math.max(1,z.hp/a.hp):1)*m,rd=(a?Math.max(1,z.dg/a.dg):1)*(1.35+.045*e)*(1+.22*(l-1)),x=n=>n?Math.round(n*rp):n;
+  return DEFL[c]={...d,orig:d,hp:Math.round(d.hp*rp),dmg:desFois(d.dmg,rd),atk:d.atk+(a?Math.max(0,Math.round(z.atk-a.atk)):0)+(l-1)*2+2+Math.floor(f/4),ca:d.ca+(a?Math.max(0,Math.round(z.ca-a.ca)):0)+Math.min(6,l-1),regen:x(d.regen),abil:d.abil&&d.abil.map(b=>({...b,...(b.dice?{dice:desFois(b.dice,rd)}:{}),...(b.soin?{soin:x(b.soin)}:{})}))}}
+const defOr=e=>e.def.orig||e.def;
 const durDe=f=>f>=7?1.2:1;
-function makeMonster(key,x,y,room){const d=MON[key],dur=durDe(G.floor),pv=Math.round(d.hp*dur);return{dur,id:'m'+(++UID),kind:'monster',side:'M',key,def:d,nom:d.nom,x,y,rx:x,ry:y,hp:pv,hpMax:pv,ca:d.ca,atk:d.atk+(dur>1?2:0),st:[],room,awake:false,boss:!!d.boss,used:[],cdl:d.abil?d.abil.map((a,i)=>i===0?2:(a.cd||0)):[],ph:Math.random()*6,flip:Math.random()<.5}}
+function makeMonster(key,x,y,room){const lg=G.q&&G.q.leg?{l:G.q.leg,f:G.floor}:null,d=lg?defLeg(key,lg.l,lg.f):MON[key],dur=lg?1.2:durDe(G.floor),pv=Math.round(d.hp*dur);return{dur,lg,id:'m'+(++UID),kind:'monster',side:'M',key,def:d,nom:d.nom,x,y,rx:x,ry:y,hp:pv,hpMax:pv,ca:d.ca,atk:d.atk+(dur>1?2:0),st:[],room,awake:false,boss:!!d.boss,used:[],cdl:d.abil?d.abil.map((a,i)=>i===0?2:(a.cd||0)):[],ph:Math.random()*6,flip:Math.random()<.5}}
 
 /* ===================== Décor illustré (dessin vectoriel) ===================== */
 const TPX=64; /* pixels par case dans l'image de la carte */
@@ -2787,7 +2806,7 @@ async function dealDamage(src,tgt,dmg,crit){
 function healEnt(e,amt){if(e.dead)return;const mh=maxHp(e);if(e.down){e.down=false;e.hp=0;float(e,'Relevé !','#8ef08e');log(`✨ ${e.nom} se relève !`,'heal')}merite(G.act,Math.min(amt,mh-e.hp));e.hp=Math.min(mh,e.hp+amt);float(e,'+'+amt,'#8ef08e');SPELL.heal(e);sfx.heal();refreshUI()}
 async function kill(e,src){
   if(e.kind==='hero'){chuteHonte(e,src);bavard('chute',null,.45);e.hp=0;e.down=true;e.st=[];sfx.death();log(`💀 <b>${e.nom}</b> est à terre !`,'hit');float(e,'À terre !','#ff5a4a',true);return}
-  if(e.def===MON.lilly){lillySeRend(e,src);return}
+  if(defOr(e)===MON.lilly){lillySeRend(e,src);return}
   if(e.def.vies&&!e.neuf){e.neuf=1;e.hp=Math.ceil(e.hpMax*.25);e.st=[];sfx.boss();banner('Les chats ont neuf vies !','Et de une…');say(e,'Vous croyiez vraiment que c\'était fini ?');SPELL.heal(e);refreshUI();await sleep(700);return}
   if(e.def.fin)say(e,e.def.fin);else if(e.stag)say(e,rnd(['Je vais mettre ça dans mon rapport de stage…','Je n\'aurai jamais ma validation…','Finalement, je vais faire du commerce.']));else if(e.def.poule)say(e,'Cooooot…');
   e.dead=true;sfx.mort(e);burst(e,e.side==='M'?'#a02a2a':'#e8e2cc',16,60);
@@ -2796,9 +2815,9 @@ async function kill(e,src){
   if(e.boss){G.bossDead=true;sfx.win();banner(`${e.nom} est vaincu${e.def.f?'e':''} !`,G.floor===4?'Le sol se fend : un passage descend plus bas…':G.floor<LASTF?'L\'escalier vers les profondeurs s\'ouvre…':'Plus personne ne vous fera de câlin… pour aujourd\'hui.');
     G.stairs={x:e.x,y:e.y};G.map.lights.push({x:e.x,y:e.y,r:3});
     const loot=[randomLoot(G.floor,2),randomLoot(G.floor,Math.random()<.3?3:2)];if(Math.random()<.3){const sl=rnd(['arme','armure','tete','bras','jambes','anneau','amulette']);loot[1]=makeItem(sl,G.floor,4,partyCat(sl))}if(Math.random()<.5)loot.push(makeSetItem(rnd(G.heroes).cls,rnd(ARMSLOTS),G.floor));
-    const gold=40+G.floor*30+rand(20);G.gold+=gold;G.bag.push(...loot);G.potions+=2;lootMsg(loot,2,gold);return}
+    const gold=40+etq()*30+rand(20);G.gold+=gold;G.bag.push(...loot);G.potions+=2;lootMsg(loot,2,gold);return}
   const loot=[];let pot=0;if(rand(100)<17)loot.push(randomLoot(G.floor));if(rand(100)<10)pot=1;
-  const gold=2+rand(5)+G.floor*3;G.gold+=gold;
+  const gold=2+rand(5)+etq()*3;G.gold+=gold;
   if(loot.length||pot)G.bag.push(...loot),G.potions+=pot,lootMsg(loot,pot,gold);else{log(`💰 +${gold} pièces d'or`,'loot');float(e,'+'+gold+' or','#f2c14e')}
 }
 function lootMsg(loot,pot,gold=0){const parts=loot.map(it=>itemTag(it));if(gold)parts.unshift(`<span class="it bor4">💰 <span class="gold-t">${gold} or</span></span>`);if(gold)log(`💰 +${gold} pièces d'or`,'loot');if(pot)parts.push(`<span class="it bor1">🧪 <span class="rar1">${pot} potion${pot>1?'s':''}</span></span>`);toast('<b>Butin !</b><br>'+parts.join(''),3200);loot.forEach(it=>log(`🎁 Butin : <span class="rar${it.rar}">${it.nom}</span> (${RAR[it.rar].n})`,'loot'));if(pot)log(`🧪 +${pot} potion(s)`,'loot')}
@@ -2806,12 +2825,12 @@ async function openChest(c){
   if(c.gaston){openGaston(c);return}
   if(c.pnj){openPnj(c);return}
   c.open=true;sfx.chest();burst(c,'#f2d060',14,50);
-  const loot=[randomLoot(G.floor,0)];if(rand(100)<35)loot.push(randomLoot(G.floor));if(rand(100)<22){const d=nouveauDrole(G.floor);if(d)loot.push(d)}const pot=rand(100)<30?1:0,gold=10+rand(15)+G.floor*8;
+  const loot=[randomLoot(G.floor,0)];if(rand(100)<35)loot.push(randomLoot(G.floor));if(rand(100)<22){const d=nouveauDrole(G.floor);if(d)loot.push(d)}const pot=rand(100)<30?1:0,gold=10+rand(15)+etq()*8;
   G.bag.push(...loot);G.potions+=pot;G.gold+=gold;log('📦 Coffre ouvert !','loot');lootMsg(loot,pot,gold);refreshUI();await sleep(300);
 }
 async function usePotion(h,t){
   if(!G.potions||!t)return;G.busy=true;G.potions--;const per=G.q&&G.q.perimee>0;if(per)G.q.perimee--;if(G.mode==='combat')h.acted=true;
-  const r=rollExpr(`2d4+${4+G.floor*3}`);await showDice(r.dice,`Potion : ${r.txt} = ${r.total} PV`);sfx.potion();healEnt(t,r.total);log(`🧪 ${t.nom} boit une potion (+${r.total})`,'heal');apresPotion(t,per);
+  const r=rollExpr(`2d4+${4+etq()*3}`);await showDice(r.dice,`Potion : ${r.txt} = ${r.total} PV`);sfx.potion();healEnt(t,r.total);log(`🧪 ${t.nom} boit une potion (+${r.total})`,'heal');apresPotion(t,per);
   G.busy=false;G.pending=null;if(G.mode==='combat')afterAction(h);else refreshUI();
 }
 async function heroBasic(h,m){
@@ -2843,7 +2862,7 @@ async function execSkill(h,sk,t){
       if(sk.st)for(const m of tg)if(!m.dead)for(const s of sk.st)addSt(m,s.k,s.t,s.k==='taunt'?h.id:s.v);
       if(sk.self)for(const s of sk.self)addSt(h,s.k,s.t,s.v);if(!tg.length&&!sk.self)log('Aucun ennemi à portée.');break}
     case 'summon':{G.allies.filter(a=>!a.dead).forEach(a=>{a.dead=true;burst(a,'#e8e2cc')});G.allies=[];const tile=freeTilesNear(h,1)[0];
-      if(tile){const a={id:'a'+(++UID),kind:'ally',side:'H',key:'skelAllie',nom:'Squelette relevé',def:{spd:4,rng:1,dmg:`1d8+${1+G.floor}`},x:tile.x,y:tile.y,rx:tile.x,ry:tile.y,hp:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)),hpMax:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)),ca:12+G.floor,atk:prof(h)+(sk.fort?5:3),st:[],ph:0};
+      if(tile){const a={id:'a'+(++UID),kind:'ally',side:'H',key:'skelAllie',nom:'Squelette relevé',def:{spd:4,rng:1,dmg:`1d8+${1+etq()}`},x:tile.x,y:tile.y,rx:tile.x,ry:tile.y,hp:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)),hpMax:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)),ca:12+etq(),atk:prof(h)+(sk.fort?5:3),st:[],ph:0};
         G.allies.push(a);a.init=0;G.order.splice(G.turnIdx+1,0,a);SPELL.summon(a);log('💀 Un squelette se relève pour combattre à vos côtés !','sys')}break}
   }
   G.act=null;G.busy=false;afterAction(h);
@@ -2991,7 +3010,7 @@ async function fuitOdeur(e){if(e.boss||hasSt(e,'root'))return false;const h=G.he
   if(b)await walkEnt(e,pathTo(res,b.x,b.y),70);return true}
 /* --- Les trois sœurs se disputent --- */
 const SOEURS={juliette:'Juliette',anastasia:'Anastasia',desiree:'Désirée-Lee',papa:'Papa'};
-const quiSoeur=b=>b.boss&&['juliette','anastasia','desiree'].find(k=>MON[k]===b.def);
+const quiSoeur=b=>b.boss&&['juliette','anastasia','desiree'].find(k=>MON[k]===defOr(b));
 const DISPUTE={
  juliette:[[['juliette','C\'est MON étage !'],['anastasia','Il sent la litière, ton étage !'],['juliette','Je vais le dire à Papa !']],
   [['desiree','Juliette, tu perds ? Tu veux un câlin ?'],['juliette','NON. Je les laisse gagner. Par politesse.'],['papa','On ne crie pas dans le donjon !']]],
@@ -3182,7 +3201,7 @@ const BUREAU={
  velnarok:[[['b',"Vous avez pris rendez-vous avec le Néant ?"],['a',"Non."],['b',"Alors ce sera entre 8 h et 18 h. Soyez présents."]],"Mise à jour du sortilège en cours… 12 %… Ne m'éteignez pas."],
  hydre:[[['b',"Tête gauche : Je mords !"],['b2',"Tête droite : Tu as mordu hier !"],['b',"Tête du milieu : On avait fait un PLANNING !"]],"Tête gauche : Arrêtez tout, on revote."],
  pharaon:[[['b',"Mille ans que je dors mal. MILLE ANS."],['a',"C'est le sarcophage ?"],['b',"C'est le voisin du dessus. Il a des sabots."]],"Encore les sabots ! VOUS ENTENDEZ ?! … Non ? Chut. Écoutez."]};
-const clefBureau=b=>b.boss&&Object.keys(BUREAU).find(k=>MON[k]===b.def);
+const clefBureau=b=>b.boss&&Object.keys(BUREAU).find(k=>MON[k]===defOr(b));
 function sceneBureau(b){const k=clefBureau(b),h=rnd(G.heroes.filter(h=>!h.down));if(!k||!h)return;const b2={voix:1,nom:b.nom,key:b.key,boss:true,get rx(){return b.rx+1.5},get ry(){return b.ry}};joueScene(BUREAU[k][0].map(([w,t])=>[w==='a'?h:w==='b2'?b2:b,t]))}
 async function pauseBureau(b){const k=clefBureau(b);if(!k||b.used.includes('pause')||b.hp/b.hpMax>.5)return false;b.used.push('pause');dernierMot=performance.now()+2500;say(b,BUREAU[k][1]);float(b,'Passe son tour','#ffe9a8');log(`☕ ${b.nom} fait une pause.`,'sys');await sleep(1700);return true}
 /* --- Hoquet et chanson dans la tête --- */
@@ -3262,7 +3281,7 @@ function sortLilly(){const g=G.garde;soigneTous();G.garde=null;if(!g){startFloor
 /* après une défaite contre Lilly : on ne refait pas tout l'étage 9 */
 function reessaieLilly(){pnjC={pnj:'niche'};ecranPnj('🐶 Lilly vous attend',p_("Vos héros se réveillent devant la niche, un peu mâchouillés.","Derrière la porte, une petite queue tape contre le bois."),[['🐾 Retourner voir Lilly',()=>showIntro(ETS),'gold'],['Continuer l\'étage 9',()=>sortLilly()]])}
 /* --- Le combat --- */
-const cibleBalle=()=>G.q&&G.q.balle&&G.monsters.find(m=>m.def===MON.lilly&&m.awake&&!m.dead&&isVisTile(m.x,m.y));
+const cibleBalle=()=>G.q&&G.q.balle&&G.monsters.find(m=>defOr(m)===MON.lilly&&m.awake&&!m.dead&&isVisTile(m.x,m.y));
 const peutBalle=()=>{const b=cibleBalle();return!!(b&&(b.lancers||0)<2&&!b.chasse)};
 async function lanceBalle(){const b=cibleBalle(),h=G.turnHero;if(!b||!h||G.busy||!peutBalle())return;G.busy=true;G.pending=null;b.lancers=(b.lancers||0)+1;b.chasse=1;refreshUI();
   const r=G.map.rooms[b.room],T=freeTilesNear(b,8).filter(t=>t.x>=r.x&&t.x<r.x+r.w&&t.y>=r.y&&t.y<r.y+r.h),t=T[T.length-1]||b;b.but={x:t.x,y:t.y};
@@ -3538,7 +3557,7 @@ async function partageVictoire(){const text=texteVictoire(),tout=text+' '+JEU_UR
   $('#bShMsg').style.display=navigator.share?'':'none';$('#bShMsg').onclick=()=>navigator.share({title:titre,text,url:JEU_URL}).catch(()=>{});
   $('#bShCop').onclick=async()=>toast(await copie(tout)?'📋 Message copié : collez-le où vous voulez.':'La copie n’a pas marché. Essayez WhatsApp.');
   $('#bShX').onclick=()=>show('sOver');show('sPartage')}
-function victory(){G.over=true;G.mode='over';sfx.win();try{localStorage.dd_fini=etatJeu(8);$('#bFini').style.display=''}catch(e){}localStorage.removeItem('dd_save');RE.efface();$('#bFini2').style.display='';$('#ovTitle').textContent='VICTOIRE !';$('#ovTxt').innerHTML=`Juliette, Anastasia et Désirée-Lee sont vaincues… jusqu'à la prochaine partie !<br>Vos cinq héros remontent à la surface, couverts de gloire, de poils de chat… et de butin (${G.gold} pièces d'or).<br><span style="display:flex;justify-content:center;gap:14px;margin:16px 0 6px">${['juliette','anastasia','desiree'].map(k=>`<img src="${getSpr(k,240).url}" style="width:min(26vw,120px)">`).join('')}</span><b style="color:#ff9ac8;font-size:1.15em">À Juliette, Anastasia et Désirée-Lee :<br>vous êtes mes plus beaux boss de fin.<br>Avec tout mon amour ❤️</b>${G.q&&G.q.lilly?'':`<br><br><i>On raconte pourtant que l'étage 9 cache encore quelqu'un. Quelqu'un qui ronfle.</i>`}`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}">`).join('');$('#bRetry').style.display='none';$('#bShare').style.display='';$('#bShare').onclick=partageVictoire;try{prepareCarte()}catch(e){}setHud(false);show('sOver')}
+function victory(){G.over=true;G.mode='over';sfx.win();const gardee=EQ.victoire();try{localStorage.dd_fini=etatJeu(8);$('#bFini').style.display=''}catch(e){}localStorage.removeItem('dd_save');RE.efface();$('#bFini2').style.display='';$('#ovTitle').textContent='VICTOIRE !';$('#ovTxt').innerHTML=`Juliette, Anastasia et Désirée-Lee sont vaincues… jusqu'à la prochaine partie !<br>Vos cinq héros remontent à la surface, couverts de gloire, de poils de chat… et de butin (${G.gold} pièces d'or).<br><span style="display:flex;justify-content:center;gap:14px;margin:16px 0 6px">${['juliette','anastasia','desiree'].map(k=>`<img src="${getSpr(k,240).url}" style="width:min(26vw,120px)">`).join('')}</span><b style="color:#ff9ac8;font-size:1.15em">À Juliette, Anastasia et Désirée-Lee :<br>vous êtes mes plus beaux boss de fin.<br>Avec tout mon amour ❤️</b>${G.q&&G.q.lilly?'':`<br><br><i>On raconte pourtant que l'étage 9 cache encore quelqu'un. Quelqu'un qui ronfle.</i>`}<br><br>${gardee?`🛡️ L'équipe <b>« ${gardee.nom} »</b> est gardée dans <b>Mes équipes</b>${G.q.leg?`. 👑 Légende ${G.q.leg} accomplie !`:'.'} Elle peut repartir du 1er étage avec tout son équipement, en <b>mode Légende ${gardee.leg+1}</b>.`:'🛡️ Vos 3 emplacements d\'équipes sont pleins : libérez une place dans « Mes équipes », à l\'accueil, pour garder celle-ci.'}`;$('#ovParty').innerHTML=G.heroes.map(h=>`<img src="${getSpr(h.cls).url}">`).join('');$('#bRetry').style.display='none';$('#bShare').style.display='';$('#bShare').onclick=partageVictoire;try{prepareCarte()}catch(e){}setHud(false);show('sOver')}
 function descend(){if(G.floor>=LASTF){setHud(false);victory();return}G.mode='camp';setHud(false);openCamp()}
 
 /* ===================== Écrans ===================== */
@@ -3603,7 +3622,7 @@ function renderShop(){
 }
 function showIntro(fi){
   if(fi>=7&&!G.q.gouter)return gouter(fi);
-  const F=FLOORS[fi];G.floor=fi;$('#inSub').textContent=F.sous.toUpperCase();$('#inTitle').textContent=F.nom;$('#inDesc').textContent=F.desc;
+  const F=FLOORS[fi];G.floor=fi;$('#inSub').textContent=F.sous.toUpperCase()+(G.q.leg?' · 👑 LÉGENDE '+G.q.leg:'');$('#inTitle').textContent=F.nom;$('#inDesc').textContent=F.desc;
   const mons=[...new Set(F.mons)];$('#inMons').innerHTML=mons.map(k=>`<div><img src="${getSpr(k).url}">${MON[k].nom}</div>`).join('')+`<div class="bs"><img src="${getSpr(F.boss).url}">${MON[F.boss].nom}</div>`;
   setHud(false);show('sIntro');
 }
@@ -3764,6 +3783,46 @@ addEventListener('keydown',e=>{
 $('#bNew').onclick=()=>openCreate();$('#bNew2').onclick=()=>{G.map=null;setHud(false);openCreate()};
 $('#bSpellClose').onclick=fermeSpells;$('#bTro').onclick=()=>openTrophees('sTitle');$('#bTro2').onclick=()=>openTrophees('sOver');$('#bTrClose').onclick=()=>show(trRetour);$('#helpSt').innerHTML=statHelpHtml();
 $('#bBack').onclick=()=>show('sTitle');
+/* ===================== Mes équipes : 3 emplacements gardés dans le navigateur ===================== */
+const EQ=(()=>{const CL='dd_equipes',N=3,lis=k=>{try{return JSON.parse(localStorage[k])}catch(e){return null}};
+  const tout=()=>{const a=lis(CL);return Array.from({length:N},(x,i)=>Array.isArray(a)&&a[i]&&a[i].s&&Array.isArray(a[i].s.heroes)?a[i]:null)};
+  const pose=a=>{try{localStorage[CL]=JSON.stringify(a);return true}catch(e){toast('Plus de place dans la mémoire du navigateur.',3500);return false}};
+  const neuf=()=>'e'+Date.now().toString(36)+rand(1000),propre=t=>String(t||'').replace(/[<>"'`&]/g,'').trim().slice(0,24);
+  const nomDe=s=>propre(s.q&&s.q.nomEq)||'La bande de '+propre(s.heroes[0].nom);
+  /* l'identifiant de l'équipe voyage avec la partie : la victoire met à jour le bon emplacement */
+  const marque=(k,id)=>{const s=lis(k);if(s){s.q={...s.q,eq:id};localStorage[k]=JSON.stringify(s)}};
+  function garde(k){const T=tout(),i=T.indexOf(null),s=lis(k);if(i<0||!s)return false;const id=neuf();s.q={...s.q,eq:id};T[i]={v:1,id,nom:nomDe(s),date:Date.now(),s,leg:s.q.leg||0,vic:k==='dd_fini'?1:0};if(!pose(T))return false;marque(k,id);if(k==='dd_save'){marque('dd_etage',id);if(G.q)G.q.eq=id}return true}
+  /* à la victoire : même équipe = même emplacement ; sinon le premier libre */
+  function victoire(){const T=tout(),q=G.q=G.q||{};let i=T.findIndex(e=>e&&e.id===q.eq);if(i<0){i=T.indexOf(null);if(i<0)return null;q.eq=neuf();T[i]={v:1,id:q.eq,nom:'',vic:0,leg:0}}
+    const s=JSON.parse(etatJeu(8)),e=T[i];Object.assign(e,{nom:e.nom||nomDe(s),date:Date.now(),s,leg:Math.max(e.leg||0,q.leg||0),vic:(e.vic||0)+1});return pose(T)?e:null}
+  /* niveau 1 : mêmes noms, mêmes classes, mêmes dés de départ */
+  function depart(e){const s=e.s;G.garde=null;RE.efface();G.heroes=s.heroes.map((h,i)=>{migreArbre(h);const st={...h.stats};st[CLASSES[h.cls].prim]-=Math.floor(h.lvl/2);const b=h.arbre.filter(n=>n[1]==='0'&&n.length===2).map(n=>'abc'.indexOf(n[0])),sk=[...new Set([...b,0,1])].slice(0,2);return newHero({cls:h.cls,name:h.nom,stats:st,sk,look:h.look},i)});
+    G.bag=[];G.potions=3;G.gold=0;G.q={nomEq:e.nom};G.leaderIdx=0;saveGame(0);showIntro(0)}
+  function charge(e,legende){RE.efface();G.garde=null;const s=JSON.parse(JSON.stringify(e.s));s.q={...s.q,eq:e.id};if(legende){s.floor=0;s.q={eq:e.id,nomEq:e.nom,leg:(e.leg||0)+1};s.potions=Math.max(5,s.potions)}localStorage.dd_save=JSON.stringify(s);showIntro(loadGame())}
+  const etage=s=>s.floor===ETS?'Royaume de Lilly':'étage '+(s.floor+1);
+  const vignette=s=>`<div class="tparty eqp">${s.heroes.map(h=>`<span><img src="${getSpr(h.cls,160,h).url}"><small>${h.nom}<br>niv. ${h.lvl}</small></span>`).join('')}</div>`;
+  let ren=-1;
+  function ecran(){const T=tout(),svg=lis('dd_save'),fini=lis('dd_fini'),libre=T.includes(null),X=$('#eqC'),connu=s=>s&&s.q&&s.q.eq&&T.some(e=>e&&e.id===s.q.eq);
+    const cand=[];if(fini&&!connu(fini))cand.push(['dd_fini','🏆 Votre dernière équipe victorieuse',fini]);if(svg&&!connu(svg))cand.push(['dd_save','⚔️ L\'équipe de la partie en cours',svg]);
+    X.innerHTML=`<p class="hint">Gardez jusqu'à ${N} équipes. Après une victoire, l'équipe est gardée toute seule et peut repartir en <b>mode Légende</b> : elle garde ses niveaux et son équipement, mais les monstres sont bien plus forts, et leur butin aussi.</p>`
+      +cand.map(([k,t,s],i)=>`<div class="eq cand"><b>${t}</b>${vignette(s)}${libre?`<button class="btn gold" data-g="${k}">➕ Garder cette équipe</button>`:'<span class="hint">Les emplacements sont pleins : supprimez une équipe pour garder celle-ci.</span>'}</div>`).join('')
+      +T.map((e,i)=>e?`<div class="eq" data-i="${i}"><div class="eqt">${ren===i?`<input id="eqNom" maxlength="24" value="${propre(e.nom)}"><button class="btn gold" data-a="ok">OK</button>`:`<b>🛡️ ${propre(e.nom)}</b><button class="btn" data-a="ren" title="Renommer">✏️</button>`}</div>${vignette(e.s)}
+        <div class="hint">${e.vic?`🏆 ${e.vic} victoire${e.vic>1?'s':''}${e.leg?' · 👑 Légende '+e.leg:''}`:'Aventure en cours : '+etage(e.s)} · 💰 ${e.s.gold||0}</div>
+        <div class="eqb">${e.vic?`<button class="btn gold" data-a="leg">👑 Légende ${(e.leg||0)+1} : repartir avec tout</button>`:`<button class="btn gold" data-a="rep">▶ Reprendre à l'${etage(e.s)}</button>`}<button class="btn" data-a="neuf">🌱 Nouvelle aventure au niveau 1</button>${svg&&svg.q&&svg.q.eq===e.id&&!e.vic?'<button class="btn" data-a="maj">🔄 Mettre à jour</button>':''}<button class="btn red" data-a="sup">🗑️ Supprimer</button></div></div>`:`<div class="eq vide">Emplacement ${i+1} libre</div>`).join('');
+    show('sEquipes');X.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(garde(b.dataset.g)){sfx.win();toast('🛡️ Équipe gardée !')}ecran()});
+    /* première touche : on prévient ; seconde : on le fait */
+    const sur=(B,txt,f)=>{if(!B.sur){B.sur=1;B.textContent=txt;return}f()},rempl=(B,f)=>localStorage.dd_save?sur(B,'⚠️ Votre partie en cours sera remplacée. Touchez encore',f):f();
+    X.querySelectorAll('.eq[data-i] [data-a]').forEach(B=>B.onclick=()=>{const i=+B.closest('.eq').dataset.i,T=tout(),e=T[i],a=B.dataset.a;if(!e)return ecran();
+      if(a==='ren'){ren=i;ecran();$('#eqNom').focus()}else if(a==='ok'){e.nom=propre($('#eqNom').value)||e.nom;ren=-1;pose(T);ecran()}
+      else if(a==='sup')sur(B,'⚠️ Supprimer pour toujours ? Touchez encore',()=>{T[i]=null;pose(T);ecran()});
+      else if(a==='maj'){e.s=lis('dd_save');e.date=Date.now();pose(T);toast('🔄 Équipe mise à jour.');ecran()}
+      else if(a==='leg')rempl(B,()=>charge(e,1));else if(a==='rep')rempl(B,()=>charge(e,0));else if(a==='neuf')rempl(B,()=>depart(e))})}
+  /* équipes reçues par un lien : même équipe = remplacée, sinon dans un emplacement libre */
+  function recois(L){const T=tout();let n=0;for(const e of L){let i=T.findIndex(x=>x&&x.id===e.id);if(i<0)i=T.indexOf(null);if(i>=0){T[i]=e;n++}}pose(T);return n}
+  const valide=(L,ok)=>(Array.isArray(L)?L:[]).slice(0,N).filter(e=>e&&/^[\w]{2,30}$/.test(e.id)&&ok(e.s)).map(e=>({v:1,id:e.id,nom:propre(e.nom)||nomDe(e.s),date:+e.date||0,s:e.s,leg:Math.max(0,Math.min(99,Math.floor(+e.leg)||0)),vic:Math.max(0,Math.floor(+e.vic)||0)}));
+  return{ecran,victoire,tout,recois,valide,garde,charge,depart}})();
+$('#bEquipes').onclick=EQ.ecran;$('#bEqClose').onclick=()=>show('sTitle');
+$('#bEq2').onclick=()=>{G.map=null;setHud(false);RE.bouton();if(localStorage.dd_fini)$('#bFini').style.display='';EQ.ecran()};
 $('#bGo').onclick=()=>{G.heroes=DRAFT.map((d,i)=>newHero(d,i));G.bag=[];G.potions=3;G.gold=0;G.q={};G.leaderIdx=0;saveGame(0);showIntro(0)};
 $('#bCont').onclick=()=>{if(RE.reprend())return;G.garde=null;const f=loadGame();showIntro(f)};
 $('#bRetry').onclick=()=>{const s=G.floor===ETS,f=loadGame();if(s)reessaieLilly();else{G.garde=null;showIntro(f)}};
@@ -3792,7 +3851,7 @@ const RE=(()=>{const CL='dd_etage';let der='';
   const vol=o=>{const M={...o.m},n=M.W*M.H;if(!(M.W>5&&M.H>5&&n<20000)||M.t.length!==n||M.vu.length!==n||!M.rooms[M.dep])throw Error('carte');
     M.t=Uint8Array.from(M.t,Number);M.seen=Uint8Array.from(M.vu,Number);M.vis=new Uint8Array(n);M.light=new Float32Array(n);M.anim=[];M.blk=Array(n).fill(null);for(const c of M.b?M.b.split(','):[]){const[i,v]=c.split(':');if(+i<n)M.blk[+i]=v}M.start=M.rooms[M.dep];delete M.vu;delete M.b;delete M.dep;
     const ici=e=>Number.isInteger(e.x)&&Number.isInteger(e.y)&&e.x>=0&&e.y>=0&&e.x<M.W&&e.y<M.H;
-    const mo=o.mo.map(m=>{if(!MON[m.key]||!ici(m)||!M.rooms[m.room])throw Error('monstre');return{...m,def:MON[m.key],awake:false}});if(!o.co.every(c=>ici(c)&&(!c.pnj||PNJ[c.pnj]))||o.es&&!ici(o.es))throw Error('coffre');
+    const mo=o.mo.map(m=>{if(!MON[m.key]||!ici(m)||!M.rooms[m.room])throw Error('monstre');const g=m.lg,ok=g&&Number.isInteger(g.l)&&g.l>0&&g.l<100&&Number.isInteger(g.f)&&FLOORS[g.f];return{...m,lg:ok?g:null,def:ok?defLeg(m.key,g.l,g.f):MON[m.key],awake:false}});if(!o.co.every(c=>ici(c)&&(!c.pnj||PNJ[c.pnj]))||o.es&&!ici(o.es))throw Error('coffre');
     return{map:M,monsters:mo,chests:o.co,stairs:o.es,bossDead:o.bm}};
   /* le dessin de la carte ajoute des lumières (lave, cristaux) : elles sont déjà dans la sauvegarde */
   const dessine=()=>{const l=G.map.lights.slice();buildMapCanvas();G.map.lights=l};
@@ -3827,23 +3886,24 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   const num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;
   const partieOk=s=>s&&Number.isInteger(s.floor)&&num(s.floor,0,LASTF)&&num(s.potions,0,1e6)&&num(s.gold,0,1e9)&&num(s.uid,0,1e12)&&Array.isArray(s.bag)&&Array.isArray(s.heroes)&&s.heroes.length===5&&s.heroes.every(h=>h&&Object.hasOwn(CLASSES,h.cls)&&typeof h.nom==='string'&&num(h.lvl,1,99)&&num(h.hpMax,1,1e6)&&h.stats&&STATS.every(k=>num(h.stats[k],1,99)));
   const lis=k=>{try{return JSON.parse(localStorage[k])}catch(e){return null}};
-  const code=async()=>{const o={s:lis('dd_save'),f:lis('dd_fini'),t:TROF,e:lis('dd_etage')},u=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await flux(u,new CompressionStream('deflate')))}catch(e){return'b'+b64(u)}};
+  const code=async()=>{const o={s:lis('dd_save'),f:lis('dd_fini'),t:TROF,e:lis('dd_etage'),q:EQ.tout().filter(Boolean)},u=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await flux(u,new CompressionStream('deflate')))}catch(e){return'b'+b64(u)}};
   const lit=async txt=>{const m=/partie=([\w-]+)/.exec(txt)||/([zb][\w-]{60,})/.exec(txt.replace(/\s+/g,''));if(!m||m[1].length>400000)return null;
     try{let u=un64(m[1].slice(1));if(m[1][0]==='z')u=await flux(u,new DecompressionStream('deflate'));if(u.length>2e6)return null;const o=net(JSON.parse(new TextDecoder().decode(u)));
-      const r={s:partieOk(o.s)?o.s:null,f:partieOk(o.f)?o.f:null,t:o.t||{},e:null};if(r.s&&partieOk(o.e?{...o.e,floor:Math.min(o.e.floor,LASTF)}:null))try{RE.vol(o.e.e);if(o.e.g)RE.vol(o.e.g);r.e=o.e}catch(x){}return r.s||r.f?r:null}catch(e){return null}};
+      const r={s:partieOk(o.s)?o.s:null,f:partieOk(o.f)?o.f:null,t:o.t||{},e:null,q:EQ.valide(o.q,partieOk)};if(r.s&&partieOk(o.e?{...o.e,floor:Math.min(o.e.floor,LASTF)}:null))try{RE.vol(o.e.e);if(o.e.g)RE.vol(o.e.g);r.e=o.e}catch(x){}return r.s||r.f||r.q.length?r:null}catch(e){return null}};
   const boutons=()=>{RE.bouton();$('#bFini').style.display=localStorage.dd_fini?'':'none'};
   const pose=r=>{const av=[localStorage.dd_save,localStorage.dd_fini];try{
+      for(const e of r.q){localStorage.dd_save=JSON.stringify(e.s);loadGame()}
       if(r.f){localStorage.dd_save=JSON.stringify(r.f);loadGame();localStorage.dd_fini=JSON.stringify(r.f)}
       if(r.s){localStorage.dd_save=JSON.stringify(r.s);loadGame()}else if(av[0])localStorage.dd_save=av[0];else localStorage.removeItem('dd_save');
       if(r.s){RE.efface();if(r.e)localStorage.dd_etage=JSON.stringify(r.e)}
-      for(const k in r.t)if(Object.hasOwn(HONTES,k)&&!TROF[k])TROF[k]=+r.t[k]||1;localStorage.dd_trophees=JSON.stringify(TROF);return true}
+      for(const k in r.t)if(Object.hasOwn(HONTES,k)&&!TROF[k])TROF[k]=+r.t[k]||1;localStorage.dd_trophees=JSON.stringify(TROF);if(r.q.length)EQ.recois(r.q);return true}
     catch(e){['dd_save','dd_fini'].forEach((k,i)=>{if(av[i])localStorage[k]=av[i];else localStorage.removeItem(k)});return false}};
   const fin=()=>{if(/partie=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);boutons();show('sTitle')};
   const equipe=s=>`<b>${s.heroes.map(h=>h.nom).join(', ')}</b><br>${s.floor===ETS?'Royaume de Lilly':'Étage '+(s.floor+1)}${s.e?' (en cours)':''} · niveau ${Math.max(...s.heroes.map(h=>h.lvl))} · ${s.gold} or`;
-  const propose=r=>{const s=r.e||r.s||r.f,ici=lis('dd_save'),X=$('#trfC');
-    X.innerHTML=`<h2>📥 Une partie vous attend</h2><p style="margin:12px 0">${equipe(s)}</p>${r.s&&ici?`<p style="color:#ffb0a0;margin:12px 0">⚠️ Elle remplacera la partie déjà présente ici (étage ${+ici.floor+1}).</p>`:''}<div class="shB"><button class="btn gold big" id="tfOk">▶ Reprendre cette partie</button><button class="btn" id="tfNon">Annuler</button></div>`;
+  const propose=r=>{const s=r.e||r.s||r.f||r.q[0].s,ici=lis('dd_save'),X=$('#trfC');
+    X.innerHTML=`<h2>📥 Une partie vous attend</h2><p style="margin:12px 0">${equipe(s)}</p>${r.q.length?`<p class="hint">Avec ${r.q.length} équipe${r.q.length>1?'s':''} gardée${r.q.length>1?'s':''} dans « Mes équipes ».</p>`:''}${r.s&&ici?`<p style="color:#ffb0a0;margin:12px 0">⚠️ Elle remplacera la partie déjà présente ici (étage ${+ici.floor+1}).</p>`:''}<div class="shB"><button class="btn gold big" id="tfOk">▶ Reprendre cette partie</button><button class="btn" id="tfNon">Annuler</button></div>`;
     show('sTransf');$('#tfNon').onclick=fin;$('#tfOk').onclick=()=>{const ok=pose(r);fin();toast(ok?'✅ Partie récupérée ! Touchez « Continuer ».':'Cette partie est abîmée : rien n\'a été changé.',4000)}};
-  const ouvre=async()=>{const X=$('#trfC'),a=localStorage.dd_save||localStorage.dd_fini;let lien='';if(a)lien=JEU_URL+'#partie='+await code();
+  const ouvre=async()=>{const X=$('#trfC'),a=localStorage.dd_save||localStorage.dd_fini||EQ.tout().some(Boolean);let lien='';if(a)lien=JEU_URL+'#partie='+await code();
     X.innerHTML=`<h2>💾 Emmener ma partie</h2>${a?`<p class="hint">Pour continuer sur un autre téléphone ou un autre navigateur : envoyez-vous ce lien, puis ouvrez-le là-bas. Il contient toute la partie, telle qu'elle est maintenant.</p><div class="shB"><button class="btn gold" id="tfEnv">📤 Envoyer</button><a class="btn gold" id="tfWa" target="_blank" rel="noopener">💬 WhatsApp</a><button class="btn" id="tfCop">📋 Copier le lien</button></div>`:'<p class="hint">Il n\'y a pas encore de partie enregistrée dans ce navigateur.</p>'}
       <h3 style="margin-top:18px">📥 Récupérer une partie</h3><p class="hint">Collez ici le lien reçu.</p><textarea id="tfTxt" rows="2" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;background:#0006;border:2px solid var(--ln);color:var(--tx);font-size:16px;border-radius:4px;padding:6px"></textarea><div class="shB"><button class="btn" id="tfRec">📥 Récupérer</button><button class="btn" id="tfX">Retour</button></div>`;
     show('sTransf');$('#tfX').onclick=fin;$('#tfRec').onclick=async()=>{const r=await lit($('#tfTxt').value);r?propose(r):toast('Ce lien ne contient pas de partie complète. Copiez-le en entier.',3500)};
@@ -3853,7 +3913,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612271346';let majVue='';
+const VER='202612271353';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
