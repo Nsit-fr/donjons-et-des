@@ -151,7 +151,7 @@ h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 
 .sptabs{display:flex;gap:6px;margin-bottom:8px}.sptabs button{flex:1 1 0;min-width:0;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;color:var(--tx);font:inherit;font-size:12px;padding:4px 2px;cursor:pointer;overflow:hidden}
 .sptabs button.on{border-color:var(--gold)}.sptabs img{display:block;margin:0 auto;width:34px;height:37px}
 .spc{display:flex;gap:10px;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;padding:8px;margin:6px 0;font-size:13px;line-height:1.35}.spc.lock{opacity:.5}
-.spc .i{font-size:26px;width:34px;text-align:center;flex:none}.spc b{color:#ffe9a8;font-size:14px}.spc .how{color:#8fe08a}
+.spc.su{border-color:var(--gold)}.spc .btn{margin-top:5px;padding:6px 10px;font-size:13px}.am{display:flex;gap:6px;align-items:stretch;margin-top:7px}.am>div{flex:1 1 0;min-width:0;background:#0004;border:1px solid var(--ln);border-radius:6px;padding:5px;font-size:12px}.am>i{align-self:center;font-size:11px;color:var(--mut)}.am .pris{border-color:var(--gold);background:#5a421066}.am .non{opacity:.55}.am b{font-size:12px}.spc .ok{color:#8fe08a;font-weight:bold}h3.voie{margin:16px 0 4px}.sptabs button{position:relative}.pt{display:inline-block;min-width:16px;padding:0 3px;border-radius:9px;background:var(--gold);color:#201405;font-size:11px;line-height:16px;text-align:center}.sptabs .pt{position:absolute;top:2px;right:2px}.hc .pt{position:absolute;left:1px;top:1px;z-index:1}.arb{margin-top:5px;padding:6px 10px;font-size:13px}.dep{cursor:pointer}.dep:not(.su){opacity:.6}.spc .i{font-size:26px;width:34px;text-align:center;flex:none}.spc b{color:#ffe9a8;font-size:14px}.spc .how{color:#8fe08a}
 /* inventaire */
 .invh{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .ih{background:var(--pn2);border:2px solid var(--ln);border-radius:6px;padding:6px;font-size:12px}
@@ -341,7 +341,7 @@ table.kv td:first-child{color:var(--mut)}
 </div></section>
 
 <!-- Sorts -->
-<section class="screen" id="sSpell"><div class="box" style="max-width:640px"><h2>📖 Sorts et compétences</h2><div id="spellC"></div>
+<section class="screen" id="sSpell"><div class="box" style="max-width:640px"><h2>🌳 Compétences</h2><div id="spellC"></div>
   <div class="center" style="margin-top:12px"><button class="btn gold" id="bSpellClose">Fermer</button></div>
 </div></section>
 
@@ -352,7 +352,7 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Exploration :</b> lancez le dé (<b>Espace</b>), puis cliquez une case en surbrillance. Le meneur 👑 avance, l'équipe suit. Les monstres vus de loin dorment : le combat commence quand le meneur entre dans leur salle.</li>
     <li><b>Combat :</b> dès qu'un monstre est repéré, chacun lance l'initiative (d20 + DEX). À son tour, un héros peut <b>lancer son dé de déplacement</b> (1d6+2) et faire <b>une action</b> : attaque, compétence, potion ou ouverture d'un coffre.</li>
     <li><b>Attaquer :</b> cliquez sur un ennemi à portée. Jet d'attaque : <b>d20 + bonus ≥ CA de la cible</b>. Un 20 naturel est un <b>critique</b> (dés de dégâts doublés), un 1 est un échec.</li>
-    <li><b>Compétences :</b> touches <b>1, 2, 3</b>. Elles ont un temps de recharge (en tours). Clic droit ou <b>Échap</b> pour annuler.</li>
+    <li><b>Compétences :</b> touches <b>1 à 9</b>. Elles ont un temps de recharge (en tours). Clic droit ou <b>Échap</b> pour annuler.</li>
     <li><b>Fin du tour :</b> <b>Entrée</b>.</li>
     <li><b>Héros à terre :</b> un soin le relève. Après le combat, il se relève avec 1 PV. Si les 5 tombent, c'est la défaite.</li>
     <li><b>Butin :</b> coffres et monstres laissent des objets, du commun au <span class="rar4">légendaire</span>. Équipez-les avec 🎒 (touche <b>I</b>) en dehors des combats.</li>
@@ -366,7 +366,9 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Vente rapide :</b> le bouton 🧹 du sac et du marchand coche tout seul les objets inutiles à l'équipe. Vérifiez la liste, puis vendez tout d'un coup.</li>
     <li><b>Rencontres (halo doré et flèche) :</b> guichet, gobelins en grève, coffre trop poli, levier, toilettes… Approchez-vous et touchez-les.</li>
     <li><b>Carte :</b> la petite carte montre ce que vous avez déjà exploré. Touchez-la, ou le bouton 🗺️, pour l'agrandir.</li>
-    <li><b>Sorts :</b> touchez un sort pour lire ce qu'il fait, puis touchez la cible. Le bouton <b>📖 Sorts</b> donne la liste complète de chaque héros.</li>
+    <li><b>Sorts :</b> touchez un sort pour lire ce qu'il fait, puis touchez la cible. </li>
+    <li><b>Arbre de compétences :</b> chaque niveau donne un point. Bouton <b>🌳 Sorts</b> : apprenez une nouvelle compétence, renforcez celles que vous avez ou prenez un talent. Trois voies par classe, et pas assez de points pour tout prendre.</li>
+    <li><b>Expérience :</b> une partie est partagée entre tous, le reste va surtout à ceux qui frappent, soignent et encaissent. Les héros ne montent donc pas tous en même temps.</li>
   </ul>
   <div id="helpSt"></div>
   <div class="center" style="margin-top:12px"><button class="btn gold" id="bHelpClose">Compris !</button></div>
@@ -811,10 +813,9 @@ const SK={
  centPoings:{nom:'Cent poings',ico:'🤜',cd:3,type:'enemy',range:1,hits:5,dice:'1d8',stat:'atk',desc:'5 attaques de 1d8 + DEX.'},
  vibratoire:{nom:'Paume vibratoire',ico:'🌀',cd:5,type:'enemy',range:1,dice:'6d10',stat:'atk',st:[{k:'stun',t:2}],desc:'6d10 + DEX et étourdit 2 tours.'}
 };
-for(const k in SK)SK[k].id=k;
-const SK_LV=[3,6,9],XPN={2:90,3:200,4:400,5:650,6:950,7:1300,8:1750,9:2250,10:2800,11:3500,12:4300,13:5600,14:7200,15:9000,16:11100,17:13500,18:16300,19:19500,20:23000},LVMAX=20;
-function heroSk(h){const C=CLASSES[h.cls];return[...C.sk,...(C.sk2||[]).filter((id,i)=>h.lvl>=SK_LV[i])]}
-function skListHtml(C,lvl){return[...C.sk.map(id=>[id,0]),...(C.sk2||[]).map((id,i)=>[id,SK_LV[i]])].map(([id,lv])=>{const sk=SK[id],lock=lv&&!(lvl>=lv);return `<div style="${lock?'opacity:.5':''}">${sk.ico} <b>${sk.nom}</b>${lv?` <span class="${lock?'hint':'gold-t'}">${lock?'🔒 niveau '+lv:'niv. '+lv}</span>`:''} — ${sk.desc} <span class="hint">(recharge ${sk.cd} t.)</span></div>`}).join('')}
+const XPN={2:90,3:200,4:400,5:650,6:950,7:1300,8:1750,9:2250,10:2800,11:3500,12:4300,13:5600,14:7200,15:9000,16:11100,17:13500,18:16300,19:19500,20:23000},LVMAX=20;
+/* compétences apprises, dans l'ordre où elles l'ont été */
+const heroSk=h=>(h.arbre||[]).filter(n=>/^[abc][012]$/.test(n)).map(n=>skNoeud(h.cls,n));
 const STAID={FOR:['💪','frapper plus fort et plus juste avec les armes lourdes (épée, hache, marteau).'],DEX:['🏹','viser et frapper avec les arcs et les armes légères, esquiver les coups et jouer plus tôt en combat.'],CON:['❤️','avoir plus de points de vie, au départ puis à chaque niveau.'],INT:['🔮','rendre plus puissants les sorts du sorcier et du nécromancien.'],SAG:['✨','soigner davantage et renforcer la magie du clerc, du druide, du barde et du paladin.']};
 function statHelpHtml(C){return `<div class="sthelp"><div><b>À quoi servent les caractéristiques ?</b></div>${STATS.map(k=>`<div>${STAID[k][0]} <b>${STN[k]}</b> : ${STAID[k][1]}${C&&(C.prim===k||C.atk===k||C.spell===k)?' <span class="ok">★ utile ici</span>':''}</div>`).join('')}<div class="hint">Le petit chiffre doré (+2, −1…) est le bonus ajouté aux jets de dés : 10 ou 11 donne +0, puis +1 tous les 2 points.</div></div>`}
 const SK_NOW=['self','aroundSelf','allAllies','summon'];
@@ -827,24 +828,131 @@ function skInfo(){const e=$('#skInfo'),h=G.turnHero,p=G.pending;if(p)skShow=null
   e.innerHTML=`<div class="nm">${sk.ico} ${sk.nom}</div><div>${sk.desc}</div><div class="how">${skHow(sk)}</div><div class="hint">${no||skCd(sk)}</div>${p?`<div class="center"><button class="btn red" id="bCancel2">✖ Annuler</button>${SK_NOW.includes(sk.type)?' <button class="btn gold" id="bCast">✨ Utiliser</button>':''}</div>`:''}`;if($('#bCancel2'))$('#bCancel2').onclick=cancelPending;
   if($('#bCast'))$('#bCast').onclick=()=>selectSkill(sk);
   e.classList.add('on');e.style.bottom=(innerHeight-$('#bar').getBoundingClientRect().top+6)+'px'}
-let spellHero=0;
-function openSpells(){if(!G.heroes.length)return;const a=G.turnHero||leader();spellHero=Math.max(0,G.heroes.indexOf(a));renderSpells();show('sSpell')}
-function renderSpells(){const h=G.heroes[spellHero],C=CLASSES[h.cls],w=h.equip.arme;
-  const card=(ico,nom,desc,how,cd,lock)=>`<div class="spc ${lock?'lock':''}"><div class="i">${ico}</div><div><b>${nom}</b>${lock?' <span class="hint">🔒 niveau '+lock+'</span>':''}<br>${desc}<div class="how">${how}</div><div class="hint">${cd}</div></div></div>`;
-  $('#spellC').innerHTML=`<div class="sptabs">${G.heroes.map((x,i)=>`<button class="${i===spellHero?'on':''}" data-i="${i}"><img src="${getSpr(x.cls).url}">${x.nom}</button>`).join('')}</div><p class="hint">${C.nom}, niveau ${h.lvl}. En combat : une seule action par tour (attaque, sort ou potion).</p>`
-   +card('⚔️','Attaque',`Attaque avec l'arme : ${w?w.dice:'1d4'} ${sgn(dmgBonus(h,wStat(h)))} dégâts.`,skHow({type:'basic',range:basicRange(h)}),'Toujours disponible.')
-   +[...C.sk.map(id=>[id,0]),...(C.sk2||[]).map((id,i)=>[id,SK_LV[i]])].map(([id,lv])=>{const s=SK[id];return card(s.ico,s.nom,s.desc,skHow(s),skCd(s),lv&&h.lvl<lv?lv:0)}).join('');
-  document.querySelectorAll('.sptabs button').forEach(b=>b.onclick=()=>{spellHero=+b.dataset.i;renderSpells()})}
+/* ===================== Arbre de compétences ===================== */
+/* 33 compétences de plus. fx = compétence dont on reprend l'effet visuel et le son */
+Object.assign(SK,{
+ bastion:{nom:'Bastion sacré',ico:'🏛️',cd:5,fx:'aura',type:'allAllies',r:4,st:[{k:'ca',t:3,v:4}],desc:'Alliés à 4 cases (vous compris) : +4 CA pendant 3 tours.'},
+ motSacre:{nom:'Mot sacré',ico:'📜',cd:3,fx:'priere',type:'allAllies',r:4,heal:1,dice:'2d6',desc:'Soigne tous les alliés à 4 cases de 2d6 + SAG.'},
+ grace:{nom:'Grâce divine',ico:'👼',cd:6,fx:'miracle',type:'allAllies',r:6,heal:1,dice:'3d8',st:[{k:'ca',t:2,v:2}],desc:'Alliés à 6 cases : soigne 3d8 + SAG, +2 CA, et relève les héros à terre.'},
+ executer:{nom:'Exécution',ico:'🪦',cd:4,fx:'frappe',type:'enemy',range:1,dice:'W+6d8',stat:'atk',bonusHit:2,desc:'+2 pour toucher, arme + 6d8 + FOR sur une seule cible.'},
+ seisme:{nom:'Séisme',ico:'🌋',cd:5,fx:'carnage',type:'aroundSelf',r:2,dice:'4d8',stat:'atk',auto:1,st:[{k:'stun',t:1}],desc:'Frappe le sol : 4d8 + FOR à tous les ennemis à 2 cases, étourdis 1 tour.'},
+ lancerHache:{nom:'Lancer de hache',ico:'🪃',cd:2,fx:'dagues',type:'enemy',range:5,dice:'W+1d8',stat:'atk',col:'#dfe6ee',desc:'Lance une hache à 5 cases : arme + 1d8 + FOR.'},
+ forteresse:{nom:'Forteresse',ico:'🏯',cd:5,fx:'garde',type:'allAllies',r:5,st:[{k:'ca',t:3,v:5}],desc:'Alliés à 5 cases (vous compris) : +5 CA pendant 3 tours.'},
+ balayage:{nom:'Balayage',ico:'🌙',cd:3,fx:'tourbillon',type:'aroundSelf',r:1,dice:'W+1d8',stat:'atk',auto:1,desc:'Frappe tous les ennemis adjacents : arme + 1d8 (touche automatiquement).'},
+ duel:{nom:'Duel',ico:'🤺',cd:4,fx:'frappe',type:'enemy',range:1,dice:'W+4d8',stat:'atk',bonusHit:2,st:[{k:'weak',t:3}],desc:'+2 pour toucher, arme + 4d8 + FOR. La cible a −2 pour toucher pendant 3 tours.'},
+ arbreVie:{nom:'Arbre de vie',ico:'🌲',cd:6,fx:'floraison',type:'allAllies',r:7,heal:1,dice:'3d8',st:[{k:'ca',t:3,v:2}],desc:'Alliés à 7 cases : soigne 3d8 + SAG et +2 CA pendant 3 tours.'},
+ rayonLune:{nom:'Rayon de lune',ico:'🌕',cd:2,fx:'lumiere',type:'enemy',range:7,dice:'3d6',stat:'spell',col:'#bfe8ff',st:[{k:'slow',t:2}],desc:'3d6 + SAG à 7 cases, ralentit la cible 2 tours.'},
+ ours:{nom:"Forme d'ours",ico:'🐻',cd:5,fx:'rage',type:'self',self:[{k:'rage',t:4},{k:'ca',t:4,v:3}],desc:'Pendant 4 tours : +3 CA, +3 dégâts et dégâts subis divisés par deux.'},
+ cercleSoin:{nom:'Cercle de soin',ico:'⭕',cd:3,fx:'priere',type:'allAllies',r:5,heal:1,dice:'2d8',desc:'Soigne tous les alliés à 5 cases de 2d8 + SAG.'},
+ sanctuaire:{nom:'Sanctuaire',ico:'⛪',cd:6,fx:'aura',type:'allAllies',r:6,heal:1,dice:'2d6',st:[{k:'ca',t:3,v:4}],desc:'Alliés à 6 cases : +4 CA pendant 3 tours et soigne 2d6 + SAG.'},
+ soleil:{nom:'Colère solaire',ico:'🌞',cd:5,fx:'jugement',type:'area',range:6,r:2,dice:'5d8',stat:'spell',col:'#fff2a0',st:[{k:'weak',t:2}],desc:'Zone 5×5 : 5d8 + SAG, les cibles ont −2 pour toucher pendant 2 tours.'},
+ berceuse:{nom:'Berceuse',ico:'😴',cd:3,fx:'chant',type:'area',range:6,r:1,dice:'2d6',stat:'spell',col:'#c8a8ff',st:[{k:'slow',t:2},{k:'weak',t:2}],desc:'Zone 3×3 : 2d6 + SAG, cibles ralenties et −2 pour toucher pendant 2 tours.'},
+ symphonie:{nom:'Symphonie de vie',ico:'🎼',cd:5,fx:'chant',type:'allAllies',r:8,heal:1,dice:'3d8',desc:'Soigne tous les alliés à 8 cases de 3d8 + SAG.'},
+ crescendo:{nom:'Crescendo',ico:'🎸',cd:5,fx:'fracas',type:'area',range:6,r:2,dice:'5d8',stat:'spell',col:'#c8a8ff',desc:'Zone 5×5 : 5d8 + SAG. Et les voisins se plaignent.'},
+ pasOmbre:{nom:"Frappe de l'ombre",ico:'🌑',cd:3,fx:'bond',type:'dash',range:6,dice:'W+2d6',stat:'atk',desc:"Surgit au contact d'un ennemi à 6 cases : arme + 2d6 + DEX."},
+ danseOmbres:{nom:'Danse des ombres',ico:'💃',cd:4,fx:'tournoyant',type:'aroundSelf',r:2,dice:'5d6',stat:'atk',auto:1,desc:'Frappe tous les ennemis à 2 cases : 5d6 + DEX (touche automatiquement).'},
+ tempeteLames:{nom:'Tempête de lames',ico:'⚔️',cd:5,fx:'pluie',type:'area',range:6,r:2,dice:'5d8',stat:'atk',col:'#dfe6ee',desc:'Zone 5×5 : 5d8 + DEX.'},
+ rayonArdent:{nom:'Rayon ardent',ico:'♨️',cd:2,fx:'bouleFeu',type:'enemy',range:7,dice:'4d6',stat:'spell',col:'#ff8a2a',bonusHit:2,desc:'+2 pour toucher, 4d6 + INT sur une cible à 7 cases.'},
+ zeroAbsolu:{nom:'Zéro absolu',ico:'🧊',cd:6,fx:'tempeteGlace',type:'area',range:7,r:2,dice:'6d6',stat:'spell',col:'#9ae0ff',st:[{k:'stun',t:1}],desc:'Zone 5×5 : 6d6 + INT et étourdit les survivants 1 tour.'},
+ orageArcanique:{nom:'Orage arcanique',ico:'🌌',cd:5,fx:'foudre',type:'chain',range:7,dice:'7d6',stat:'spell',col:'#bfe0ff',desc:'7d6 + INT, rebondit sur 2 ennemis proches.'},
+ lanceOs:{nom:"Lance d'os",ico:'🦴',cd:2,fx:'precis',type:'enemy',range:7,dice:'3d8',stat:'spell',bonusHit:2,col:'#e8e2cc',desc:'+2 pour toucher, 3d8 + INT à 7 cases.'},
+ prisonOs:{nom:"Prison d'os",ico:'⛓️',cd:5,fx:'cadavre',type:'area',range:7,r:2,dice:'5d8',stat:'spell',col:'#e8e2cc',st:[{k:'root',t:2}],desc:'Zone 5×5 : 5d8 + INT et immobilise 2 tours.'},
+ peste:{nom:'Peste noire',ico:'🐀',cd:5,fx:'malediction',type:'area',range:7,r:2,dice:'5d6',stat:'spell',col:'#9a4ad5',st:[{k:'curse',t:4},{k:'weak',t:3}],desc:'Zone 5×5 : 5d6 + INT, cibles maudites (−2 CA, +3 dégâts subis) et −2 pour toucher.'},
+ delugeFleches:{nom:'Déluge de flèches',ico:'🎆',cd:5,fx:'multiple',type:'multi',range:9,n:5,dice:'W+3d6',stat:'atk',desc:"Tire sur 5 ennemis à portée : arme + 3d6 + DEX (jet d'attaque pour chacun)."},
+ perforante:{nom:'Flèche perforante',ico:'📌',cd:3,fx:'precis',type:'enemy',range:9,dice:'3d10',stat:'atk',bonusHit:3,col:'#e8d8a8',desc:'+3 pour toucher, 3d10 + DEX, portée 9.'},
+ flecheFeu:{nom:'Flèche explosive',ico:'🧨',cd:5,fx:'bouleFeu',type:'area',range:9,r:2,dice:'5d8',stat:'atk',col:'#ff8a2a',desc:'Zone 5×5 à 9 cases : 5d8 + DEX.'},
+ millePoings:{nom:'Mille poings',ico:'🥊',cd:5,fx:'centPoings',type:'enemy',range:1,hits:7,dice:'1d8',stat:'atk',desc:'7 attaques de 1d8 + DEX. (On a arrêté de compter.)'},
+ vagueChi:{nom:'Vague de chi',ico:'🌊',cd:3,fx:'paume',type:'area',range:5,r:1,dice:'3d6',stat:'atk',col:'#7ae8ff',desc:'Zone 3×3 à 5 cases : 3d6 + DEX.'},
+ cyclone:{nom:'Œil du cyclone',ico:'🌪️',cd:4,fx:'tournoyant',type:'aroundSelf',r:2,dice:'5d8',stat:'atk',auto:1,desc:'Frappe tous les ennemis à 2 cases : 5d8 + DEX (touche automatiquement).'}
+});
+
+/* trois voies par classe : [nom, icône, 1re compétence, 2e, ultime] */
+const VOIES={
+ paladin:[['Justice','⚖️','chatiment','jugement','colere'],['Rempart','🛡️','provocation','aura','bastion'],['Lumière','🤲','imposition','motSacre','grace']],
+ barbare:[['Fureur','💢','rage','frappe','executer'],['Terreur','📢','cri','saut','seisme'],['Massacre','🪓','tourbillon','lancerHache','carnage']],
+ chevalier:[['Muraille','🧱','mur','garde','forteresse'],['Cavalier','🐎','charge','balayage','assaut'],['Honneur','🏅','provocation','coupBouclier','duel']],
+ druide:[['Sève','🌱','regeneration','ecorce','arbreVie'],['Épines','🌿','ronces','essaim','tempete'],['Lune','🌙','floraison','rayonLune','ours']],
+ clerc:[['Guérison','✚','soin','cercleSoin','miracle'],['Ferveur','🙏','priere','benediction','sanctuaire'],['Lumière','☀️','lumiere','flamme','soleil']],
+ barde:[['Mélodie','💗','ballade','berceuse','symphonie'],['Tapage','🥁','chant','fracas','crescendo'],['Gloire','🎺','inspiration','moquerie','hymne']],
+ voleur:[['Assassin','🗡️','sournoise','poison','assassinat'],['Ombre','👻','disparition','pasOmbre','danseOmbres'],['Lames','🔪','dagues','eventail','tempeteLames']],
+ sorcier:[['Feu','🔥','bouleFeu','rayonArdent','meteore'],['Givre','❄️','givre','tempeteGlace','zeroAbsolu'],['Arcanes','⚡','foudre','projectiles','orageArcanique']],
+ necromancien:[['Sang','🩸','drain','nuee','doigt'],['Ossements','💀','squelette','lanceOs','prisonOs'],['Fléau','☠️','malediction','cadavre','peste']],
+ rodeur:[['Volée','🏹','multiple','pluie','delugeFleches'],['Tireur','🎯','precis','perforante','tirMortel'],['Traque','🐾','marque','entrave','flecheFeu']],
+ moine:[['Poing','👊','deluge','centPoings','millePoings'],['Chi','✋','paume','vagueChi','vibratoire'],['Vent','💨','bond','tournoyant','cyclone']]
+};
+const TALENTS=[['🫀','Vigueur','+1 PV maximum par niveau.'],['🐢','Peau dure','+1 CA.'],['👁️','Œil vif','+1 pour toucher.'],['🦶','Pied léger','+1 case à chaque déplacement en combat et +2 à l\'initiative.']];
+/* une case de l'arbre : a/b/c = voie ; 0/1/2 = compétence ; p = Puissance, r = Rapidité (l'une OU l'autre) ; m = maîtrise de la voie ; t0…t3 = talents */
+const NIVN={0:1,'0p':2,'0r':2,1:3,'1p':4,'1r':4,2:8,m:10};
+const ARB=(()=>{const N={};for(const v of'abc'){const n=(k,...req)=>N[v+k]={v,k,niv:NIVN[k],prix:k===2?2:1,req:req.map(x=>v+x)};n(0);n('0p',0);n('0r',0);n(1,0);n('1p',1);n('1r',1);n(2,1);n('m',2);for(const i of[0,1]){N[v+i+'p'].ou=v+i+'r';N[v+i+'r'].ou=v+i+'p'}}
+  for(let i=0;i<4;i++)N['t'+i]={v:'t',k:i,niv:2+i*2,prix:1,req:[]};return N})();
+const prixArbre=a=>a.reduce((s,n)=>s+ARB[n].prix,0);
+const ptsDe=h=>h.lvl+1+(h.don||0)-prixArbre(h.arbre||[]);
+const a_=(h,n)=>!!h.arbre&&h.arbre.includes(n);
+const skNoeud=(cls,n)=>VOIES[cls]['abc'.indexOf(n[0])][2+ +n[1]];
+/* raison pour laquelle une case ne peut pas être prise ('' = elle peut l'être) */
+function refusNoeud(h,n){const N=ARB[n];if(a_(h,n))return'acquis';if(N.ou&&a_(h,N.ou))return'autre choix fait';if(h.lvl<N.niv)return'niveau '+N.niv;const r=N.req.find(q=>!a_(h,q));if(r)return r[1]==='2'?'il faut la compétence ultime':'il faut '+SK[skNoeud(h.cls,r)].nom;if(ptsDe(h)<N.prix)return N.prix+' point'+(N.prix>1?'s':'');return''}
+const libres=h=>Object.keys(ARB).filter(n=>!refusNoeud(h,n));
+function prendNoeud(h,n){if(refusNoeud(h,n))return false;h.arbre.push(n);if(n==='t0'&&!h.down)h.hp=Math.min(maxHp(h),h.hp+h.lvl);return true}
+/* choix conseillés : d'abord apprendre, puis renforcer ce qu'on connaît */
+function conseil(h){const L=libres(h);if(!L.length)return null;const soin=CLASSES[h.cls].role==='soin',val=n=>{const N=ARB[n];if(N.v==='t')return[2.6,2.2,2.4,1][N.k];if(N.k===2)return 9;if(N.k==='m')return 5;if(N.k===1)return 7;if(N.k===0)return 6;const s=SK[skNoeud(h.cls,n)];return(String(N.k)[1]==='p'?(s.dice?3.4:2):s.cd>2?3:1.5)+(N.k[0]==='1'?.6:0)+(soin&&s.heal?.8:0)};
+  /* un ultime à portée ? on garde ses points plutôt que de tout éparpiller */
+  if(ptsDe(h)===1&&h.lvl>=8&&'abc'.split('').some(v=>a_(h,v+1)&&!a_(h,v+2)))return null;return L.sort((a,b)=>val(b)-val(a))[0]}
+const choisitPour=h=>{let n,k=0;while(k<30&&(n=conseil(h))){prendNoeud(h,n);k++}return k};
+/* héros d'avant l'arbre : il garde tout ce qu'il savait faire ; ce qu'il a appris ne lui est pas compté en trop */
+function migreArbre(h){if(Array.isArray(h.arbre)){const v=[];for(const n of h.arbre)if(Object.hasOwn(ARB,n)&&!v.includes(n)&&!(ARB[n].ou&&v.includes(ARB[n].ou)))v.push(n);h.arbre=v;h.don=Math.max(0,Math.min(12,+h.don||0));if(ptsDe(h)<0)h.don=prixArbre(v)-h.lvl-1;return h}
+  const C=CLASSES[h.cls],su=[...C.sk,...C.sk2.filter((x,i)=>h.lvl>=[3,6,9][i])];const N=['a','b','c'].flatMap(v=>[0,1,2].map(i=>v+i));h.arbre=su.map(id=>N.find(n=>skNoeud(h.cls,n)===id)).filter(Boolean);
+  /* une case sans son prérequis reste acquise : l'ancien jeu l'avait donnée */
+  h.don=Math.max(0,prixArbre(h.arbre)-h.lvl-1);return h}
+/* --- Compétences telles que le héros les maîtrise --- */
+function forceDes(d,f){const p=d.split('+');let i=p.findIndex(x=>/^\d+d\d+$/.test(x));if(i<0)return d+'+1d8';const[n,c]=p[i].split('d').map(Number),b=n*f;if(b>=.8){p[i]=(n+Math.max(1,Math.round(b)))+'d'+c;return p.join('+')}return d+'+'+Math.max(1,Math.round(n*(c+1)/2*f))}
+const SKM={};
+function skOf(h,id){const s=SK[id];if(!s||!h.arbre)return s;const v=VOIES[h.cls].findIndex(x=>x.indexOf(id)>1);if(v<0)return s;const c='abc'[v],i=VOIES[h.cls][v].indexOf(id)-2,p=a_(h,c+i+'p'),r=a_(h,c+i+'r'),m=a_(h,c+'m');if(!p&&!r&&!m)return s;const cle=id+(p?'p':'')+(r?'r':'')+(m?'m':'');if(SKM[cle])return SKM[cle];const o={...s},plus=[];
+  if(p){if(o.dice){const d=forceDes(o.dice,.3);o.desc=o.desc.includes(s.dice)?o.desc.replace(s.dice,d):o.desc;o.dice=d;plus.push('puissance')}else{if(o.st)o.st=o.st.map(x=>({...x,t:x.t+1}));if(o.self)o.self=o.self.map(x=>({...x,t:x.t+1}));if(o.type==='summon')o.fort=1;plus.push(o.type==='summon'?'squelette renforcé':'dure 1 tour de plus')}}
+  if(r){if(o.cd>1){o.cd--;plus.push('recharge plus courte')}else{o.range=(o.range||1)+3;plus.push('portée '+o.range)}}
+  if(m){if(o.dice){o.dice+='+4';plus.push('maîtrise : +4')}else if(o.cd>2){o.cd--;plus.push('maîtrise : recharge plus courte')}}
+  o.desc+=` <span class="gold-t">⬆ ${plus.join(', ')}.</span>`;return SKM[cle]=o}
+const ptsEquipe=()=>G.heroes.reduce((s,h)=>s+Math.max(0,ptsDe(h)),0);
+const majArb=()=>document.querySelectorAll('#campList .arb').forEach((b,i)=>{const p=ptsDe(G.heroes[i]);b.className='btn arb'+(p>0?' gold':'');b.textContent=p>0?`🌳 ${p} point${p>1?'s':''} à dépenser`:'🌳 Compétences'});
+/* création : deux compétences de départ parmi les trois premières */
+const choixDepart=d=>{const s=d.sk||[0,1],C=CLASSES[d.cls];return VOIES[d.cls].map((x,v)=>{const k=SK[x[2]];return`<div class="spc dep ${s.includes(v)?'su':''}" data-v="${v}"><div class="i">${k.ico}</div><div><b>${k.nom}</b> <span class="hint">voie : ${x[1]} ${x[0]}</span>${s.includes(v)?' <span class="ok">✔</span>':''}<br>${k.desc}</div></div>`}).join('')+(C.role==='soin'&&!s.some(v=>SK[VOIES[d.cls][v][2]].heal)?'<p style="color:#ff9a7a">⚠️ Votre soigneur ne saura soigner personne ! Gardez au moins un soin.</p>':'')+`<p class="hint">Les autres s'apprendront avec l'arbre de compétences : ${C.nom} en a 9 en tout.</p>`};
+const textePlus=(s,k)=>k==='p'?['💪 Puissance',s.dice?`${s.dice.replace('W','arme')} → <b>${forceDes(s.dice,.3).replace('W','arme')}</b>`:s.type==='summon'?'Squelette bien plus costaud':'Dure 1 tour de plus']:s.cd>1?['⏱️ Rapidité',`Recharge ${s.cd} → <b>${s.cd-1}</b> tour${s.cd>2?'s':''}`]:['📏 Allonge',`Portée ${s.range} → <b>${s.range+3}</b> cases`];
+/* --- Écran --- */
+let spellHero=0,arbRetour=null,arbVu='';
+function openSpells(ret,qui){if(!G.heroes.length)return;arbRetour=typeof ret==='function'?ret:null;const a=G.turnHero||(!arbRetour&&G.mode==='explore'&&G.heroes.find(h=>ptsDe(h)>0))||leader()||G.heroes[0];spellHero=Math.max(0,G.heroes.indexOf(a));if(arbRetour){const i=G.heroes.findIndex(h=>ptsDe(h)>0);spellHero=qui>=0?qui:Math.max(0,i)}renderSpells();show('sSpell')}
+function fermeSpells(){if(arbRetour){const f=arbRetour;arbRetour=null;f()}else hideScreens();refreshUI()}
+const prixOubli=h=>40*h.lvl;
+function renderSpells(){const h=G.heroes[spellHero],C=CLASSES[h.cls],w=h.equip.arme,pts=ptsDe(h),cbt=G.mode==='combat',V=VOIES[h.cls];
+  const bt=(n,txt)=>{const r=refusNoeud(h,n);if(r==='acquis')return'<span class="ok">✔ acquis</span>';return r||cbt?`<span class="hint">🔒 ${r||'après le combat'}</span>`:`<button class="btn gold nd" data-n="${n}">${txt||'Apprendre'}${ARB[n].prix>1?' (2 points)':''}</button>`};
+  const carte=(v,i)=>{const n=v+i,id=skNoeud(h.cls,n),b=SK[id],su=a_(h,n),s=su?skOf(h,id):b,am=i<2?`<div class="am">${['p','r'].map(k=>{const[t,d]=textePlus(b,k),x=n+k,r=refusNoeud(h,x);return`<div class="${a_(h,x)?'pris':r&&r!=='acquis'?'non':''}"><b>${t}</b><br>${d}<br>${bt(x,'Choisir')}</div>`}).join('<i>ou</i>')}</div>`:'';
+    return`<div class="spc ${su?'su':refusNoeud(h,n)?'lock':''}"><div class="i">${b.ico}</div><div style="flex:1;min-width:0"><b>${b.nom}</b>${i===2?' <span class="hint">★ ultime</span>':''}<br>${s.desc}<div class="how">${skHow(s)}</div><div class="hint">${skCd(s)}</div>${su?'':bt(n)}${su?am:''}</div></div>`};
+  const html=`<div class="sptabs">${G.heroes.map((x,i)=>`<button class="${i===spellHero?'on':''}" data-i="${i}"><img src="${getSpr(x.cls,160,x).url}">${x.nom}${ptsDe(x)>0?` <b class="pt">${ptsDe(x)}</b>`:''}</button>`).join('')}</div>
+   <p><b>${h.nom}</b>, ${C.nom} niveau ${h.lvl} · <b class="${pts>0?'gold-t':''}">${pts>0?`${pts} point${pts>1?'s':''} à dépenser`:'aucun point à dépenser'}</b></p><p class="hint">Un point à chaque niveau. Vous n'en aurez pas assez pour tout prendre : choisissez !${cbt?' (Pas pendant un combat.)':''}</p>
+   ${pts>0&&!cbt&&libres(h).length?'<div class="center"><button class="btn" id="bConseil">🎲 Choisir pour moi</button></div>':''}
+   <div class="spc su"><div class="i">⚔️</div><div><b>Attaque</b><br>Attaque avec l'arme : ${w?w.dice:'1d4'} ${sgn(dmgBonus(h,wStat(h)))} dégâts.<div class="how">${skHow({type:'basic',range:basicRange(h)})}</div></div></div>
+   ${V.map((x,j)=>{const v='abc'[j],r=refusNoeud(h,v+'m');return`<h3 class="voie">${x[1]} Voie : ${x[0]}</h3>${carte(v,0)}${carte(v,1)}${carte(v,2)}<div class="spc ${r==='acquis'?'su':r?'lock':''}"><div class="i">👑</div><div style="flex:1"><b>Maîtrise</b><br>Toutes les compétences de cette voie : +4 dégâts ou soins, ou recharge plus courte.<br>${bt(v+'m')}</div></div>`}).join('')}
+   <h3 class="voie">🎖️ Talents</h3>${TALENTS.map((t,i)=>{const r=refusNoeud(h,'t'+i);return`<div class="spc ${r==='acquis'?'su':r?'lock':''}"><div class="i">${t[0]}</div><div style="flex:1"><b>${t[1]}</b><br>${t[2]}<br>${bt('t'+i)}</div></div>`}).join('')}
+   ${!cbt&&h.arbre.length>2?`<div class="center" style="margin-top:12px"><button class="btn" id="bOubli" ${G.gold<prixOubli(h)?'disabled':''}>↺ Tout réapprendre (${prixOubli(h)} or)</button></div>`:''}`;
+  const bx=$('#sSpell .box'),y=arbVu===h.id?bx.scrollTop:0;$('#spellC').innerHTML=html;bx.scrollTop=y;arbVu=h.id;
+  document.querySelectorAll('.sptabs button').forEach(b=>b.onclick=()=>{spellHero=+b.dataset.i;renderSpells()});
+  document.querySelectorAll('#spellC .nd').forEach(b=>b.onclick=()=>{if(prendNoeud(h,b.dataset.n)){sfx.heal();suiteArbre()}});
+  if($('#bConseil'))$('#bConseil').onclick=()=>{if(!choisitPour(h))toast('Conseil : gardez ce point, un ultime en coûte 2 !',2600);sfx.dice();suiteArbre()};
+  if($('#bOubli'))$('#bOubli').onclick=e=>{const B=e.currentTarget;if(!B.sur){B.sur=1;B.textContent='⚠️ Tout oublier et rechoisir ? Touchez encore';return}G.gold-=prixOubli(h);h.arbre=[];h.don=0;h.cds={};h.hp=Math.min(h.hp,maxHp(h));suiteArbre()}}
+function suiteArbre(){if(G.mode==='camp')saveGame(G.floor+1);renderSpells();refreshUI()}
+/* --- Expérience : la moitié est partagée également, l'autre va à ceux qui ont le plus aidé (coups, soins, coups encaissés) --- */
+function merite(h,n){if(h&&h.kind==='hero')h.mer=(h.mer||0)+n}
+function partsXp(n){const H=G.heroes,moy=H.reduce((s,h)=>s+(h.xp||0),0)/H.length||1,base=H.reduce((s,h)=>s+(h.mer||0),0)/H.length*.2+1,w=H.map(h=>Math.pow((h.mer||0)+base,.8)*Math.max(.6,Math.min(1.4,1.6-.6*(h.xp||0)/moy))),m1=w.reduce((a,b)=>a+b,0)/w.length,tot=n*H.length;
+  for(let i=0;i<w.length;i++)w[i]=Math.min(w[i],m1*1.7);const S=w.reduce((a,b)=>a+b,0);H.forEach(h=>h.mer=(h.mer||0)*.6);return w.map(x=>Math.max(1,Math.round(tot*(.25/H.length+.75*x/S))))}
+for(const k in SK)SK[k].id=k;
 function xpPct(h){if(h.lvl>=LVMAX)return 100;const a=XPN[h.lvl]||0,b=XPN[h.lvl+1];return Math.max(0,Math.min(100,Math.round(((h.xp||0)-a)/(b-a)*100)))}
-function xpOf(e){return Math.round((e.hpMax||e.hp||5)*(e.boss?2:1))}
+function xpOf(e){return Math.round((e.hpMax||e.hp||5)/(e.dur||1)*(e.boss?2:1))}
 function levelUp(h){const C=CLASSES[h.cls],r=1+rand(C.hd),gain=Math.max(1,Math.ceil(r/2)+mod(statOf(h,'CON')));h.lvl++;h.hpMax+=gain;if(!h.down)h.hp=Math.min(maxHp(h),h.hp+gain);
-  const up=h.lvl%2===0;if(up)h.stats[C.prim]++;const i=SK_LV.indexOf(h.lvl),nsk=i>=0&&C.sk2?SK[C.sk2[i]]:null;
+  const up=h.lvl%2===0;if(up)h.stats[C.prim]++;
   float(h,'NIVEAU '+h.lvl+' !','#ffd24a',true);sparkle(h,'#ffd24a');G.fx.push({k:'pillar',x:h.x*16+8,y:h.y*16+14,col:'#ffd24a',t:0,d:.9});G.fx.push({k:'ring',x:h.x*16+8,y:h.y*16+8,r:14,t:0,d:.6,col:'#ffe9a8',w:2});
-  log(`⭐ <b>${h.nom}</b> passe au niveau ${h.lvl} : +${gain} PV${up?', +1 '+STN[C.prim]:''}${nsk?` · nouvelle compétence ${nsk.ico} <b>${nsk.nom}</b>`:''}`,'heal');return{h,gain,up,nsk}}
+  log(`⭐ <b>${h.nom}</b> passe au niveau ${h.lvl} : +${gain} PV${up?', +1 '+STN[C.prim]:''} · +1 point de compétence 🌳`,'heal');return{h,gain,up}}
 function gainXp(n,e){if(!n)return;if(e)G.texts.push({x:e.x*16+8,y:e.y*16-2,txt:'+'+n+' XP',col:'#c9a8ff',t:-.25});const ups=[];
-  for(const h of G.heroes){h.xp=(h.xp||0)+n;while(h.lvl<LVMAX&&h.xp>=XPN[h.lvl+1])ups.push(levelUp(h))}
-  if(ups.length){sfx.level();const lv=Math.max(...ups.map(u=>u.h.lvl)),ns=ups.filter(u=>u.nsk);banner('⭐ Niveau '+lv+' !',ns.length?'Nouvelles compétences débloquées':'Toute l\'équipe progresse');
-    toast(ups.map(u=>`<div><b>${u.h.nom}</b> niv. ${u.h.lvl} : +${u.gain} PV${u.up?' · +1 '+STN[CLASSES[u.h.cls].prim]:''}${u.nsk?` · ${u.nsk.ico} <b class="gold-t">${u.nsk.nom}</b>`:''}</div>`).join(''),ns.length?6000:3500);refreshUI()}}
+  const P=e?partsXp(n):G.heroes.map(()=>n);G.heroes.forEach((h,i)=>{h.xp=(h.xp||0)+P[i];while(h.lvl<LVMAX&&h.xp>=XPN[h.lvl+1])ups.push(levelUp(h))});
+  if(ups.length){sfx.level();const qui=[...new Set(ups.map(u=>u.h))];banner(qui.length===1?`⭐ ${qui[0].nom} : niveau ${qui[0].lvl} !`:qui.length===5?'⭐ Toute l\'équipe progresse !':`⭐ ${qui.length} héros progressent !`,'🌳 Un point de compétence à dépenser');
+    toast(ups.map(u=>`<div><b>${u.h.nom}</b> niv. ${u.h.lvl} : +${u.gain} PV${u.up?' · +1 '+STN[CLASSES[u.h.cls].prim]:''}</div>`).join('')+'<div class="hint">Après le combat, bouton 🌳 Sorts pour choisir.</div>',4500);refreshUI()}}
 const ST_ICO={taunt:'😠',ca:'🛡',rage:'💢',invis:'👻',inspire:'🎵',root:'🌿',stun:'💫',slow:'❄',weak:'⬇',curse:'☠',mark:'🎯',ambush:'🗡'};
 const ST_NOM={taunt:'Provoqué',ca:'Protégé',rage:'Rage',invis:'Invisible',inspire:'Inspiré',root:'Immobilisé',stun:'Étourdi',slow:'Ralenti',weak:'Affaibli',curse:'Maudit',mark:'Marqué',ambush:'Embuscade'};
 
@@ -1572,7 +1680,7 @@ function leader(){const l=G.heroes[G.leaderIdx];if(l&&!l.down)return l;return G.
 const items=h=>Object.values(h.equip).filter(Boolean).concat(setBonusObjs(h));
 const isum=(h,k)=>items(h).reduce((s,i)=>s+(i.drole&&trempe(i,k)?0:i[k]||0),0);
 const statOf=(h,k)=>h.stats[k]+items(h).reduce((s,i)=>s+((i.stats&&i.stats[k])||0),0);
-const maxHp=h=>h.kind==='hero'?h.hpMax+isum(h,'hp'):h.hpMax;
+const maxHp=h=>h.kind==='hero'?h.hpMax+isum(h,'hp')+(a_(h,'t0')?h.lvl:0):h.hpMax;
 const prof=h=>2+Math.floor((h.lvl-1)/4);
 const hasSt=(e,k)=>e.st.some(s=>s.k===k);
 const stVal=(e,k)=>e.st.filter(s=>s.k===k).reduce((a,s)=>a+(s.v||0),0);
@@ -1583,12 +1691,12 @@ function caOf(e){
   let ca;
   if(e.kind!=='hero')ca=e.ca;
   else{const arm=e.equip.armure,dm=mod(statOf(e,'DEX'));const dex=arm&&arm.cat==='lourde'?0:arm&&arm.cat==='intermediaire'?Math.min(2,dm):dm;
-    ca=10+dex+isum(e,'ca');if(e.cls==='moine')ca+=Math.max(0,mod(statOf(e,'SAG')))}
+    ca=10+dex+isum(e,'ca')+(a_(e,'t1')?1:0);if(e.cls==='moine')ca+=Math.max(0,mod(statOf(e,'SAG')))}
   return ca+stVal(e,'ca')-(hasSt(e,'curse')?2:0);
 }
 function wStat(h){const w=h.equip.arme,C=CLASSES[h.cls];if(!w)return C.atk;if(w.cat==='arc'||w.cat==='legere')return'DEX';if(w.cat==='arcane')return C.spell;return C.atk}
 function skStat(h,sk){const C=CLASSES[h.cls];return sk.stat==='spell'?C.spell:C.atk}
-function atkBonus(e,stat){const b=(hasSt(e,'inspire')?2:0)-(hasSt(e,'weak')?2:0);if(e.kind!=='hero')return e.atk+b;return prof(e)+mod(statOf(e,stat))+isum(e,'hit')+b}
+function atkBonus(e,stat){const b=(hasSt(e,'inspire')?2:0)-(hasSt(e,'weak')?2:0);if(e.kind!=='hero')return e.atk+b;return prof(e)+mod(statOf(e,stat))+isum(e,'hit')+(a_(e,'t2')?1:0)+b}
 function dmgBonus(h,stat){return mod(statOf(h,stat))+isum(h,'dmg')+(hasSt(h,'rage')?3:0)+(hasSt(h,'inspire')?2:0)}
 function healBonus(h){return mod(statOf(h,CLASSES[h.cls].spell))+isum(h,'soin')}
 function basicRange(h){const c=h.equip.arme&&h.equip.arme.cat;return c==='arc'?7:c==='arcane'?6:1}
@@ -1686,7 +1794,8 @@ function gastonBoost(){const neuf=new Set();
 function gastonSlide(){if(G.floor>=GAST.to||G.mode!=='explore')return;const neuf=gastonBoost();sfx.level();G.glisse=1;G.floor=GAST.to-1;G.moves=0;G.reachRes=null;saveGame(GAST.to);descend();
   $('#campTi').textContent='🍺 Quelle glissade ! Vous voilà juste avant l’étage 8';$('#campTx').textContent='Cinq étages en tonneau, ça secoue, mais ça forme : vos héros sont montés au niveau '+Math.max(...G.heroes.map(h=>h.lvl))+' et portent un nouvel équipement. Un détour chez le marchand, et en avant !';
   document.querySelectorAll('#campList .l>div').forEach((e,i)=>e.insertAdjacentHTML('beforeend','<div style="font-size:12px;line-height:1.5;margin-top:3px">🎁 <b>Cadeaux de Gaston :</b> '+Object.values(G.heroes[i].equip).filter(it=>neuf.has(it)).map(it=>icoOf(it)+' <span class="rar'+it.rar+'">'+it.nom+'</span>').join(', ')+'</div>'))}
-function makeMonster(key,x,y,room){const d=MON[key];return{id:'m'+(++UID),kind:'monster',side:'M',key,def:d,nom:d.nom,x,y,rx:x,ry:y,hp:d.hp,hpMax:d.hp,ca:d.ca,atk:d.atk,st:[],room,awake:false,boss:!!d.boss,used:[],cdl:d.abil?d.abil.map((a,i)=>i===0?2:(a.cd||0)):[],ph:Math.random()*6,flip:Math.random()<.5}}
+const durDe=f=>f>=7?1.2:1;
+function makeMonster(key,x,y,room){const d=MON[key],dur=durDe(G.floor),pv=Math.round(d.hp*dur);return{dur,id:'m'+(++UID),kind:'monster',side:'M',key,def:d,nom:d.nom,x,y,rx:x,ry:y,hp:pv,hpMax:pv,ca:d.ca,atk:d.atk+(dur>1?2:0),st:[],room,awake:false,boss:!!d.boss,used:[],cdl:d.abil?d.abil.map((a,i)=>i===0?2:(a.cd||0)):[],ph:Math.random()*6,flip:Math.random()<.5}}
 
 /* ===================== Décor illustré (dessin vectoriel) ===================== */
 const TPX=64; /* pixels par case dans l'image de la carte */
@@ -2537,7 +2646,7 @@ function refreshUI(){
   const F=FLOORS[G.floor];
   $('#party').innerHTML=G.heroes.map((h,i)=>{const mh=maxHp(h),pc=clamp(h.hp/mh*100,0,100),C=CLASSES[h.cls];
     const tgt=G.pending&&(G.pending.type==='ally'||G.pending.type==='potion')&&G.turnHero!==undefined&&validTarget(G.turnHero||leader(),G.pending,h);
-    return `<div class="hc pnl ${G.active===h&&G.mode==='combat'?'act':''} ${h.down?'down':''} ${G.mode==='explore'&&leader()===h?'lead':''} ${tgt?'tgt':''}" data-i="${i}"><img src="${getSpr(h.cls).url}"><div class="hi"><div class="nm">${h.nom} <span class="lv">niv. ${h.lvl}</span></div><div class="cl">${RICO[C.role]} ${C.nom} · CA ${caOf(h)}</div><div class="bar"><i style="width:${pc}%;${pc<30?'background:linear-gradient(#ff7a6a,#a02a2a)':''}"></i></div><div class="bar xpb" title="Expérience : ${h.xp||0}${h.lvl<LVMAX?' / '+XPN[h.lvl+1]:''} XP"><i style="width:${xpPct(h)}%"></i></div><div class="hp">${h.down?'💀 À terre':h.hp+' / '+mh+' PV'} ${h.st.map(s=>`<span title="${ST_NOM[s.k]} (${s.t})">${ST_ICO[s.k]}</span>`).join('')}</div></div></div>`}).join('');
+    return `<div class="hc pnl ${G.active===h&&G.mode==='combat'?'act':''} ${h.down?'down':''} ${G.mode==='explore'&&leader()===h?'lead':''} ${tgt?'tgt':''}" data-i="${i}">${ptsDe(h)>0?`<b class="pt" title="Points de compétence à dépenser">${ptsDe(h)}</b>`:''}<img src="${getSpr(h.cls).url}"><div class="hi"><div class="nm">${h.nom} <span class="lv">niv. ${h.lvl}</span></div><div class="cl">${RICO[C.role]} ${C.nom} · CA ${caOf(h)}</div><div class="bar"><i style="width:${pc}%;${pc<30?'background:linear-gradient(#ff7a6a,#a02a2a)':''}"></i></div><div class="bar xpb" title="Expérience : ${h.xp||0}${h.lvl<LVMAX?' / '+XPN[h.lvl+1]:''} XP"><i style="width:${xpPct(h)}%"></i></div><div class="hp">${h.down?'💀 À terre':h.hp+' / '+mh+' PV'} ${h.st.map(s=>`<span title="${ST_NOM[s.k]} (${s.t})">${ST_ICO[s.k]}</span>`).join('')}</div></div></div>`}).join('');
   document.querySelectorAll('.hc').forEach(c=>c.onclick=()=>cardClick(G.heroes[+c.dataset.i]));
   $('#floorName').textContent=`${F.sous} — ${F.nom}`;
   $('#modeTxt').textContent=G.mode==='combat'?`⚔️ Combat — round ${G.round}`:'🧭 Exploration'+(G.bossDead&&G.floor!==ETS?' — l\'escalier est ouvert !':'');
@@ -2551,22 +2660,22 @@ function renderBar0(){
     b.innerHTML=`<div class="who"><img src="${getSpr(L.cls).url}"><div><b>Exploration</b><small>Meneur : ${L.nom}</small></div></div>
     <button class="btn gold" id="bRoll" title="Espace">🎲 Avancer (2d6+3)</button><span class="mv">${G.moves} pas</span>
     <button class="btn" id="bPot" ${G.potions?'':'disabled'} title="Boire hors combat ne coûte rien">🧪 Potion (${G.potions})</button>
-    <button class="btn" id="bBag">🎒 Sac${G.bag.length?' ('+G.bag.length+')':''}</button><button class="btn" id="bSpells" title="À quoi servent les sorts">📖 Sorts</button><span class="mv gold-t" title="Or de l'équipe">💰 ${G.gold}</span>`;
+    <button class="btn" id="bBag">🎒 Sac${G.bag.length?' ('+G.bag.length+')':''}</button><button class="btn ${ptsEquipe()?'gold':''}" id="bSpells" title="Sorts et arbre de compétences">🌳 Sorts${ptsEquipe()?' +'+ptsEquipe():''}</button><span class="mv gold-t" title="Or de l'équipe">💰 ${G.gold}</span>`;
     $('#bRoll').onclick=rollMove;$('#bPot').onclick=()=>{G.pending=G.pending&&G.pending.type==='potion'?null:{type:'potion',nom:'Potion'};if(G.pending)toast('Cliquez sur le héros à soigner');refreshUI()};$('#bBag').onclick=openInv;return}
   const h=G.turnHero;
   if(!h){const a=G.active;b.innerHTML=a?`<div class="who"><img src="${getSpr(a.kind==='hero'?a.cls:a.key).url}"><div><b>${a.nom}</b><small>${a.side==='M'?'tour de l\'ennemi…':'allié'}</small></div></div>`:'';return}
   const C=CLASSES[h.cls];
   b.innerHTML=`<div class="who"><img src="${getSpr(h.cls).url}"><div><b>${h.nom}</b><small>${C.nom} · ${h.acted?'action utilisée':'1 action disponible'}</small></div></div>
-   <button class="btn ${h.rolled?'':'gold'}" id="bRoll" ${h.rolled?'disabled':''} title="Espace">🎲 Déplacement (1d6+2)</button><span class="mv">${h.rolled?G.moves+' pas':'—'}</span>
+   <button class="btn ${h.rolled?'':'gold'}" id="bRoll" ${h.rolled?'disabled':''} title="Espace">🎲 Déplacement (1d6+${a_(h,'t3')?3:2})</button><span class="mv">${h.rolled?G.moves+' pas':'—'}</span>
    <button class="sk ${G.pending&&G.pending.type==='basic'?'sel':''}" id="bAtk" ${h.acted?'disabled':''} title="Attaque de base (A) : ${h.equip.arme?h.equip.arme.dice:'1d4'} ${sgn(dmgBonus(h,wStat(h)))}, portée ${basicRange(h)}"><span class="k">A</span>⚔️</button>
-   ${heroSk(h).map((id,i)=>{const sk=SK[id],cd=h.cds[id]||0;return `<button class="sk ${G.pending&&G.pending.id===id?'sel':''} ${h.acted||cd>0?'off':''}" data-sk="${id}" title="${sk.nom} — ${sk.desc} (recharge ${sk.cd} t.)"><span class="k">${i+1}</span>${sk.ico}${cd>0?`<span class="cd">${cd}</span>`:''}</button>`}).join('')}
+   ${heroSk(h).map((id,i)=>{const sk=skOf(h,id),cd=h.cds[id]||0;return `<button class="sk ${G.pending&&G.pending.id===id?'sel':''} ${h.acted||cd>0?'off':''}" data-sk="${id}" title="${sk.nom} — ${sk.desc.replace(/<[^>]*>/g,'')} (recharge ${sk.cd} t.)"><span class="k">${i+1}</span>${sk.ico}${cd>0?`<span class="cd">${cd}</span>`:''}</button>`}).join('')}
    <button class="btn" id="bPot" ${G.potions&&!h.acted?'':'disabled'}>🧪 ${G.potions}</button>${peutBisou()?'<button class="btn gold" id="bBisou" title="Bisou de Papa">💋</button>':''}${peutBalle()?'<button class="btn gold" id="bBalle" title="Lancer la balle : Lilly passera son tour à la chercher">🎾 Balle</button>':''}
-   <button class="btn" id="bSpells" title="À quoi servent les sorts">📖 Sorts</button>
+   <button class="btn" id="bSpells" title="À quoi servent les sorts">🌳 Sorts</button>
    <button class="btn red" id="bEnd" title="Entrée">Fin du tour ⏎</button>`;
   $('#bRoll').onclick=rollMove;$('#bEnd').onclick=endTurn;
   $('#bAtk').onclick=()=>selectSkill({type:'basic',nom:'Attaque',range:basicRange(h)});
   $('#bPot').onclick=()=>selectSkill({type:'potion',nom:'Potion'});if($('#bBisou'))$('#bBisou').onclick=bisou;if($('#bBalle'))$('#bBalle').onclick=lanceBalle;
-  b.querySelectorAll('[data-sk]').forEach(x=>x.onclick=()=>selectSkill(SK[x.dataset.sk]));
+  b.querySelectorAll('[data-sk]').forEach(x=>x.onclick=()=>selectSkill(skOf(h,x.dataset.sk)));
 }
 function cardClick(h){
   if(G.pending&&(G.pending.type==='ally'||G.pending.type==='potion')){onTile({x:h.x,y:h.y});return}
@@ -2604,7 +2713,7 @@ async function rollMove(){
     if(G.moves>0&&G.reachRes&&G.reachRes.dist.some((d,i)=>d>0&&!occupantAt(i%G.map.W,Math.floor(i/G.map.W)))){toast(`Il vous reste ${G.moves} pas : cliquez une case en surbrillance`,1600);return}
     G.busy=true;const r=rollExpr('2d6+3');await showDice(r.dice,`Déplacement de l'équipe : ${r.txt} = ${r.total} pas`);G.moves=r.total;G.busy=false;computeReach();refreshUI();return}
   const h=G.turnHero;if(!h||h.rolled)return;
-  G.busy=true;const r=rollExpr('1d6+2');let mv=r.total;if(porte(h,'bottes')){if(rand(5))mv++;else{mv=Math.max(1,mv-2);say(h,'Je… tourne… en rond !')}}if(hasSt(h,'slow'))mv=Math.max(1,Math.floor(mv/2));if(hasSt(h,'root'))mv=0;
+  G.busy=true;const r=rollExpr(a_(h,'t3')?'1d6+3':'1d6+2');let mv=r.total;if(porte(h,'bottes')){if(rand(5))mv++;else{mv=Math.max(1,mv-2);say(h,'Je… tourne… en rond !')}}if(hasSt(h,'slow'))mv=Math.max(1,Math.floor(mv/2));if(hasSt(h,'root'))mv=0;
   await showDice(r.dice,`${h.nom} se déplace : ${r.txt} = ${r.total}${hasSt(h,'slow')?' (ralenti : '+mv+')':''}`);
   G.moves=mv;h.rolled=true;G.busy=false;afterAction(h);
 }
@@ -2671,11 +2780,11 @@ async function heroStrike(h,tgt,o){
 async function dealDamage(src,tgt,dmg,crit){
   if(tgt.dead||tgt.down)return 0;
   if(hasSt(tgt,'curse'))dmg+=3;if(hasSt(tgt,'mark'))dmg+=1+rand(6);if(hasSt(tgt,'rage'))dmg=Math.ceil(dmg/2);
-  tgt.hp-=dmg;tgt.flash=.15;float(tgt,(crit?'💥 ':'')+'-'+dmg,crit?'#ffd24a':'#ff6a5a',crit);sfx.touche(src,tgt,crit);const mel=src&&cheb(src,tgt)<=1;goreFx(tgt,crit);recoil(tgt,src,mel?(crit?4:2.5):1.5);if(mel)G.hitStop=Math.max(G.hitStop||0,crit?.09:.045);sparks(tgt.x*16+8,tgt.y*16+6,'#ffd27a',crit?10:4);if(crit){shake(3);G.fx.push({k:'flash',x:tgt.x*16+8,y:tgt.y*16+6,r:16,t:0,d:.25,col:'#ffd24a'})}
+  merite(src,Math.min(dmg,tgt.hp));merite(tgt,dmg*.6);tgt.hp-=dmg;tgt.flash=.15;float(tgt,(crit?'💥 ':'')+'-'+dmg,crit?'#ffd24a':'#ff6a5a',crit);sfx.touche(src,tgt,crit);const mel=src&&cheb(src,tgt)<=1;goreFx(tgt,crit);recoil(tgt,src,mel?(crit?4:2.5):1.5);if(mel)G.hitStop=Math.max(G.hitStop||0,crit?.09:.045);sparks(tgt.x*16+8,tgt.y*16+6,'#ffd27a',crit?10:4);if(crit){shake(3);G.fx.push({k:'flash',x:tgt.x*16+8,y:tgt.y*16+6,r:16,t:0,d:.25,col:'#ffd24a'})}
   if(tgt.hp<=0)await kill(tgt,src);
   refreshUI();await sleep(120);return dmg;
 }
-function healEnt(e,amt){if(e.dead)return;const mh=maxHp(e);if(e.down){e.down=false;e.hp=0;float(e,'Relevé !','#8ef08e');log(`✨ ${e.nom} se relève !`,'heal')}e.hp=Math.min(mh,e.hp+amt);float(e,'+'+amt,'#8ef08e');SPELL.heal(e);sfx.heal();refreshUI()}
+function healEnt(e,amt){if(e.dead)return;const mh=maxHp(e);if(e.down){e.down=false;e.hp=0;float(e,'Relevé !','#8ef08e');log(`✨ ${e.nom} se relève !`,'heal')}merite(G.act,Math.min(amt,mh-e.hp));e.hp=Math.min(mh,e.hp+amt);float(e,'+'+amt,'#8ef08e');SPELL.heal(e);sfx.heal();refreshUI()}
 async function kill(e,src){
   if(e.kind==='hero'){chuteHonte(e,src);bavard('chute',null,.45);e.hp=0;e.down=true;e.st=[];sfx.death();log(`💀 <b>${e.nom}</b> est à terre !`,'hit');float(e,'À terre !','#ff5a4a',true);return}
   if(e.def===MON.lilly){lillySeRend(e,src);return}
@@ -2712,7 +2821,7 @@ async function heroBasic(h,m){
   G.busy=false;afterAction(h);
 }
 async function execSkill(h,sk,t){
-  G.busy=true;G.pending=null;h.acted=true;h.cds[sk.id]=sk.cd;refreshUI();
+  G.busy=true;G.pending=null;h.acted=true;h.cds[sk.id]=sk.cd;G.act=h;if(!sk.dice)merite(h,5+h.lvl*1.5);refreshUI();if(sk.fx)sk={...sk,id:sk.fx};
   log(`<b>${h.nom}</b> utilise <i>${sk.nom}</i> ${sk.ico}`,'sys');float(h,sk.nom,'#ffe9a8');G.sonK=armeSon(h);sfx.sort(sk);G.fx.push({k:'circle',x:h.x*16+8,y:h.y*16+14,col:hexc(sk.col||'#ffe9a8'),t:0,d:.9});await sleep(160);
   const foes=()=>G.monsters.filter(m=>m.awake&&!m.dead);const st=skStat(h,sk);
   switch(sk.type){
@@ -2734,10 +2843,10 @@ async function execSkill(h,sk,t){
       if(sk.st)for(const m of tg)if(!m.dead)for(const s of sk.st)addSt(m,s.k,s.t,s.k==='taunt'?h.id:s.v);
       if(sk.self)for(const s of sk.self)addSt(h,s.k,s.t,s.v);if(!tg.length&&!sk.self)log('Aucun ennemi à portée.');break}
     case 'summon':{G.allies.filter(a=>!a.dead).forEach(a=>{a.dead=true;burst(a,'#e8e2cc')});G.allies=[];const tile=freeTilesNear(h,1)[0];
-      if(tile){const a={id:'a'+(++UID),kind:'ally',side:'H',key:'skelAllie',nom:'Squelette relevé',def:{spd:4,rng:1,dmg:`1d8+${1+G.floor}`},x:tile.x,y:tile.y,rx:tile.x,ry:tile.y,hp:10+h.lvl*5,hpMax:10+h.lvl*5,ca:12+G.floor,atk:prof(h)+3,st:[],ph:0};
+      if(tile){const a={id:'a'+(++UID),kind:'ally',side:'H',key:'skelAllie',nom:'Squelette relevé',def:{spd:4,rng:1,dmg:`1d8+${1+G.floor}`},x:tile.x,y:tile.y,rx:tile.x,ry:tile.y,hp:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)),hpMax:Math.round((10+h.lvl*5)*(sk.fort?1.6:1)),ca:12+G.floor,atk:prof(h)+(sk.fort?5:3),st:[],ph:0};
         G.allies.push(a);a.init=0;G.order.splice(G.turnIdx+1,0,a);SPELL.summon(a);log('💀 Un squelette se relève pour combattre à vos côtés !','sys')}break}
   }
-  G.busy=false;afterAction(h);
+  G.act=null;G.busy=false;afterAction(h);
 }
 
 /* ===================== Humour : chamailleries, bourdes, objets, administration, trophées ===================== */
@@ -3181,7 +3290,7 @@ function finLilly(){const q=G.q;soigneTous();let or=0,L=[];
   if(!q.lilly){q.lilly=1;or=500;const c=makeItem('amulette',ETS,4);Object.assign(c,{base:'Collier',nom:'Collier de Lilly',hp:45,ca:3,soin:3,hit:2,dmg:0,stats:{}});for(const k of STATS)c.stats[k]=1;L=[c,randomLoot(ETS,3),randomLoot(ETS,3)];G.bag.push(...L);G.potions+=3;G.gold+=or;saveGame(8)}
   setHud(false);pnjC={pnj:'lilly'};const va=n=>ecranPnj(n>2?'🐶 Lilly vous adopte':'🐶 Lilly, sur le dos',p_(GRATTE[n])+(n>2?p_("Lilly rapporte alors ses trésors les plus précieux : une chaussette, un demi-biscuit… et ceci :")+'<p>'+L.map(i=>itemTag(i)).join(' ')+`<br>💰 +${or} pièces d'or · 🧪 +3 potions</p>`:''),n>2?[['🐾 Remonter à l\'étage 9',()=>{setHud(true);sortLilly()},'gold']]:[[['🤚 Gratter le ventre','🤚 Encore !','🤚 ENCORE !'][n],()=>{if(!n)honte('lilly');n===2?wouf():pouic();va(n+1)},'gold']]);va(0)}
 /* --- Équipe victorieuse : retour à l'étage 9 --- */
-const etatJeu=fi=>JSON.stringify({floor:fi,potions:G.potions,gold:G.gold,bag:G.bag,uid:UID,q:G.q||{},heroes:G.heroes.map(h=>({id:h.id,cls:h.cls,nom:h.nom,stats:h.stats,lvl:h.lvl,xp:h.xp||0,hpMax:h.hpMax,equip:h.equip}))});
+const etatJeu=fi=>JSON.stringify({floor:fi,potions:G.potions,gold:G.gold,bag:G.bag,uid:UID,q:G.q||{},heroes:G.heroes.map(h=>({id:h.id,cls:h.cls,nom:h.nom,stats:h.stats,lvl:h.lvl,xp:h.xp||0,arbre:h.arbre,don:h.don||0,hpMax:h.hpMax,equip:h.equip}))});
 function retourFini(){if(!localStorage.dd_fini)return;localStorage.dd_save=localStorage.dd_fini;RE.efface();G.garde=null;showIntro(loadGame())}
 /* --- Pièges : les crottes de chien. Celles qu'on voit sont contournées si possible ; pour les cachées, il n'y a que les mouches --- */
 HONTES.crotte=['💩','Il fallait regarder où l\'on marche',"Marcher trois fois dans une crotte, dans le monde de Lilly.","Du pied gauche, il paraît que ça porte bonheur."];
@@ -3332,7 +3441,7 @@ async function startCombat(){
   G.mode='combat';G.moves=0;G.pending=null;G.round=1;G.pendingJoin=[];G.reachRes=null;G.busy=true;G.order=[];
   await entrerSalle();G.busy=false;if(G.over)return;
   const ents=[...G.heroes.filter(h=>!h.down),...G.allies.filter(a=>!a.dead),...G.monsters.filter(m=>m.awake&&!m.dead)];
-  for(const e of ents)e.init=1+rand(20)+(e.kind==='hero'?mod(statOf(e,'DEX')):(e.def.init||0));
+  for(const e of ents)e.init=1+rand(20)+(e.kind==='hero'?mod(statOf(e,'DEX'))+(a_(e,'t3')?2:0):(e.def.init||0));
   G.order=ents.sort((a,b)=>b.init-a.init);
   if(!G.monsters.some(m=>m.awake&&m.boss))banner('⚔️ Combat !','Jet d\'initiative : d20 + DEX');
   log('⚔️ <b>Combat !</b> Initiative : '+G.order.map(e=>`${e.nom} ${e.init}`).join(', '),'sys');
@@ -3436,9 +3545,9 @@ function descend(){if(G.floor>=LASTF){setHud(false);victory();return}G.mode='cam
 function openCamp(){
   $('#campTi').textContent='🔥 Campement — étage vaincu !';$('#campTx').textContent="Vos héros se reposent et soignent leurs blessures. Ils gagnent des niveaux grâce à l'expérience des combats.";
   const rows=[];
-  for(const h of G.heroes){const C=CLASSES[h.cls];h.down=false;h.st=[];h.cds={};h.hp=maxHp(h);const i=SK_LV.findIndex(l=>l>h.lvl),nx=i>=0&&C.sk2?SK[C.sk2[i]]:null;
-    rows.push(`<div class="l"><img src="${getSpr(h.cls).url}"><div style="flex:1"><b>${h.nom}</b> · <b style="color:var(--gold)">niveau ${h.lvl}</b> <span class="hint">· ${h.xp||0}${h.lvl<LVMAX?' / '+XPN[h.lvl+1]:''} XP · PV restaurés (${h.hp}) · maîtrise ${sgn(prof(h))}</span><div class="bar xpb" style="height:5px"><i style="width:${xpPct(h)}%"></i></div>${nx?`<span class="hint">Prochaine compétence au niveau ${SK_LV[i]} : ${nx.ico} ${nx.nom}</span>`:''}</div></div>`)}
-  $('#campList').innerHTML=rows.join('');$('#campAvis').innerHTML=avisHtml();genShop();sfx.heal();saveGame(G.floor+1);show('sCamp');
+  for(const h of G.heroes){const C=CLASSES[h.cls];h.down=false;h.st=[];h.cds={};h.hp=maxHp(h);const pt=ptsDe(h);
+    rows.push(`<div class="l"><img src="${getSpr(h.cls).url}"><div style="flex:1"><b>${h.nom}</b> · <b style="color:var(--gold)">niveau ${h.lvl}</b> <span class="hint">· ${h.xp||0}${h.lvl<LVMAX?' / '+XPN[h.lvl+1]:''} XP · PV restaurés (${h.hp}) · maîtrise ${sgn(prof(h))}</span><div class="bar xpb" style="height:5px"><i style="width:${xpPct(h)}%"></i></div><button class="btn ${pt>0?'gold':''} arb">🌳 ${pt>0?`${pt} point${pt>1?'s':''} à dépenser`:'Compétences'}</button></div></div>`)}
+  $('#campList').innerHTML=rows.join('');document.querySelectorAll('#campList .arb').forEach((b,i)=>b.onclick=()=>openSpells(()=>{majArb();show('sCamp')},i));$('#campAvis').innerHTML=avisHtml();genShop();sfx.heal();saveGame(G.floor+1);show('sCamp');
 }
 /* --- Marchand --- */
 let shopSel=null;
@@ -3519,7 +3628,7 @@ function renderCreate(){
   document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{curSlot=+s.dataset.i;renderCreate()});
   const role=SLOT_ROLE[curSlot],d=DRAFT[curSlot];
   $('#clist').innerHTML=Object.entries(CLASSES).filter(([k,c])=>c.role===role).map(([k,c])=>`<div class="cc ${d&&d.cls===k?'on':''}" data-k="${k}"><img src="${getSpr(k).url}"><div><b>${c.nom}</b><small>${c.desc}</small></div></div>`).join('');
-  document.querySelectorAll('.cc').forEach(c=>c.onclick=()=>{const k=c.dataset.k;if(DRAFT[curSlot])DRAFT[curSlot].cls=k;else DRAFT[curSlot]={cls:k,name:rname(),stats:null,rerolls:3};renderCreate()});
+  document.querySelectorAll('.cc').forEach(c=>c.onclick=()=>{const k=c.dataset.k;if(DRAFT[curSlot]){DRAFT[curSlot].cls=k;DRAFT[curSlot].sk=null}else DRAFT[curSlot]={cls:k,name:rname(),stats:null,rerolls:3};renderCreate()});
   if(!d){$('#cdet').innerHTML=`<p class="hint">Choisissez une classe de <b>${ROLES[role]}</b> dans la liste.</p>`}
   else{const C=CLASSES[d.cls];
     $('#cdet').innerHTML=`<div class="dtop"><img src="${getSpr(d.cls).url}"><div style="flex:1"><input id="nmIn" value="${d.name}" maxlength="14"> <button class="btn" id="bRn" title="Nom au hasard">🎲</button>
@@ -3530,7 +3639,8 @@ function renderCreate(){
         <p class="hint">Cliquez sur deux caractéristiques pour les échanger. Les cases surlignées sont utiles à cette classe.</p>
         <button class="btn" id="bReroll" ${d.rerolls?'':'disabled'}>🎲 Relancer tous les dés (${d.rerolls} restant${d.rerolls>1?'s':''})</button>${statHelpHtml(C)}`
       :`<div class="center" style="margin:14px"><button class="btn gold big" id="bRollSt">🎲 Lancer les dés de caractéristiques</button></div>${statHelpHtml(C)}`}
-      <h3>Compétences</h3><div class="skl">${skListHtml(C,1)}</div>`;
+      <h3>Compétences de départ : choisissez-en 2</h3>${choixDepart(d)}`;
+    document.querySelectorAll('#cdet .dep').forEach(e=>e.onclick=()=>{const v=+e.dataset.v,s=d.sk||[0,1];if(!s.includes(v)){d.sk=[s[1],v];sfx.hit();renderCreate()}});
     $('#nmIn').oninput=e=>{d.name=e.target.value.trim()||'Sans-nom';$('#slots .slot.on b')&&($('#slots .slot.on b').textContent=d.name)};
     $('#bRn').onclick=()=>{d.name=rname();renderCreate()};
     const anim=async()=>{rollStats(d);sfx.dice();renderCreate();{const b=$('#sCreate .box'),s=$('#cdet .stats');if(b.scrollHeight>b.clientHeight)b.scrollTop+=s.getBoundingClientRect().top-b.getBoundingClientRect().top-44}const els=document.querySelectorAll('.st b');const fin=[...els].map(e=>e.textContent);for(let k=0;k<8;k++){els.forEach(e=>e.textContent=3+rand(16));await new Promise(r=>setTimeout(r,45))}els.forEach((e,i)=>e.textContent=fin[i])};
@@ -3541,7 +3651,7 @@ function renderCreate(){
   $('#bGo').disabled=!DRAFT.every(d=>d&&d.stats);
 }
 function newHero(d,i){const C=CLASSES[d.cls];const hp=Math.max(6,C.hp+mod(d.stats.CON));
-  return{id:'h'+i,kind:'hero',side:'H',cls:d.cls,nom:d.name,stats:{...d.stats},lvl:1,xp:0,hpMax:hp,hp,equip:{arme:makeItem('arme',0,0,C.start[0],C.start[1]),armure:makeItem('armure',0,0,C.armor),tete:null,bras:null,jambes:null,anneau1:null,anneau2:null,amulette:null},st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}}
+  return{id:'h'+i,kind:'hero',side:'H',cls:d.cls,nom:d.name,stats:{...d.stats},lvl:1,xp:0,arbre:[...(d.sk||[0,1])].sort().map(v=>'abc'[v]+'0'),don:0,hpMax:hp,hp,equip:{arme:makeItem('arme',0,0,C.start[0],C.start[1]),armure:makeItem('armure',0,0,C.armor),tete:null,bras:null,jambes:null,anneau1:null,anneau2:null,amulette:null},st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}}
 /* --- Inventaire --- */
 let invSel=null;
 function openInv(){if(!G.heroes.length)return;invSel=null;renderInv();show('sInv')}
@@ -3591,12 +3701,12 @@ function openSheet(h){sheetHero=h;const C=CLASSES[h.cls],w=h.equip.arme,ws=wStat
    <tr><td>Attaque</td><td><b>${sgn(atkBonus(h,ws))}</b> pour toucher</td></tr><tr><td>Dégâts</td><td>${w?w.dice:'1d4'} ${sgn(dmgBonus(h,ws))} · portée ${basicRange(h)}</td></tr>
    <tr><td>Soins</td><td>${sgn(healBonus(h))}</td></tr><tr><td>Déplacement</td><td>1d6+2 par tour</td></tr></table>${statHelpHtml(C)}</div>
   <div><h3>Équipement</h3>${setLinesHtml(h)}${SLOTS.map(k=>h.equip[k]).filter(Boolean).map(it=>`<div style="margin:4px 0">${itemTag(it)}<div class="ilines">${itemLines(it).join(' · ')}</div></div>`).join('')}
-  <h3>Compétences</h3><div class="skl">${skListHtml(C,h.lvl)}</div></div></div>`;
+  <h3>Compétences</h3><div class="skl">${heroSk(h).map(id=>{const s=skOf(h,id);return`<div>${s.ico} <b>${s.nom}</b> — ${s.desc} <span class="hint">(recharge ${s.cd} t.)</span></div>`}).join('')}${TALENTS.map((x,i)=>a_(h,'t'+i)?`<div>${x[0]} <b>${x[1]}</b> — ${x[2]}</div>`:'').join('')}</div></div></div>`;
   $('#bLead').style.display=G.mode==='explore'&&!h.down?'':'none';show('sSheet')}
 
 /* ===================== Sauvegarde ===================== */
 function saveGame(fi){localStorage.dd_save=etatJeu(fi);RE.efface()}
-function loadGame(){const s=JSON.parse(localStorage.dd_save);UID=Math.max(UID,s.uid||0);G.potions=s.potions;G.gold=s.gold||0;G.q=s.q||{};G.bag=s.bag;G.heroes=s.heroes.map(h=>({...h,xp:h.xp!==undefined?h.xp:(XPN[h.lvl]||0),equip:migrateEquip(h.equip||{}),kind:'hero',side:'H',hp:0,st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}));G.heroes.forEach(h=>h.hp=maxHp(h));G.leaderIdx=0;return s.floor}
+function loadGame(){const s=JSON.parse(localStorage.dd_save);UID=Math.max(UID,s.uid||0);G.potions=s.potions;G.gold=s.gold||0;G.q=s.q||{};G.bag=s.bag;G.heroes=s.heroes.map(h=>({...h,xp:h.xp!==undefined?h.xp:(XPN[h.lvl]||0),equip:migrateEquip(h.equip||{}),kind:'hero',side:'H',hp:0,st:[],cds:{},down:false,x:0,y:0,rx:0,ry:0,ph:Math.random()*6}));G.heroes.forEach(h=>{migreArbre(h);h.hp=maxHp(h)});G.leaderIdx=0;return s.floor}
 
 /* ===================== Entrées ===================== */
 function screenToTile(mx,my){return{x:Math.floor((mx/S+camX())/16),y:Math.floor((my/S+camY())/16)}}
@@ -3649,10 +3759,10 @@ addEventListener('keydown',e=>{
   else if(e.key==='Escape'){G.pending=null;refreshUI()}
   else if(e.key==='i'||e.key==='I')openInv();
   else if(G.turnHero&&(e.key==='a'||e.key==='A'))selectSkill({type:'basic',nom:'Attaque',range:basicRange(G.turnHero)});
-  else if(G.turnHero&&'123456'.includes(e.key)){const id=heroSk(G.turnHero)[+e.key-1];if(id)selectSkill(SK[id])}
+  else if(G.turnHero&&'123456789'.includes(e.key)){const id=heroSk(G.turnHero)[+e.key-1];if(id)selectSkill(skOf(G.turnHero,id))}
 });
 $('#bNew').onclick=()=>openCreate();$('#bNew2').onclick=()=>{G.map=null;setHud(false);openCreate()};
-$('#bSpellClose').onclick=hideScreens;$('#bTro').onclick=()=>openTrophees('sTitle');$('#bTro2').onclick=()=>openTrophees('sOver');$('#bTrClose').onclick=()=>show(trRetour);$('#helpSt').innerHTML=statHelpHtml();
+$('#bSpellClose').onclick=fermeSpells;$('#bTro').onclick=()=>openTrophees('sTitle');$('#bTro2').onclick=()=>openTrophees('sOver');$('#bTrClose').onclick=()=>show(trRetour);$('#helpSt').innerHTML=statHelpHtml();
 $('#bBack').onclick=()=>show('sTitle');
 $('#bGo').onclick=()=>{G.heroes=DRAFT.map((d,i)=>newHero(d,i));G.bag=[];G.potions=3;G.gold=0;G.q={};G.leaderIdx=0;saveGame(0);showIntro(0)};
 $('#bCont').onclick=()=>{if(RE.reprend())return;G.garde=null;const f=loadGame();showIntro(f)};
@@ -3743,7 +3853,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612271324';let majVue='';
+const VER='202612271346';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
