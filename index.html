@@ -167,7 +167,7 @@ h1.title{font-size:clamp(36px,7vw,72px);color:var(--gold);text-shadow:4px 4px 0 
 @media(prefers-reduced-motion:reduce){#trv .ray,#trv .ic,#trv .ond,#trv b.et{animation:none}#trv .ond,#trv b.et{display:none}}
 #trof{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);opacity:0;transition:transform .35s,opacity .35s;z-index:60;display:flex;gap:10px;align-items:center;padding:8px 16px;border-color:var(--gold);pointer-events:none;max-width:92vw}#trof.on{transform:translate(-50%,0);opacity:1}#trof span{font-size:30px}#trof small{display:block;color:#cbb98a}
 #trC{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}#trC .hint{grid-column:1/-1;margin:0}.tr{display:flex;gap:10px;align-items:center;background:#0004;border:1px solid var(--gold);border-radius:6px;padding:8px}.tr span{font-size:26px}.tr small{opacity:.85}.tr.non{border-color:#5555;opacity:.6}
-.gq{background:#0004;border:1px solid var(--gold);border-radius:6px;padding:10px;font-size:16px}.gmsg{color:#ffb0a0}.gastb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.gq{background:#0004;border:1px solid var(--gold);border-radius:6px;padding:10px;font-size:16px}.gmsg{color:#ffb0a0}.gastb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.pgb{flex-direction:column}.pgb .btn{text-align:left;padding:10px 14px}.pgb small{display:block;opacity:.85;margin-top:3px;font-weight:400;white-space:normal}
 @media (max-width:700px),(max-height:500px){.gast{gap:8px;font-size:14px}.gast img{width:84px}.gq{font-size:14px;padding:7px}.gastb{gap:6px}}
 .sptabs{display:flex;gap:6px;margin-bottom:8px}.sptabs button{flex:1 1 0;min-width:0;background:var(--pn2);border:2px solid var(--ln);border-radius:6px;color:var(--tx);font:inherit;font-size:12px;padding:4px 2px;cursor:pointer;overflow:hidden}
 .sptabs button.on{border-color:var(--gold)}.sptabs img{display:block;margin:0 auto;width:34px;height:37px}
@@ -408,7 +408,7 @@ table.kv td:first-child{color:var(--mut)}
     <li><b>Équiper au mieux :</b> le bouton ✨ du sac répartit tout seul les meilleurs objets entre les cinq héros. Un bouton « Annuler » remet tout comme avant.</li>
     <li><b>Vente rapide :</b> le bouton 🧹 du sac et du marchand coche tout seul les objets inutiles à l'équipe. Vérifiez la liste, puis vendez tout d'un coup.</li>
     <li><b>Rencontres (halo doré et flèche) :</b> guichet, gobelins en grève, coffre trop poli, levier, toilettes… Approchez-vous et touchez-les.</li>
-    <li><b>Pièges :</b> ils sont cachés dans le sol. Regardez bien les dalles : un fin contour les trahit. Un piège repéré s'entoure de rouge : contournez-le, ou touchez-le pour le <b>désarmer</b> et gagner de l'or. Voleur, rôdeur, artificier et pirate sont les plus doués. Un piège ne met jamais un héros à terre.</li>
+    <li><b>Pièges :</b> vos héros les voient quand ils approchent (cercle rouge) et les contournent tout seuls. Touchez un piège pour choisir : le <b>désarmer</b> (de l'or, mais ça peut rater) ou <b>lancer un caillou</b> pour le faire sauter sans danger. Voleur, rôdeur, artificier et pirate sont les plus doués. <b>En combat</b>, un piège devient une arme : quand il brille en jaune, un monstre est à côté, touchez-le ! Un piège ne met jamais un héros à terre.</li>
     <li><b>Fouiller :</b> le bouton 🔍 cherche les pièges et les passages secrets autour de vous, une fois par endroit. Dans l'arbre 🌳, les talents <b>Flair des pièges</b>, <b>Démineur</b> et <b>Sixième sens</b> aident beaucoup.</li>
     <li><b>Passages secrets :</b> un mur fissuré cache une petite salle avec un trésor ou une fontaine, et parfois un raccourci. Placez-vous à côté et touchez-le.</li>
     <li><b>Énigmes :</b> statue qui parle, autel aux symboles, coffre à code. On peut demander un indice, et une bonne réponse montre parfois un passage secret sur la carte.</li>
@@ -1018,7 +1018,7 @@ const V={gardien:[['Pierre','🪨'],['Marteau','🔨'],['Runes','💠']],chevnoi
 for(const c in N){const ids=Object.keys(N[c]);VOIES[c]=V[c].map((v,i)=>[...v,...ids.slice(i*3,i*3+3)]);CLASSES[c].sk=ids.filter((_,i)=>i%3===0);CLASSES[c].sk2=ids.filter((_,i)=>i%3===1);
   for(const id of ids){const[nom,ico,cd,fx,type,o]=N[c][id],s=SK[id]={nom,ico,cd,fx,type,...(o.dice&&!o.heal&&!o.stat?{stat:'atk'}:{}),...o};s.desc=decrit(s,CLASSES[c])}}}
 const TALENTS=[['🫀','Vigueur','+1 PV maximum par niveau.'],['🐢','Peau dure','+1 CA.'],['👁️','Œil vif','+1 pour toucher.'],['🦶','Pied léger','+1 case à chaque déplacement en combat et +2 à l\'initiative.'],
- ['🪤','Flair des pièges','Repère à coup sûr les pièges à 4 cases, et fouille beaucoup mieux (+5).'],['🔧','Démineur','+6 pour désarmer un piège, deux fois plus d\'or, et aucun dégât en cas d\'échec.'],['🔮','Sixième sens','Sent les murs fissurés à 5 cases et donne un indice gratuit à chaque énigme.']];
+ ['🪤','Flair des pièges','Repère les pièges de très loin (8 cases au lieu de 3), et fouille beaucoup mieux (+5).'],['🔧','Démineur','+6 pour désarmer un piège, deux fois plus d\'or, et aucun dégât en cas d\'échec.'],['🔮','Sixième sens','Sent les murs fissurés à 5 cases et donne un indice gratuit à chaque énigme.']];
 /* une case de l'arbre : a/b/c = voie ; 0/1/2 = compétence ; p = Puissance, r = Rapidité (l'une OU l'autre) ; m = maîtrise de la voie ; t0…t3 = talents */
 const NIVN={0:1,'0p':2,'0r':2,1:3,'1p':4,'1r':4,2:8,m:10};
 const ARB=(()=>{const N={};for(const v of'abc'){const n=(k,...req)=>N[v+k]={v,k,niv:NIVN[k],prix:k===2?2:1,req:req.map(x=>v+x)};n(0);n('0p',0);n('0r',0);n(1,0);n('1p',1);n('1r',1);n(2,1);n('m',2);for(const i of[0,1]){N[v+i+'p'].ou=v+i+'r';N[v+i+'r'].ou=v+i+'p'}}
@@ -1798,6 +1798,12 @@ function drawNuage(g,L){const{p,f,d,e,o,glow}=mkI(g);glow(10,10,10,'#b8a0ff',.3)
   for(const s of[-1,1]){o(10+s*2.2,10,1.1,1.25,'#fff');o(10+s*1.9,10.2,.5,.65,'#1a1122');d(`M${10+s*3.8} 8 L${10+s*.9} 9.2`,'#1a1122',.6);o(10+s*4.2,12,.8,.5,'#ff8ab0',.7)}d('M8 13.4 Q10 11.8 12 13.4','#1a1122',.5)}
 /* ---- humour : poule, guichet, grève, coffre poli, formulaire ---- */
 function txtI(g,t,x,y,s,c){g.save();g.fillStyle=c;g.font=`bold ${s*10}px Trebuchet MS`;g.textAlign='center';g.translate(x,y);g.scale(.1,.1);g.fillText(t,0,0);g.restore()}
+/* le guichet lui-même, devant Monsieur Tibia (dessins manga) */
+function comptoir(g){const R=(x,y,w,h,r,c,t=.45)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=c;g.fill();g.lineWidth=t;g.strokeStyle='#120c1a';g.stroke()};g.lineJoin='round';
+  R(1.1,1.2,1.5,13,.4,'#8a5a34');R(17.4,1.2,1.5,13,.4,'#8a5a34');R(.6,.5,18.8,3.6,.7,'#a8703a');R(2.6,1,14.8,2.6,.4,'#f4ecd0',.3);txtI(g,'GUICHET',10,3.1,2.3,'#7a1a26');
+  R(1.2,13.6,17.6,6,.5,'#7a4e28');for(const x of[2.4,7.5,12.6])R(x,14.9,4.9,3.8,.4,'#946234',.3);R(.5,12.2,19,2,.5,'#c08a4c');
+  g.beginPath();g.arc(4,12.1,1.5,Math.PI,0);g.closePath();g.fillStyle='#f0c04a';g.fill();g.lineWidth=.4;g.stroke();g.beginPath();g.arc(4,10.4,.35,0,7);g.fillStyle='#f0c04a';g.fill();g.stroke();
+  R(13.4,11.4,4.2,.8,.15,'#fff8e4',.3);R(13.7,10.6,4,.8,.15,'#f0e4c4',.3)}
 function drawPoule(g,L){const{p,f,l,d,e,o}=mkI(g);
   for(const x of[8.4,11.4]){l(`M${x} 15.6 L${x} 18.6`,'#f0a02a',.6);l(`M${x-1} 19.1 L${x} 18.5 L${x+1.3} 19.1`,'#f0a02a',.5)}
   p('M4.6 11 C2 10.4 1 7.6 2 5.6 C3 6.6 3.6 6.4 3.8 5 C5 5.8 6 7.6 6.8 9.6Z','#e0d2cc');
@@ -1986,7 +1992,7 @@ const MG=(()=>{const P=new Set('alchimiste anastasia angeNoir araMarais araignee
     w=Math.max(20,Math.round(w));const id=k+'@'+w+'~'+(h&&h.race||'');if(C[id])return C[id];const H=Math.ceil(w*1.1),c=mk(w,H),g=c.getContext('2d');
     const e=Math.min(w*haut(k,h)/20/m.height,w*.99/m.width),a=m.width*e,b=m.height*e;let q=m,cw=m.width,ch=m.height;
     while(cw>a*2){const n=mk(Math.ceil(cw/2),Math.ceil(ch/2)),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(q,0,0,n.width,n.height);q=n;cw=n.width;ch=n.height}
-    g.imageSmoothingQuality='high';g.drawImage(q,(w-a)/2,w*19.6/20-b,a,b);
+    g.imageSmoothingQuality='high';if(k==='guichet'){const z=.8;g.drawImage(q,(w-a*z)/2,w*17.2/20-b*z,a*z,b*z);g.save();g.scale(w/20,w/20);comptoir(g);g.restore()}else g.drawImage(q,(w-a)/2,w*19.6/20-b,a,b);
     const der=fn=>{const o=mk(w,H);fn(o.getContext('2d'));return o},f=der(g=>{g.translate(w,0);g.scale(-1,1);g.drawImage(c,0,0)}),blanc=s=>der(g=>{g.drawImage(s,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w,H)});
     let u,wc,wf;return C[id]={c,f,W:w,H,get w(){return wc||(wc=blanc(c))},get wf(){return wf||(wf=blanc(f))},get url(){return u||(u=c.toDataURL())}}}
   /* petits portraits : la tête seule. [centre x, centre y, côté], en part de la hauteur sauf x (part de la largeur) */
@@ -2552,9 +2558,24 @@ function freeTilesNear(e,r){const out=[];for(let dy=-r;dy<=r;dy++)for(let dx=-r;
 
 /* ===================== Boucle de rendu ===================== */
 const cv=$('#cv'),ctx=cv.getContext('2d');let S=3,VW=0,VH=0,TIME=0,lastT=performance.now(),DPR=1;
-const ZOOMS=[28,32,40,48,56,64,80,96];let ZOOM=+localStorage.getItem('dd_tile')||40;if(!ZOOMS.includes(ZOOM))ZOOM=40;
-function resize(){DPR=window.devicePixelRatio||1;cv.width=Math.round(innerWidth*DPR);cv.height=Math.round(innerHeight*DPR);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';S=ZOOM/DPR/16;VW=innerWidth/S;VH=innerHeight/S}
-function setZoom(dir){const i=ZOOMS.indexOf(ZOOM),ni=Math.max(0,Math.min(ZOOMS.length-1,i+dir));if(ni===i)return;const mx=G.cam.x+VW/2,my=G.cam.y+VH/2;ZOOM=ZOOMS[ni];localStorage.setItem('dd_tile',ZOOM);resize();G.cam.x=mx-VW/2;G.cam.y=my-VH/2}
+const ZOOMS=[28,32,40,48,56,64,80,96];let ZC=0,ZOOM=+localStorage.getItem('dd_tile')||40;if(!ZOOMS.includes(ZOOM))ZOOM=40;
+function resize(){DPR=window.devicePixelRatio||1;cv.width=Math.round(innerWidth*DPR);cv.height=Math.round(innerHeight*DPR);cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';S=(ZC||ZOOM)/DPR/16;VW=innerWidth/S;VH=innerHeight/S}
+/* En combat la vue s'approche toute seule : tous les combattants tiennent dans la partie libre de l'écran (hors fiches, boutons et barre du bas). ZC = taille d'une case pendant le combat, 0 sinon */
+const combattants=()=>G.heroes.filter(h=>!h.down).concat((G.allies||[]).filter(a=>!a.dead),G.monsters.filter(m=>m.awake&&!m.dead));
+let zL=null,zT=0;function zoneLibre(){const n=performance.now();if(!zL||n-zT>300){zL=mesureZone();zT=n}return zL}
+function mesureZone(){const b=q=>{const e=$(q),r=e&&e.getBoundingClientRect();return r&&r.width?r:null},W=innerWidth,H=innerHeight,p=b('#party'),t=b('#tools'),r=b('#bar'),haut=W<H;
+  const x0=haut?6:(p?p.right:0)+8,x1=t&&t.width<90?t.left-6:W-10,y0=haut?(p?Math.min(p.bottom,H*.34):60)+8:60,y1=H-(r?Math.min(H*.3,Math.max(r.height+12,haut?120:80)):80);return{x0,x1,y0,y1,w:Math.max(120,x1-x0),h:Math.max(120,y1-y0)}}
+function boiteCombat(){const E=combattants();if(!E.length)return null;const x=E.map(e=>e.x),y=E.map(e=>e.y),a=Math.min(...x),b=Math.max(...x),c=Math.min(...y),d=Math.max(...y);return{cx:(a+b+1)*8,cy:(c+d+1)*8,w:b-a+1,h:d-c+1}}
+function zoomIdeal(){const b=boiteCombat();if(!b)return 0;const z=zoneLibre(),c=Math.min(z.w/(b.w+.6),z.h/(b.h+1.4),innerWidth<innerHeight?56:76);return Math.max(ZOOM,Math.round(c*DPR/2)*2)}
+let zJeton=0;function zoomVers(n){const o=ZC||ZOOM;if(n===o)return;const j=++zJeton,k=n/o,pose=()=>{const mx=G.cam.x+VW/2,my=G.cam.y+VH/2;ZC=n===ZOOM&&G.mode!=='combat'?0:n;resize();G.cam.x=mx-VW/2;G.cam.y=my-VH/2};
+  /* l'image est agrandie en douceur, puis redessinée nette à la bonne taille */
+  if(k>1){cv.style.transition='transform .5s ease-in-out';cv.style.transform='scale('+k+')';setTimeout(()=>{cv.style.transition='none';cv.style.transform='none';if(j===zJeton)pose()},510)}
+  else{pose();cv.style.transition='none';cv.style.transform='scale('+1/k+')';void cv.offsetWidth;cv.style.transition='transform .5s ease-in-out';cv.style.transform='none'}}
+function zoomCombat(debut){if(debut)G.zMain=0;if(G.mode!=='combat'||G.zMain)return;const n=zoomIdeal(),o=ZC||ZOOM;if(n&&(debut?n>o:n<o*.88))zoomVers(n);else if(debut&&!ZC)ZC=o}
+/* centre de la vue en combat : le milieu de la mêlée, sans jamais perdre de vue celui qui joue */
+function centreCombat(f){const b=boiteCombat();if(!b||!ZC)return null;const z=zoneLibre(),dx=(z.x0+z.x1)/2-innerWidth/2,dy=(z.y0+z.y1)/2-innerHeight/2,mx=Math.max(0,z.w/S/2-16),my=Math.max(0,z.h/S/2-20),fx=f.rx*16+8,fy=f.ry*16+8;
+  return{x:Math.max(fx-mx,Math.min(fx+mx,b.cx))-dx/S,y:Math.max(fy-my,Math.min(fy+my,b.cy))-dy/S}}
+function setZoom(dir){if(ZC){G.zMain=1;const n=Math.max(24,Math.min(110*DPR,Math.round(ZC*(dir>0?1.2:1/1.2)/2)*2)),mx=G.cam.x+VW/2,my=G.cam.y+VH/2;zJeton++;ZC=n;resize();G.cam.x=mx-VW/2;G.cam.y=my-VH/2;return}const i=ZOOMS.indexOf(ZOOM),ni=Math.max(0,Math.min(ZOOMS.length-1,i+dir));if(ni===i)return;const mx=G.cam.x+VW/2,my=G.cam.y+VH/2;ZOOM=ZOOMS[ni];localStorage.setItem('dd_tile',ZOOM);resize();G.cam.x=mx-VW/2;G.cam.y=my-VH/2}
 cv.addEventListener('wheel',e=>{e.preventDefault();setZoom(e.deltaY<0?1:-1)},{passive:false});
 const FOG=mk(1,1);
 addEventListener('resize',resize);resize();G.camOff={x:0,y:0};G.camF=null;
@@ -2571,7 +2592,8 @@ function draw(dt){
   G.camHot=Math.max(0,(G.camHot||0)-dt);const ck=Math.min(1,dt*(G.camHot>0?11:6));
   /* première rencontre avec Kevin : la vue glisse vers lui 2,5 s (il pouvait être caché derrière les fiches des héros) */
   const kv=G.kevVue&&G.kevVue.map===G.map&&TIME<G.kevVue.fin&&G.mode==='explore'&&!TOUCH.moved?G.kevVue.c:null;
-  if(f){const tx=(kv||f).rx*16+8-VW/2+(kv?0:G.camOff.x),ty=(kv||f).ry*16+8-VH/2+(kv?0:G.camOff.y);G.cam.x+=(tx-G.cam.x)*ck;G.cam.y+=(ty-G.cam.y)*ck}
+  if(ZC&&G.mode!=='combat'){zoomVers(ZOOM);ZC=0;resize()}
+  if(f){const co=G.mode==='combat'&&centreCombat(f),tx=(co?co.x:(kv||f).rx*16+8)-VW/2+(kv?0:G.camOff.x),ty=(co?co.y:(kv||f).ry*16+8)-VH/2+(kv?0:G.camOff.y);G.cam.x+=(tx-G.cam.x)*ck;G.cam.y+=(ty-G.cam.y)*ck}
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
   const cx=camX(),cy=camY();const SD=S*DPR;let shx=0,shy=0;if(G.shake>0){shx=(Math.random()-.5)*G.shake*SD;shy=(Math.random()-.5)*G.shake*SD;G.shake=Math.max(0,G.shake-dt*14)}ctx.setTransform(SD,0,0,SD,-Math.round(G.cam.x*SD+shx),-Math.round(G.cam.y*SD+shy));ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   ctx.drawImage(G.mapCanvas,0,0,M.W*16,M.H*16);
@@ -3195,14 +3217,15 @@ async function onTile(t){
   if(c&&c.gaston){toast('« Hic ! Finissez votre bagarre, je garde le tonneau ! »');return}
   if(c&&c.pnj){toast(PNJ[c.pnj].stop);return}
   if(c&&!c.open){if(h.acted){toast('Action déjà utilisée ce tour');return}if(cheb(h,c)<=1){h.acted=true;await openChest(c);afterAction(h)}else toast('Approchez-vous du coffre');return}
+  if(await AV.clicCombat(h,t))return;
   if(reachable(t.x,t.y))await heroMove(h,cheminPropre(h,t,pathTo(G.reachRes,t.x,t.y)));
   else if(!h.rolled&&walkable(t.x,t.y))toast('Lancez d\'abord votre dé de déplacement 🎲 (Espace)',1800);
 }
 async function heroMove(h,path){
-  G.busy=true;G.hoverPath=null;
-  for(const st of path){if(G.moves<=0)break;face(h,st);h.x=st.x;h.y=st.y;G.moves--;sfx.step(h);updateFOV();const vus=AV.pas(h);if(G.map.crottes)await marcheCrotte(h);
+  G.busy=true;G.hoverPath=null;AV.pas(h);path=path.slice();
+  for(let ip=0;ip<path.length;ip++){if(G.moves<=0)break;let st=path[ip];const pg=crotteEn(st.x,st.y);if(AV.est(pg)&&!pg.cache){const n=cheminPropre(h,path[path.length-1],path.slice(ip));if(!n.length||n.some(q=>{const c=crotteEn(q.x,q.y);return AV.est(c)&&!c.cache})){toast('🪤 Un piège barre le passage : '+h.nom+' s\'arrête à temps.');break}path.splice(ip,path.length,...n);st=path[ip]}face(h,st);h.x=st.x;h.y=st.y;G.moves--;sfx.step(h);updateFOV();AV.pas(h);if(G.map.crottes)await marcheCrotte(h);
     const nw=wakeCheck();if(nw.length){for(const m of nw){m.init=1+rand(20)+(m.def.init||0);G.pendingJoin.push(m)}banner('Renforts !',nw.length+' ennemi(s) rejoignent le combat')}
-    await sleep(110);const sv=path[path.indexOf(st)+1];if(sv&&vus.some(c=>c.x===sv.x&&c.y===sv.y)){toast('🪤 Piège repéré juste devant : '+h.nom+' s\'arrête à temps.');break}}
+    await sleep(110)}
   G.busy=false;afterAction(h);
 }
 function afterAction(h){
@@ -4381,16 +4404,16 @@ function followStep(L){const M=G.map,W=M.W;const free=(x,y)=>{const o=occupantAt
       for(const[dx,dy]of DIRS){const nx=f.x+dx,ny=f.y+dy;if(!walkable(nx,ny)||occupantAt(nx,ny))continue;if(dx&&dy&&(!walkable(f.x+dx,f.y)||!walkable(f.x,f.y+dy)))continue;const d=field[ny*W+nx];if(d>=0&&d<bd){bd=d;best={x:nx,y:ny}}}
       if(!best)break;face(f,best);f.x=best.x;f.y=best.y}}}
 async function partyMove(path,toStairs=false){
-  G.busy=true;G.hoverPath=null;const L=leader();
-  for(const st of path){
-    if(G.moves<=0)break;const pg=crotteEn(st.x,st.y);if(AV.est(pg)&&!pg.cache){toast('🪤 <b>Un piège barre le passage.</b> Touchez-le pour le désarmer.',3000);break}face(L,st);L.x=st.x;L.y=st.y;G.moves--;
+  G.busy=true;G.hoverPath=null;const L=leader();let bloc=null;AV.pas(L);path=path.slice();
+  for(let ip=0;ip<path.length;ip++){let st=path[ip];
+    if(G.moves<=0)break;const pg=crotteEn(st.x,st.y);if(AV.est(pg)&&!pg.cache){const n=cheminPropre(L,path[path.length-1],path.slice(ip));if(!n.length||n.some(q=>{const c=crotteEn(q.x,q.y);return AV.est(c)&&!c.cache})){bloc=pg;break}path.splice(ip,path.length,...n);st=path[ip]}face(L,st);L.x=st.x;L.y=st.y;G.moves--;
     followStep(L);
     for(const h of G.heroes){const o=G.heroes.find(x=>x!==h&&x.x===h.x&&x.y===h.y);if(o&&h!==L){const t=freeTilesNear(h,1).find(t=>t.d>0);if(t){h.x=t.x;h.y=t.y}}}
     sfx.step(L);updateFOV();AV.pas(L);await sleep(95);if(G.map.crottes)await marcheCrotte(L);
     if(toStairs&&st===path[path.length-1]&&G.stairs&&L.x===G.stairs.x&&L.y===G.stairs.y){G.busy=false;G.moves=0;G.reachRes=null;descend();return}
     const nw=wakeCheck();if(nw.length){G.busy=false;G.moves=0;G.reachRes=null;startCombat();return}
   }
-  G.busy=false;computeReach();refreshUI();saluePnj();kevinVit('explore');bavard('explore',null,.35,20000);
+  G.busy=false;computeReach();refreshUI();saluePnj();if(bloc){AV.ecran(bloc);return}kevinVit('explore');bavard('explore',null,.35,20000);
 }
 /* Le combat s'engage : tout le groupe entre dans la salle des monstres, les plus solides devant */
 async function entrerSalle(){
@@ -4408,7 +4431,7 @@ async function entrerSalle(){
   updateFOV();wakeCheck()}
 async function startCombat(){
   G.mode='combat';G.moves=0;G.pending=null;G.round=1;G.pendingJoin=[];G.reachRes=null;G.busy=true;G.order=[];G.heroes.forEach(h=>h.ach=0);
-  luneDebut();await entrerSalle();G.busy=false;if(G.over)return;
+  luneDebut();await entrerSalle();G.busy=false;if(G.over)return;zoomCombat(true);AV.eveil();
   const ents=[...G.heroes.filter(h=>!h.down),...G.allies.filter(a=>!a.dead),...G.monsters.filter(m=>m.awake&&!m.dead)];
   for(const e of ents)e.init=1+rand(20)+(e.kind==='hero'?mod(statOf(e,'DEX'))+(a_(e,'t3')?2:0)+aDon(e,'init'):(e.def.init||0));
   G.order=ents.sort((a,b)=>b.init-a.init);
@@ -4436,7 +4459,7 @@ async function combatLoop(){
       if(G.over)return;
       if(checkEnd())return;
     }
-    G.round++;luneTour();G.order=G.order.filter(e=>!e.dead);
+    G.round++;zoomCombat();luneTour();G.order=G.order.filter(e=>!e.dead);
     for(const m of G.pendingJoin)if(!G.order.includes(m)&&!m.dead)G.order.push(m);G.pendingJoin=[];
     refreshUI();
   }
@@ -4922,12 +4945,15 @@ const AV=(()=>{
 
   /* ---------- repérer : à chaque pas, puis avec le bouton Fouiller ---------- */
   function montre(c,h){c.cache=false;float({x:c.x,y:c.y},'Piège !','#ff7a5a',true);log(`🪤 <b>${h?h.nom:'L\'équipe'}</b> repère un piège : ${NPI[c.pi].n.toLowerCase()}.`,'sys');
-    if(!G.q.piVu){G.q.piVu=1;toast('🪤 <b>Un piège !</b> Contournez-le, ou touchez-le pour le désarmer et gagner un peu d\'or.',4200)}}
+    if(!G.q.piVu){G.q.piVu=1;toast('🪤 <b>Un piège !</b> Vos héros l\'évitent tout seuls. Touchez-le pour le désarmer (de l\'or !) ou le faire sauter de loin.',5200)}}
   function montreMur(d,h){d.vu=true;float(d.p[0],'?!','#7af0ff',true);log(`🧱 <b>${h?h.nom:'L\'équipe'}</b> remarque un mur bizarre, tout fissuré…`,'sys');toast('🧱 <b>Un mur fissuré !</b> Touchez-le pour l\'ouvrir.',3200)}
-  function pas(L){const M=G.map,n=[],fl=qui('t4'),si=qui('t6'),bon=.35+(debout().some(h=>FUR.includes(h.cls))?.15:0);
-    for(const c of M.crottes||[])if(est(c)&&c.cache){const d=cheb(c,L);if(!d)continue;if(fl&&d<=4&&los(L.x,L.y,c.x,c.y)){montre(c,fl);n.push(c)}else if(d===1&&!c.ess){c.ess=1;if(Math.random()<bon){montre(c,L);n.push(c)}}}
+  /* un piège se voit toujours avant qu'on marche dessus : à 3 cases, ou à 8 avec Flair des pièges */
+  function pas(L){const M=G.map,n=[],fl=qui('t4'),si=qui('t6');
+    for(const c of M.crottes||[])if(est(c)&&c.cache){const d=cheb(c,L);if(d<=1||d<=(fl?8:3)&&los(L.x,L.y,c.x,c.y)){montre(c,d>3?fl:L);n.push(c)}}
     if(si)for(const s of secrets())for(const d of s.d)if(!d.vu&&!d.open&&cheb(d.o,L)<=5&&isVisTile(d.o.x,d.o.y))montreMur(d,si);
     return n}
+  /* début du combat : tous les pièges de la salle sont montrés, ils peuvent servir d'armes */
+  function eveil(){let n=0;for(const c of G.map.crottes||[])if(est(c)&&isVisTile(c.x,c.y)){if(c.cache)montre(c,leader());n++}if(n&&!G.q.piCb){G.q.piCb=1;setTimeout(()=>toast('🪤 <b>Un piège dans la salle !</b> Quand un monstre est juste à côté, touchez le piège : il saute sur le monstre.',5200),1500)}}
   const peutFouiller=()=>{const L=leader();return!!L&&!(G.map.fouilles||[]).some(f=>cheb(f,L)<4)};
   async function fouille(){const L=leader(),M=G.map;if(!L||G.busy||G.mode!=='explore')return;if(!peutFouiller()){toast('🔍 Déjà fouillé ici. Allez un peu plus loin.');return}
     G.busy=true;(M.fouilles=M.fouilles||[]).push({x:L.x,y:L.y});const{h,b}=meilleur(bFou),ok=await jet(h,b,10+Math.min(5,Math.floor(G.floor/2)),'fouille');if(G.map!==M){return}
@@ -4941,8 +4967,31 @@ const AV=(()=>{
   async function declenche(h,c,doux){const T=NPI[c.pi],M=G.map;M.crottes=M.crottes.filter(x=>x!==c);G.moves=0;sfx.cri({key:'balleReb'});burst(c,T.c,24,60);G.shake=4;
     G.q.piN=(G.q.piN||0)+1;if(G.q.piN>=5)honte('testeur');const V=T.zone?debout().filter(x=>x===h||cheb(x,c)<=T.zone):[h];let tot=0;for(const x of V)tot+=touche(x,doux?0:T.pv,doux?{}:T);
     say(h,rnd(T.m));log(`🪤 <b>${h.nom}</b> déclenche ${T.l} : ${tot?tot+' dégâts'+(V.length>1?' au total':'')+', ':''}fin du déplacement.`,'hit');refreshUI();await sleep(450)}
-  async function desarme(c){const T=NPI[c.pi],M=G.map,{h,b}=meilleur(bDem),pro=a_(h,'t5');G.busy=true;const ok=await jet(h,b,11+Math.min(6,Math.floor(G.floor/2)),'désarmer');if(G.map!==M)return;
-    if(ok){M.crottes=M.crottes.filter(x=>x!==c);const or=(8+4*etq())*(pro?2:1);G.gold+=or;G.q.dem=(G.q.dem||0)+1;sfx.chest();burst(c,'#ffe27a',14,45);float({x:c.x,y:c.y},'+'+or+' or','#ffd84a',true);log(`🔧 <b>${h.nom}</b> désarme le piège et récupère les pièces (${or} or).`,'loot');if(G.q.dem>=5)honte('demineur')}
+  const dcDem=()=>11+Math.min(6,Math.floor(G.floor/2)),chance=b=>Math.max(5,Math.min(95,(21+b-dcDem())*5)),orDem=h=>(8+4*etq())*(a_(h,'t5')?2:1);
+  const EFF={dard:'pique un héros',pics:'pique très fort un héros',gaz:'touche tout le groupe',filet:'arrête le groupe, sans blesser',rune:'brûle les héros proches'};
+  const image=k=>{const c=mk(200,200),g=c.getContext('2d');g.scale(12.5,12.5);g.translate(0,-1.4);DP[k](mkI(g));return c.toDataURL()};
+  async function approche(c){const L=leader(),pres=()=>debout().some(h=>cheb(h,c)<=1);if(pres())return true;const p=G.moves>0&&pathAdjacent(L,c,G.moves);if(!p||!p.length){toast(G.moves>0?'Trop loin. Approchez-vous.':'🎲 Lancez le dé pour vous approcher du piège');return false}await partyMove(cheminPropre(L,p[p.length-1],p));return G.mode==='explore'&&pres()}
+  /* le choix, en clair : désarmer, faire sauter de loin, ou laisser */
+  function ecran(c){const T=NPI[c.pi],{h,b}=meilleur(bDem),p=chance(b),pro=a_(h,'t5'),L=leader(),loin=cheb(L,c)>6||!los(L.x,L.y,c.x,c.y);
+    $('#pnjC').innerHTML=`<h2>🪤 Un piège : ${T.n.toLowerCase()}</h2><div class="gast fixe"><img alt="" src="${image(c.pi)}"><div><p>Si on marche dessus, il <b>${EFF[c.pi]}</b> et le groupe s'arrête.</p><p>Que faites-vous ?</p></div></div><div class="gastb pgb">
+      <button class="btn gold" data-g="0">🔧 <b>Le désarmer</b><small>${h.nom} : ${p} % de chances · +${orDem(h)} or${pro?' · sans danger':' · raté : il se déclenche'}</small></button>
+      <button class="btn" data-g="1">🪨 <b>Lancer un caillou</b><small>Il saute de loin : aucun danger, mais pas d'or</small></button>
+      <button class="btn" data-g="2">↩️ <b>Le laisser là</b><small>Vos héros le contournent si la place le permet</small></button></div>`;
+    const F=[async()=>{if(await approche(c)&&G.map.crottes.includes(c))await desarme(c)},async()=>{if(loin&&!await approche(c))return;if(G.map.crottes.includes(c))await caillou(c)},()=>{}];
+    document.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>{hideScreens();refreshUI();F[+e.dataset.g]()});show('sPnj')}
+  async function caillou(c){const T=NPI[c.pi],M=G.map,h=leader();G.busy=true;face(h,c);await projectile(h,c,'#b8b0a8','rock',1);if(G.map!==M)return;M.crottes=M.crottes.filter(x=>x!==c);sfx.cri({key:'balleReb'});burst(c,T.c,26,60);G.shake=4;float({x:c.x,y:c.y},'Clac !','#ffe27a',true);
+    log(`🪨 <b>${h.nom}</b> lance un caillou : le piège saute dans le vide.`,'sys');if(Math.random()<.5)say(h,rnd(['Et un piège de moins !','Le caillou a été très courageux.','Je visais à côté, mais ça marche aussi.']));await sleep(350);G.busy=false;computeReach();refreshUI()}
+  /* en combat : un piège touché du doigt saute sur les monstres voisins (c'est l'action du tour) */
+  const proies=c=>G.monsters.filter(m=>m.awake&&!m.dead&&cheb(m,c)<=1);
+  async function clicCombat(h,t){const c=crotteEn(t.x,t.y);if(!est(c)||c.cache||occupantAt(t.x,t.y))return false;const V=proies(c),T=NPI[c.pi];
+    if(!V.length){toast('🪤 Attirez un monstre juste à côté du piège, puis touchez-le pour le faire sauter.',3200);return true}
+    if(h.acted){toast('Action déjà utilisée ce tour');return true}if(cheb(h,c)>7||!los(h.x,h.y,c.x,c.y)){toast('Trop loin du piège : approchez-vous.');return true}
+    const M=G.map;h.acted=true;G.busy=true;face(h,c);await projectile(h,c,'#b8b0a8','rock',1);M.crottes=M.crottes.filter(x=>x!==c);sfx.cri({key:'balleReb'});burst(c,T.c,30,70);G.shake=6;
+    log(`🪤 <b>${h.nom}</b> fait sauter le piège sur ${V.length>1?V.length+' monstres':V[0].nom} !`,'hit');
+    for(const m of V){if(m.dead)continue;if(T.st&&!m.boss)addSt(m,T.st[0],T.st[1]);await dealDamage(h,m,Math.max(1,Math.round(m.hpMax*(m.boss?.04:.25))),false)}
+    G.busy=false;afterAction(h);return true}
+  async function desarme(c){const T=NPI[c.pi],M=G.map,{h,b}=meilleur(bDem),pro=a_(h,'t5');G.busy=true;const ok=await jet(h,b,dcDem(),'désarmer');if(G.map!==M)return;
+    if(ok){M.crottes=M.crottes.filter(x=>x!==c);const or=orDem(h);G.gold+=or;G.q.dem=(G.q.dem||0)+1;sfx.chest();burst(c,'#ffe27a',14,45);float({x:c.x,y:c.y},'+'+or+' or','#ffd84a',true);log(`🔧 <b>${h.nom}</b> désarme le piège et récupère les pièces (${or} or).`,'loot');if(G.q.dem>=5)honte('demineur')}
     else{log(`🔧 <b>${h.nom}</b> rate le désamorçage.`,'sys');const v=debout().includes(h)?h:leader();await declenche(v,c,pro)}
     G.busy=false;computeReach();refreshUI()}
 
@@ -4960,7 +5009,7 @@ const AV=(()=>{
     await sleep(350);G.busy=false;computeReach();refreshUI();RE.sauve()}
   const porteEn=t=>{for(const s of secrets())for(const d of s.d)if(!d.open){const p=d.p.find(p=>p.x===t.x&&p.y===t.y&&G.map.seen[cle(p)]);if(p)return{s,d,p}}return null};
   /* un appui sur un piège repéré ou sur un mur fissuré ; renvoie true si l'appui a servi */
-  async function clic(t){const L=leader(),c=crotteEn(t.x,t.y),m=est(c)&&!c.cache?null:porteEn(t);if(!m&&!(est(c)&&!c.cache))return false;const cible=m?m.p:c,pres=()=>debout().some(h=>cheb(h,cible)<=1);
+  async function clic(t){const L=leader(),c=crotteEn(t.x,t.y),pg=est(c)&&!c.cache;if(pg){ecran(c);return true}const m=porteEn(t);if(!m)return false;const cible=m?m.p:c,pres=()=>debout().some(h=>cheb(h,cible)<=1);
     if(!pres()){const p=G.moves>0&&pathAdjacent(L,cible,G.moves);if(!p||!p.length){toast(G.moves>0?'Trop loin. Approchez-vous.':'🎲 Lancez le dé pour vous approcher '+(m?'du mur fissuré':'du piège'));return true}await partyMove(cheminPropre(L,p[p.length-1],p));if(G.mode!=='explore'||!pres()||m&&m.d.open)return true}
     if(m)await ouvre(m.s,m.d);else if(G.map.crottes.includes(c))await desarme(c);return true}
 
@@ -4971,13 +5020,13 @@ const AV=(()=>{
    filet(I){I.d('M2.6 9 L13.4 9 M2.6 11 L13.4 11 M2.6 13 L13.4 13 M2.6 15 L13.4 15 M3.4 8.2 L3.4 15.6 M5.7 8.2 L5.7 15.6 M8 8.2 L8 15.6 M10.3 8.2 L10.3 15.6 M12.6 8.2 L12.6 15.6','#e0c08a',.55);for(const[x,y]of[[2.8,8.4],[13.2,8.4],[2.8,15.4],[13.2,15.4]])I.e(x,y,.8,.7,'#8a8a94')},
    rune(I){I.glow(8,11.6,7,'#ff6a1a',.6);I.d(I.el(8,11.6,5.4,3.4),'#ff8a3a',.6);I.d('M8 8.8 L5 13.2 L11 13.2Z M8 10 L8 14.2','#ffd070',.5)}};
   function dessine(c){const X=c.x*16,Y=c.y*16;if(c.cache){drawProp('pg_indice',X,Y,g=>{const I=mkI(g);I.d('M3 9.6 L12.8 9.2 L13.2 14.4 L3.4 14.8Z','#000000',.35,.42);I.d('M3.3 10 L12.6 9.6','#ffffff',.25,.22)});return}
-    if(G.mode!=='combat'){const a=.45+.3*Math.sin(TIME*4+c.ph);ctx.strokeStyle=`rgba(255,80,60,${a})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(X+8,Y+11.4,7.4,5,0,0,7);ctx.stroke()}
+    {const co=G.mode==='combat',or=co&&proies(c).length,a=co&&!or?.35:.55+.35*Math.sin(TIME*(or?7:4)+c.ph);ctx.strokeStyle=or?`rgba(255,220,80,${a})`:`rgba(255,80,60,${a})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(X+8,Y+11.4,7.4,5,0,0,7);ctx.stroke()}
     drawProp('pg_'+c.pi,X,Y,g=>DP[c.pi](mkI(g)))}
   function fissures(list){for(const s of secrets())for(const d of s.d)if(!d.open)for(const p of d.p)if(G.map.seen[cle(p)]&&(p===d.p[0]||s.fait))list.push({y:p.y-.6,f:()=>fissure(p,d)})}
   function fissure(p,d){const X=p.x*16,Y=p.y*16,W=G.map.W,f=G.map.t[(p.y+1)*W+p.x]===1;if(d.vu&&G.mode!=='combat'){const r=13+Math.sin(TIME*4)*2,g=ctx.createRadialGradient(X+8,Y+9,1,X+8,Y+9,r);g.addColorStop(0,'rgba(120,240,255,.55)');g.addColorStop(1,'rgba(120,240,255,0)');ctx.fillStyle=g;ctx.fillRect(X-8,Y-7,32,32)}
     drawProp('fiss'+(f?1:0)+(d.vu?1:0),X,Y,g=>{const{d:t}=mkI(g),a=d.vu?1:.8,y=f?0:-1.6,s=`M8.4 ${4.6+y} L7 ${7+y} L9 ${9.2+y} L7.2 ${11.6+y} L8.6 ${15.2+y} M7 ${7+y} L4.4 ${8.4+y} L3.6 ${10.6+y} M9 ${9.2+y} L11.8 ${8.2+y} M7.2 ${11.6+y} L4.8 ${13.8+y} M9 ${9.2+y} L11.2 ${12.4+y} L12.6 ${12.8+y}`;t(s,'#0c0814',.75,a);t(s,d.vu?'#a8f6ff':'#d8c8b0',.24,d.vu?.95:.35)})}
   function carte(g,T){for(const c of G.map.crottes||[])if(est(c)&&!c.cache){g.fillStyle='#ff9a3a';g.fillRect(c.x*T+1,c.y*T+1,T-2,T-2)}for(const s of secrets())for(const d of s.d)if(d.vu&&!d.open){const p=d.p[0];g.fillStyle='#5af0ff';g.fillRect(p.x*T,p.y*T,T,T)}}
-  function bulle(t){const c=crotteEn(t.x,t.y);if(est(c)&&!c.cache)return`<b>Piège : ${NPI[c.pi].n}</b><br>Contournez-le, ou touchez-le pour le désarmer.`;const m=porteEn(t);return m&&m.d.vu?'<b>Mur fissuré</b><br>Touchez-le pour l\'ouvrir.':''}
+  function bulle(t){const c=crotteEn(t.x,t.y);if(est(c)&&!c.cache)return`<b>Piège : ${NPI[c.pi].n}</b><br>${G.mode==='combat'?'Un monstre à côté ? Touchez le piège : il saute dessus.':'Touchez-le pour choisir quoi en faire.'}`;const m=porteEn(t);return m&&m.d.vu?'<b>Mur fissuré</b><br>Touchez-le pour l\'ouvrir.':''}
 
   /* ---------- énigmes ---------- */
   const DEV=[
@@ -5064,7 +5113,7 @@ const AV=(()=>{
   function valide(M){const n=v=>Number.isInteger(v),ici=p=>p&&n(p.x)&&n(p.y)&&p.x>=0&&p.y>=0&&p.x<M.W&&p.y<M.H;const S=Array.isArray(M.secrets)?M.secrets:[];
     M.secrets=S.filter(s=>s&&s.r&&n(s.r.w)&&n(s.r.h)&&s.r.w>0&&s.r.h>0&&s.r.x>0&&s.r.y>0&&ici(s.r)&&s.r.x+s.r.w<M.W&&s.r.y+s.r.h<M.H&&Array.isArray(s.d)&&s.d.length<4&&s.d.every(d=>d&&ici(d.o)&&Array.isArray(d.p)&&d.p.length&&d.p.length<4&&d.p.every(p=>ici(p)&&p.x>0&&p.y>0&&p.x<M.W-1&&p.y<M.H-1)));
     M.fouilles=(Array.isArray(M.fouilles)?M.fouilles:[]).filter(ici)}
-  return{place,pas,est,NPI,declenche,desarme,fouille,peutFouiller,clic,dessine,fissures,carte,bulle,valide,ouvre,autel,DEV,secrets,FUR}})();
+  return{place,pas,est,NPI,eveil,ecran,clicCombat,declenche,desarme,fouille,peutFouiller,clic,dessine,fissures,carte,bulle,valide,ouvre,autel,DEV,secrets,FUR}})();
 const RE=(()=>{const CL='dd_etage';let der='';
   const plat=g=>{const{motifs,t,blk,seen,vis,light,anim,start,rooms,...M}=g.map;return{m:{...M,rooms:rooms.map(({chest,...r})=>r),t:Array.from(t).join(''),vu:Array.from(seen).join(''),b:blk.map((v,i)=>v?i+':'+v:0).filter(Boolean).join(','),dep:rooms.indexOf(start)},
     mo:g.monsters.filter(m=>!m.dead).map(({def,...m})=>({...m,st:[],rx:m.x,ry:m.y,ph:+(m.ph||0).toFixed(2)})),co:g.chests,es:g.stairs||null,bm:!!g.bossDead}};
@@ -5133,7 +5182,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612282112';let majVue='';
+const VER='202612282145';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
