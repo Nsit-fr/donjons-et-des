@@ -210,6 +210,7 @@ table.kv td:first-child{color:var(--mut)}
 .mons div{text-align:center;font-size:11px;color:var(--mut);width:84px}
 .mons img{width:60px;height:66px;image-rendering:auto;display:block;margin:auto}
 .mons .bs img{width:84px;height:92px}
+.sheet img.big.mg{width:150px;height:235px;object-fit:contain}.mons .bs img.mg{width:130px;height:180px;object-fit:contain}img.lkG.mg{width:auto;height:min(46vh,340px);object-fit:contain}
 .mons .bs{color:#ff8a7a;font-weight:bold}
 .help li{margin:4px 0 4px 18px}
 @media (max-width:900px){#log{display:none}.crb{grid-template-columns:1fr}.invh{grid-template-columns:repeat(2,1fr)}.sheet{grid-template-columns:1fr}#party{width:170px}}
@@ -1973,14 +1974,39 @@ function visageI(I,L){raceI(I,L);const{d,o,p,f,el}=I,v=L.visage;if(!v)return;
   if(v==='lunettes'){d(el(-1.15,.45,1.05,1.05),'#2a1a26',.34);d(el(1.45,.45,1.05,1.05),'#2a1a26',.34);d('M-.1 .4 Q.15 .15 .4 .4 M-2.2 .3 L-3.1 0 M2.5 .3 L3.2 0','#2a1a26',.3);o(-1.4,.1,.4,.25,'#ffffff',.45);o(1.2,.1,.4,.25,'#ffffff',.45)}
   if(v==='cicatrice')d('M1.9 -1.5 L1.3 -.7 M1.2 1.5 L.9 2.1 M1 1.6 L1.5 1.9','#a8483a',.34);
   if(v==='bandeau'){d('M-3.2 -1.4 L3.3 -.2','#1a1420',.4);p('M.5 -.6 L2.4 -.35 Q2.5 1.4 1.4 1.5 Q.4 1.3 .5 -.6Z','#2a2230')}}
+/* ===================== Dessins manga (dossier img/) =====================
+   Tant qu'une image n'est pas chargée (ou sans réseau), le jeu garde l'ancien dessin ; elle prend sa place dès qu'elle arrive. */
+const MG=(()=>{const P=new Set('alchimiste anastasia angeNoir araMarais araignee artificier aspirateur azhariel balleReb barbare barde batSang bebeAra chaman chaton chatonG chauveClocher chauvesouris chevDechu chevalier chevnoir chienEnfer clerc coffrePoli colosse comtesse corbeau cultiste demon desiree desireeRage diablotin dompteur druide ecureuil elemFoudre elemGivre encrier epouvantail espritSable facteur feeN formb12 gardeOrage gardeR gardeSable gardien gargR gargouille gaston gobArcher gobelin golem goule greviste grokk guichet guimauve harpie hydre ignir illusionniste irene ireneD juliette karyl karylGarou kevin kevinG lezChaman lezard licorne lilly limon loup loupOrage louveteau lulu mamie marchand miroirC moine momie mousquetaire necromancien nounours nuageGrognon oeil oeilDivin ombre paladin papa papillon pelotL pelote pharaon pirate plumeau poilsB poule pretreSang rat robotAspi rodeur salamandre samourai scarabee seigneurOs soldatBois sorcier sourisMec sourisR squelArcher squelette tante tatoueur tharok troll vampire velnarok veuve villageois villageoisP voleur voleurG voleurP wyrm zombie'.split(' ')),GR=new Set('alchimiste anastasia artificier azhariel barbare barde chaman chevalier chevnoir clerc comtesse desireeRage desiree dompteur druide gardien grokk hydre ignir illusionniste ireneD irene juliette karylGarou karyl kevinG lilly lulu moine necromancien paladin pharaon pirate rodeur samourai seigneurOs sorcier tharok velnarok voleur wyrm'.split(' ')),AL={skelAllie:'squelette',lillyDos:'lilly'},IM={},ET={},C={},VX=new Map();
+  let on=localStorage.dd_style!=='ancien';const url=f=>(location.protocol==='file:'?JEU_URL:'')+'img/'+f+'.webp?v=901ee875',HE=['paladin','barbare','chevalier','druide','clerc','barde','voleur','sorcier','necromancien','rodeur','moine','gardien','chevnoir','chaman','alchimiste','samourai','artificier','dompteur','pirate','illusionniste'];
+  const RT={nain:.88,halfelin:.86,gnome:.84,fee:.86,orque:1.07,drakeide:1.07};
+  function charge(k){if(IM[k]||ET[k]>2)return Promise.resolve();if(ET[k+'p'])return ET[k+'p'];return ET[k+'p']=new Promise(r=>{const m=new Image;m.crossOrigin='anonymous';m.onload=()=>{IM[k]=m;delete ET[k+'p'];remplace(k);r()};m.onerror=()=>{ET[k]=(ET[k]||0)+1;setTimeout(()=>{delete ET[k+'p']},4000);r()};m.src=url(k)})}
+  function remplace(k){if(!on)return;for(const i of document.images){const v=VX.get(i.src);if(v&&v.k===k)i.src=i.closest('.hc,#initStrip')?tete(k,v.h):spr(k,v.w,v.h).url}for(const[u,v]of VX)if(v.k===k)VX.delete(u)}
+  function haut(k,h){const L=LOOKS[k]||{},m=MON[k];return Math.min(19.6,(m&&m.boss?19.6:L.size==='big'?19.4:L.size==='small'||L.mini?14.8:17.4)*(h&&h.race&&RT[h.race]||1))}
+  function spr(k,w,h){if(!on)return null;k=AL[k]||k;if(!P.has(k))return null;const m=IM[k];if(!m){charge(k);return null}
+    w=Math.max(20,Math.round(w));const id=k+'@'+w+'~'+(h&&h.race||'');if(C[id])return C[id];const H=Math.ceil(w*1.1),c=mk(w,H),g=c.getContext('2d');
+    const e=Math.min(w*haut(k,h)/20/m.height,w*.99/m.width),a=m.width*e,b=m.height*e;let q=m,cw=m.width,ch=m.height;
+    while(cw>a*2){const n=mk(Math.ceil(cw/2),Math.ceil(ch/2)),x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(q,0,0,n.width,n.height);q=n;cw=n.width;ch=n.height}
+    g.imageSmoothingQuality='high';g.drawImage(q,(w-a)/2,w*19.6/20-b,a,b);
+    const der=fn=>{const o=mk(w,H);fn(o.getContext('2d'));return o},f=der(g=>{g.translate(w,0);g.scale(-1,1);g.drawImage(c,0,0)}),blanc=s=>der(g=>{g.drawImage(s,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w,H)});
+    let u,wc,wf;return C[id]={c,f,W:w,H,get w(){return wc||(wc=blanc(c))},get wf(){return wf||(wf=blanc(f))},get url(){return u||(u=c.toDataURL())}}}
+  /* petits portraits : la tête seule. [centre x, centre y, côté], en part de la hauteur sauf x (part de la largeur) */
+  const TE={paladin:[.45,.22,.5],barbare:[.54,.38,.62],chevalier:[.45,.23,.5],druide:[.49,.3,.6],clerc:[.44,.27,.56],barde:[.46,.23,.5],voleur:[.54,.3,.62],sorcier:[.55,.4,.68],necromancien:[.61,.36,.62],rodeur:[.54,.31,.62],moine:[.5,.22,.48],gardien:[.47,.22,.46],chevnoir:[.56,.36,.52],chaman:[.46,.34,.6],alchimiste:[.53,.23,.5],samourai:[.5,.3,.62],artificier:[.54,.3,.6],dompteur:[.59,.37,.55],pirate:[.47,.34,.66],illusionniste:[.51,.3,.7]},TU={};
+  function tete(k,h){const m=IM[k],T=TE[k];if(!on||!m||!T)return getSpr(k,160,h).url;if(TU[k])return TU[k];const c=mk(120,132),g=c.getContext('2d'),z=T[2]*m.height,q=g.createRadialGradient(60,60,10,60,66,90);q.addColorStop(0,'#7a6a9c');q.addColorStop(1,'#2c2440');g.fillStyle=q;g.fillRect(0,0,120,132);g.imageSmoothingQuality='high';const e=120/z;g.drawImage(m,60-T[0]*m.width*e,62-T[1]*m.height*e,m.width*e,m.height*e);return TU[k]=c.toDataURL()}
+  /* grand dessin : fiche du héros, présentation du boss */
+  const img=(k,cl,w=160,h)=>on&&GR.has(k)?`<img class="${cl} mg" alt="" src="${url(k+'_g')}" data-k="${k}" onerror="MG.rate(this)">`:`<img class="${cl}" alt="" src="${getSpr(k,w,h).url}">`;
+  function rate(i){i.onerror=null;i.classList.remove('mg');i.src=getSpr(i.dataset.k,160).url}
+  async function avance(L){for(const k of L)if(on&&P.has(k)&&!IM[k])await charge(k)}
+  setTimeout(async()=>{await Promise.all([avance(HE.slice(0,7)),avance(HE.slice(7,14)),avance(HE.slice(14))]);avance([...P])},50);
+  return{spr,img,tete,rate,avance,vieux(k,w,h,u){k=AL[k]||k;if(on&&P.has(k)&&!IM[k])VX.set(u,{k,w,h})},get on(){return on},change(){on=!on;try{localStorage.dd_style=on?'manga':'ancien'}catch(e){}if(on)avance([...P])}}})();
+window.MG=MG;
 /* dessine le personnage à la taille exacte demandée (w pixels de large) : net à tous les zooms */
-function getSpr(key,w=160,h){
+function getSpr(key,w=160,h){const mg=MG.spr(key,w,h);if(mg)return mg;
   const lk=h&&h.look&&TENUE[key]?h.look:null,ra=h&&h.race&&TENUE[key]?h.race:'';w=Math.max(20,Math.round(w));const id=key+'@'+w+(lk?'#'+cleLook(lk):'')+(ra?'~'+ra:'');if(SPR[id])return SPR[id];const L=lk||ra?lookDe(key,lk,ra):LOOKS[key],H=Math.ceil(w*1.1);
   const c=mk(w,H),cg=c.getContext('2d');cg.scale(w/20,w/20);figure=0;DRAW[L.t](cg,L);relief(c,w,H);
   const der=fn=>{const o=mk(w,H);fn(o.getContext('2d'));return o};
   const f=der(g=>{g.translate(w,0);g.scale(-1,1);g.drawImage(c,0,0)});
   const white=s=>der(g=>{g.drawImage(s,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w,H)});
-  let url,wc,wf;return SPR[id]={c,f,W:w,H,get w(){return wc||(wc=white(c))},get wf(){return wf||(wf=white(f))},get url(){return url||(url=c.toDataURL())}};
+  let url,wc,wf;return SPR[id]={c,f,W:w,H,get w(){return wc||(wc=white(c))},get wf(){return wf||(wf=white(f))},get url(){if(!url){url=c.toDataURL()}MG.vieux(key,w,h,url);return url}};
 }
 
 /* ===================== État ===================== */
@@ -3078,11 +3104,11 @@ function refreshUI(){
   const F=FLOORS[G.floor];
   $('#party').innerHTML=G.heroes.map((h,i)=>{const mh=maxHp(h),pc=clamp(h.hp/mh*100,0,100),C=CLASSES[h.cls];
     const tgt=G.pending&&(G.pending.type==='ally'||G.pending.type==='potion')&&G.turnHero!==undefined&&validTarget(G.turnHero||leader(),G.pending,h);
-    return `<div class="hc pnl ${G.active===h&&G.mode==='combat'?'act':''} ${h.down?'down':''} ${G.mode==='explore'&&leader()===h?'lead':''} ${tgt?'tgt':''}" data-i="${i}">${ptsDe(h)>0?`<b class="pt" title="Points de compétence à dépenser">${ptsDe(h)}</b>`:''}<img src="${getSpr(h.cls,160,h).url}"><div class="hi"><div class="nm">${h.nom} <span class="lv">niv. ${h.lvl}</span></div><div class="cl">${RICO[C.role]} ${C.nom} · CA ${caOf(h)}</div><div class="bar"><i style="width:${pc}%;${pc<30?'background:linear-gradient(#ff7a6a,#a02a2a)':''}"></i></div><div class="bar xpb" title="Expérience : ${h.xp||0}${h.lvl<LVMAX?' / '+XPN[h.lvl+1]:''} XP"><i style="width:${xpPct(h)}%"></i></div><div class="hp">${h.down?'💀 À terre':h.hp+' / '+mh+' PV'} ${h.st.map(s=>`<span title="${ST_NOM[s.k]} (${s.t})">${ST_ICO[s.k]}</span>`).join('')}</div></div></div>`}).join('');
+    return `<div class="hc pnl ${G.active===h&&G.mode==='combat'?'act':''} ${h.down?'down':''} ${G.mode==='explore'&&leader()===h?'lead':''} ${tgt?'tgt':''}" data-i="${i}">${ptsDe(h)>0?`<b class="pt" title="Points de compétence à dépenser">${ptsDe(h)}</b>`:''}<img src="${MG.tete(h.cls,h)}"><div class="hi"><div class="nm">${h.nom} <span class="lv">niv. ${h.lvl}</span></div><div class="cl">${RICO[C.role]} ${C.nom} · CA ${caOf(h)}</div><div class="bar"><i style="width:${pc}%;${pc<30?'background:linear-gradient(#ff7a6a,#a02a2a)':''}"></i></div><div class="bar xpb" title="Expérience : ${h.xp||0}${h.lvl<LVMAX?' / '+XPN[h.lvl+1]:''} XP"><i style="width:${xpPct(h)}%"></i></div><div class="hp">${h.down?'💀 À terre':h.hp+' / '+mh+' PV'} ${h.st.map(s=>`<span title="${ST_NOM[s.k]} (${s.t})">${ST_ICO[s.k]}</span>`).join('')}</div></div></div>`}).join('');
   document.querySelectorAll('.hc').forEach(c=>c.onclick=()=>cardClick(G.heroes[+c.dataset.i]));
   $('#floorName').textContent=`${F.sous} — ${F.nom}`;
   $('#modeTxt').textContent=G.mode==='combat'?`⚔️ Combat — round ${G.round}${luneTxt()}`:'🧭 Exploration'+(G.bossDead&&!secret(G.floor)?' — l\'escalier est ouvert !':'');
-  $('#initStrip').innerHTML=G.mode==='combat'?G.order.filter(e=>!e.dead).map(e=>`<img src="${getSpr(e.kind==='hero'?e.cls:e.key,160,e).url}" class="${e.side==='M'?'m':''} ${e===G.active?'cur':''} ${e.down?'dn':''}" title="${e.nom} (init. ${e.init})">`).join(''):'';
+  $('#initStrip').innerHTML=G.mode==='combat'?G.order.filter(e=>!e.dead).map(e=>`<img src="${(e.kind==='hero'?MG.tete(e.cls,e):getSpr(e.key,160,e).url)}" class="${e.side==='M'?'m':''} ${e===G.active?'cur':''} ${e.down?'dn':''}" title="${e.nom} (init. ${e.init})">`).join(''):'';
   renderBar();
 }
 function renderBar(){renderBar0();const b=$('#bar');if(G.pending&&!(G.pending.id&&G.mode==='combat')&&b.innerHTML){b.insertAdjacentHTML('afterbegin',`<button class="btn red" id="bCancel" title="Annuler (Échap / clic droit)">✖ Annuler</button>`);$('#bCancel').onclick=cancelPending}if($('#bSpells'))$('#bSpells').onclick=openSpells;skInfo()}
@@ -4586,7 +4612,7 @@ function renderShop(){
 function showIntro(fi){
   if(fi>=7&&!secret(fi)&&!G.q.gouter)return gouter(fi);
   const F=FLOORS[fi];G.floor=fi;$('#inSub').textContent=(G.q.nomEq?blasonDe(G.q)+' '+G.q.nomEq+' · ':'')+F.sous.toUpperCase()+(G.q.leg?' · 👑 LÉGENDE '+G.q.leg:'');$('#inTitle').textContent=F.nom;$('#inDesc').textContent=F.desc;
-  const mons=[...new Set(F.mons)];$('#inMons').innerHTML=mons.map(k=>`<div><img src="${getSpr(k).url}">${MON[k].nom}</div>`).join('')+`<div class="bs"><img src="${getSpr(F.boss).url}">${MON[F.boss].nom}</div>`;
+  const mons=[...new Set(F.mons)];$('#inMons').innerHTML=mons.map(k=>`<div><img src="${getSpr(k).url}">${MON[k].nom}</div>`).join('')+`<div class="bs">${MG.img(F.boss,"")}${MON[F.boss].nom}</div>`;
   setHud(false);show('sIntro');
 }
 function startFloor(fi){
@@ -4683,7 +4709,7 @@ function setLinesHtml(h){const seen={};let o='';for(const i of Object.values(h.e
 /* --- Fiche --- */
 let sheetHero=null,raceVue=null;
 function openSheet(h){if(sheetHero!==h)raceVue=null;sheetHero=h;const C=CLASSES[h.cls],w=h.equip.arme,ws=wStat(h);
-  $('#sheetC').innerHTML=`<h2>${h.nom} — ${C.nom}${h.race?' '+RACES[h.race].nom.toLowerCase():''} niveau ${h.lvl}</h2>${h.race||G.mode==='combat'?'':`<div class="spc su"><div class="i">🧬</div><div style="flex:1;min-width:0"><b>Choisissez la race de ${h.nom}</b> <span class="hint">(une seule fois)</span>${racesHtml(raceVue)}${raceVue?bonusTxtDe(h.cls,raceVue).split('</p>')[1]+'</p><button class="btn gold" id="bRace">✔ '+h.nom+' devient '+RACES[raceVue].nom.toLowerCase()+'</button>':''}</div></div>`}<div class="sheet"><div><img class="big" src="${getSpr(h.cls,160,h).url}">${titreDe(h)?`<div class="gold-t"><i>${titreDe(h)}</i></div>`:''}${G.mode==='combat'?'':'<button class="btn" id="bLkS">🎨 Apparence</button>'}<p class="hint">${RICO[C.role]} ${ROLES[C.role]}</p></div>
+  $('#sheetC').innerHTML=`<h2>${h.nom} — ${C.nom}${h.race?' '+RACES[h.race].nom.toLowerCase():''} niveau ${h.lvl}</h2>${h.race||G.mode==='combat'?'':`<div class="spc su"><div class="i">🧬</div><div style="flex:1;min-width:0"><b>Choisissez la race de ${h.nom}</b> <span class="hint">(une seule fois)</span>${racesHtml(raceVue)}${raceVue?bonusTxtDe(h.cls,raceVue).split('</p>')[1]+'</p><button class="btn gold" id="bRace">✔ '+h.nom+' devient '+RACES[raceVue].nom.toLowerCase()+'</button>':''}</div></div>`}<div class="sheet"><div>${MG.img(h.cls,"big",160,h)}${titreDe(h)?`<div class="gold-t"><i>${titreDe(h)}</i></div>`:''}${G.mode==='combat'?'':'<button class="btn" id="bLkS">🎨 Apparence</button>'}<p class="hint">${RICO[C.role]} ${ROLES[C.role]}</p></div>
   <div>${bonusTxtDe(h.cls,h.race)}<table class="kv">${STATS.map(k=>`<tr><td>${STN[k]}</td><td><b>${statOf(h,k)}</b> (${sgn(mod(statOf(h,k)))})${statOf(h,k)!==h.stats[k]?` <span class="hint">base ${h.stats[k]}</span>`:''}</td></tr>`).join('')}
    <tr><td>Expérience</td><td><b>${h.xp||0}</b>${h.lvl<LVMAX?` / ${XPN[h.lvl+1]} XP <span class="hint">(niveau ${h.lvl+1})</span>`:' XP <span class="hint">(niveau max)</span>'}<div class="bar xpb"><i style="width:${xpPct(h)}%"></i></div></td></tr><tr><td>Points de vie</td><td><b>${h.hp} / ${maxHp(h)}</b></td></tr><tr><td>Classe d'armure</td><td><b>${caOf(h)}</b></td></tr>
    <tr><td>Attaque</td><td><b>${sgn(atkBonus(h,ws))}</b> pour toucher</td></tr><tr><td>Dégâts</td><td>${w?w.dice:'1d4'} ${sgn(dmgBonus(h,ws))} · portée ${basicRange(h)}</td></tr>
@@ -4815,12 +4841,12 @@ const LK=(()=>{let S=null,i=0;
     const T=S.titres?Object.entries(TITRES).filter(([k,t])=>t[1](h)):[],reste=Object.keys(TITRES).length-T.length;
     $('#lookC').innerHTML=`<div class="eqt"><button class="btn" id="lkB" title="Changer de blason" style="font-size:22px">${blasonDe(S.q)}</button><input id="lkN" maxlength="24" placeholder="Nom de l'équipe" value="${EQ.propre(S.q.nomEq)}"></div>
      <div class="sptabs" style="margin-top:8px">${S.heroes.map((x,j)=>`<button class="${j===i?'on':''}" data-i="${j}"><img src="${im(x,160)}">${x.nom||x.name}</button>`).join('')}</div>
-     <div class="center"><img src="${im(h,400)}" class="lkG"><div><b>${h.nom||h.name}</b>, ${CLASSES[h.cls].nom}${titreDe(h)?`<br><i class="gold-t">${titreDe(h)}</i>`:''}</div><button class="btn" id="lkH">🎲 Au hasard</button> <button class="btn" id="lkO">↺ D'origine</button></div>
-     ${pal('t',TEINTES,'Tenue')}${casque?choix('k',co,casque):''}${L.helm!=='hood'?choix('s',cp,'Coiffure',cache?`Le ${casque.toLowerCase()} cache une partie des cheveux.`:''):''}${pal('c',CHEV,'Cheveux et barbe')}${pal('p',PEAUX,'Peau')}${L.helm!=='closed'?choix('v',vs,'Visage'):''}${L.helm!=='closed'&&!L.mask?choix('b',ba,'Barbe'):''}
+     <div class="center">${MG.img(h.cls,"lkG",400,h)}<div><b>${h.nom||h.name}</b>, ${CLASSES[h.cls].nom}${titreDe(h)?`<br><i class="gold-t">${titreDe(h)}</i>`:''}</div><button class="btn" id="lkH">🎲 Au hasard</button> <button class="btn" id="lkO">↺ D'origine</button><div style="margin-top:8px"><button class="btn" id="lkM">${MG.on?'🖌️ Revenir aux anciens dessins':'✨ Passer aux dessins manga'}</button></div>${MG.on?'<p class="hint">Les dessins manga sont tout faits : les couleurs, la coiffure et le visage se choisissent seulement avec les anciens dessins. Vos réglages sont gardés.</p>':''}</div><div style="${MG.on?'display:none':''}">
+     ${pal('t',TEINTES,'Tenue')}${casque?choix('k',co,casque):''}${L.helm!=='hood'?choix('s',cp,'Coiffure',cache?`Le ${casque.toLowerCase()} cache une partie des cheveux.`:''):''}${pal('c',CHEV,'Cheveux et barbe')}${pal('p',PEAUX,'Peau')}${L.helm!=='closed'?choix('v',vs,'Visage'):''}${L.helm!=='closed'&&!L.mask?choix('b',ba,'Barbe'):''}</div>
      ${S.titres?`<h3>Titre</h3><div class="chx"><button class="btn ${titreDe(h)?'':'gold'}" data-t="">Aucun</button>${T.map(([k,t])=>`<button class="btn ${h.titre===k?'gold':''}" data-t="${k}">${t[0]}</button>`).join('')}</div>${reste?`<p class="hint">🔒 ${reste} titre${reste>1?'s':''} à découvrir en jouant.</p>`:''}`:''}`;
     const X=$('#lookC');X.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>regle(b.dataset.k,+b.dataset.v));X.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{i=+b.dataset.i;dessine()});X.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{h.titre=b.dataset.t;dessine()});
     $('#lkN').oninput=e=>S.q.nomEq=EQ.propre(e.target.value);$('#lkB').onclick=()=>{S.q.blason=BLASONS[(BLASONS.indexOf(blasonDe(S.q))+1)%BLASONS.length];$('#lkB').textContent=S.q.blason};
-    $('#lkO').onclick=()=>{h.look=null;dessine()};$('#lkH').onclick=()=>{sfx.dice();h.look=netLook({t:rand(TEINTES.length),c:rand(CHEV.length-3),p:rand(6),s:rand(COUPES.length-1),v:rand(VISAGE.length),k:rand(2),b:rand(3)?0:1});dessine()}}
+    $('#lkM').onclick=()=>{MG.change();dessine()};if(MG.on)$('#lkO').style.display=$('#lkH').style.display='none';$('#lkO').onclick=()=>{h.look=null;dessine()};$('#lkH').onclick=()=>{sfx.dice();h.look=netLook({t:rand(TEINTES.length),c:rand(CHEV.length-3),p:rand(6),s:rand(COUPES.length-1),v:rand(VISAGE.length),k:rand(2),b:rand(3)?0:1});dessine()}}
   const ferme=()=>{const s=S;S=null;s.fini()};
   /* en jeu : le changement est aussi reporté dans la sauvegarde du début d'étage */
   function enJeu(i,ret){G.q=G.q||{};ouvre({heroes:G.heroes,q:G.q,i,titres:1,fini(){try{const s=JSON.parse(localStorage.dd_save);s.heroes.forEach((h,j)=>{const o=G.heroes[j];if(o&&o.id===h.id){h.look=o.look||null;h.titre=o.titre||''}});s.q={...s.q,nomEq:G.q.nomEq,blason:G.q.blason};localStorage.dd_save=JSON.stringify(s)}catch(e){}if(G.mode==='explore')RE.sauve();ret();refreshUI()}})}
@@ -5107,7 +5133,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612281438';let majVue='';
+const VER='202612282112';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
