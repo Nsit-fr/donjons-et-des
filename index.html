@@ -1458,7 +1458,7 @@ function headI(I,L){
     f('M-3 1.5 C-3.4 -3.2 3.5 -3.2 3.3 1.5 C2.9 3.7 -2.5 3.7 -3 1.5Z','#120b18');
     if(L.ears||L.oreilles)ears();
     g.save();g.clip(new Path2D('M-2.8 1.4 C-3 -2 3.2 -2 3.1 1.4 C2.7 3.5 -2.4 3.5 -2.8 1.4Z'));
-    f(el(.15,.9,2.9,3),lum(sk,-.12));o(.1,-1.5,3.4,1.6,'#120b18',.5);
+    f(el(.15,.9,2.9,3),lum(sk,-.12));o(.1,-1.5,3.4,1.6,'#120b18',.5);if(L.hero)f('M-3 -3 L3.4 -3 L3.4 1.2 Q.2 -.1 -3 1.2Z','#120b18',.6);
     if(L.mask)f('M-3.4 1.15 Q.2 1.9 3.4 1.05 L3.4 5 L-3.4 5Z',L.mask);
     g.restore();if(L.mask)d('M-2.7 1.25 Q.2 1.95 3 1.15',lum(L.mask,.35),.25);
     eyesI(I,L,.25);if(!L.eye){d('M-1.9 -.85 L-.6 -.6 M2.2 -.85 L.9 -.6','#3a2418',.36)}
@@ -1474,12 +1474,12 @@ function headI(I,L){
     if(L.adulte){f('M1.2 -3.2 C3 -3 3.2 .8 2.4 2.2 Q1.8 3 1 3.4 C2 1.4 2 -1 1.2 -3.2Z','#2a1020',.2);if(!L.beard)d('M-2.1 1.4 L-1.5 2.4 M2.3 1.4 L1.8 2.4',dk,.2,.5)}else if(!L.eye){o(-2.1,1.5,.65,.4,'#e0685a',.35);o(2.4,1.5,.6,.4,'#e0685a',.35)}
     eyesI(I,L);
     const br=L.hair||L.beard||(L.eye?null:'#4a2f20');
-    if(L.eye)d('M-2.1 -.75 L-.4 -.15 M2.5 -.75 L.8 -.15',lum(sk,-.65),.5);else if(br)d(L.adulte?'M-2.1 -.6 L-1.3 -.85 L-.35 -.4 M2.4 -.6 L1.6 -.85 L.65 -.4':'M-1.9 -.75 Q-1.2 -1.1 -.5 -.8 M.9 -.8 Q1.6 -1.1 2.2 -.75',lum(br,-.35),L.adulte?.38:.42);
+    if(L.eye)d('M-2.1 -.75 L-.4 -.15 M2.5 -.75 L.8 -.15',lum(sk,-.65),.5);else if(br&&L.hero)d('M-2.4 -1.05 L-1.6 -1 L-.3 -.2 M2.7 -1.05 L1.9 -1 L.6 -.2',lum(br,-.4),.5);else if(br)d(L.adulte?'M-2.1 -.6 L-1.3 -.85 L-.35 -.4 M2.4 -.6 L1.6 -.85 L.65 -.4':'M-1.9 -.75 Q-1.2 -1.1 -.5 -.8 M.9 -.8 Q1.6 -1.1 2.2 -.75',lum(br,-.35),L.adulte?.38:.42);
     d(L.adulte?'M.35 .1 L.6 1.35 L0 1.5':'M.15 1 Q.55 1.4 .1 1.5',dk,.28);
     if(L.lava){d('M-2.4 -2.4 L-1.2 -1.6 L-1.6 -.9 M1.2 3 L.6 2.2 L1.4 1.6',L.lava,.45)}
     if(L.eye&&(L.ears||L.horns||L.size==='big')){f('M-1.2 1.95 Q.2 2.7 1.7 1.9 Q.2 2.2 -1.2 1.95Z','#2a0e14');d('M-1.2 1.95 Q.2 2.5 1.7 1.9','#2a0e14',.3);f('M-.8 2.2 L-.6 1.4 L-.3 2.3Z M1 2.25 L1.2 1.4 L1.45 2.1Z','#fff8e0')}
     else if(L.eye)d('M-.7 2.2 L-.2 2 L.3 2.3 L.8 2 L1.3 2.2',dk,.35);
-    else if(!L.beard){d(L.adulte?'M-.6 2.25 Q.2 2.4 1 2.2':'M-.4 2 Q.3 2.45 1 1.95',dk,L.adulte?.3:.34);if(L.adulte)d('M-.1 2.85 L.6 2.85',dk,.18,.5)}
+    else if(!L.beard){d(L.hero?'M-.7 2.35 Q.4 2.5 1.35 1.95':L.adulte?'M-.6 2.25 Q.2 2.4 1 2.2':'M-.4 2 Q.3 2.45 1 1.95',dk,L.adulte?.3:.34);if(L.adulte)d('M-.1 2.85 L.6 2.85',dk,.18,.5)}
   }
   if(L.hair&&hs!=='bald'&&L.helm!=='helm'&&L.helm!=='horned'&&L.helm!=='closed'&&!(!L.helm&&cheveuxDevant(I,L))){
     p('M-3.6 .5 C-4.5 -4.9 4.3 -5.3 3.6 .4 C3.4 -.7 3.1 -1.3 2.5 -1.8 C1.8 -1.3 .9 -1.4 .2 -1.9 C-.4 -1.2 -1.4 -1.3 -2 -1.8 C-2.7 -1.2 -3.2 -.6 -3.6 .5Z',L.hair);
@@ -1495,7 +1495,7 @@ function headI(I,L){
   }else if(H==='closed'){
     if(L.plume)p('M.8 -3.9 C-.2 -6.8 -4.4 -6.7 -5.6 -2.2 C-4.2 -3.8 -2.6 -3.5 -.8 -3.3Z',L.plume);
     p('M-3.6 -.6 C-3.9 -5.1 3.9 -5.1 3.7 -.6 L3.4 2 L.6 3.7 L-3.1 2Z',L.metal);
-    f('M-2.7 -.75 L3.2 -.75 L3.1 .3 L.9 .75 L-2.6 .3Z','#0e0914');o(-.9,-.2,.4,.26,'#bfe4ff',.9);o(1.7,-.2,.4,.26,'#bfe4ff',.9);
+    f('M-2.7 -.75 L3.2 -.75 L3.1 .3 L.9 .75 L-2.6 .3Z','#0e0914');if(L.hero)for(const q of[-1,1]){const a=.4+q*1.4;glow(a,-.2,1.9,L.hero,.75);f(`M${a+q*.8} -.62 L${a-q*.6} -.12 L${a-q*.4} .2 L${a+q*.65} .05Z`,lum(L.hero,.35))}else{o(-.9,-.2,.4,.26,'#bfe4ff',.9);o(1.7,-.2,.4,.26,'#bfe4ff',.9)}
     d('M.7 -4 L.75 -.9 M.85 .9 L.65 3.3',lum(L.metal,-.4),.32);d('M-1.6 1.2 L-1.6 2 M-.7 1.4 L-.7 2.4 M2 1.3 L2 2.2','#1a1122',.3);d('M-2.6 -1.7 Q-2 -3.5 -.4 -3.8','#ffffff',.42,.8);
   }else if(H==='wizard'){
     p('M-3.1 -2 C-2.6 -4 -1.4 -6.4 2.6 -6.5 C1.4 -5.4 2.4 -4 3.1 -2 Q0 -1 -3.1 -2Z',L.hat);
@@ -1519,12 +1519,12 @@ function weaponI(I,L,x,y,big){
     case'sword':at(x,y,.2,s,()=>{p('M-.62 -1 L-.62 -7.4 L0 -8.9 L.62 -7.4 L.62 -1Z',ST);d('M0 -1.4 L0 -7.2','#7f90a4',.25);d('M-.35 -1.4 L-.35 -7','#fff',.22);l('M0 -.6 L0 1.2',W,.6);p('M-1.7 -1.3 L1.7 -1.3 L1.5 -.5 L-1.5 -.5Z',GO);e(0,1.6,.45,.45,GO)});break;
     case'rapier':at(x,y,.24,s,()=>{p('M-.3 -1 L-.22 -8 L0 -9.2 L.22 -8 L.3 -1Z',ST);l('M0 -.4 L0 1.1',W,.5);p('M-1.3 -.5 C-1.2 -1.7 1.2 -1.7 1.3 -.5 Q0 0 -1.3 -.5Z',GO);d('M1.1 -.5 Q1.7 .8 .1 1.3',GO,.35)});break;
     case'axe':at(big?x-.4:x,y,big?.02:.12,big?1.05:1,()=>{l('M0 3.2 L0 -6.8',W,.6);p('M.3 -6.6 C1.6 -7 2.4 -7.9 2.7 -8.4 C3.8 -6.3 3.8 -4 2.7 -2.2 C2.4 -2.9 1.6 -3.6 .3 -3.9Z',ST);d('M3 -7.4 Q3.7 -5.2 2.9 -3','#ffffff',.3);p('M-.3 -6.3 L-1.9 -7 L-1.9 -3.6 L-.3 -4.2Z',ST);d('M-.4 -1 L.4 -1.4 M-.4 0 L.4 -.4','#e8d8b8',.22)});break;
-    case'staff':l(`M${x-.2} 18.8 L${x+.3} 4.6`,W,.62);glow(x+.35,3,3,L.orb,.6);p(`M${x-1} 5 C${x-1.9} 3.6 ${x-1.5} 1.9 ${x-.3} 1.4 C${x-1} 2.8 ${x-.6} 3.8 ${x+.3} 4.4 C${x+1.4} 3.8 ${x+1.7} 2.8 ${x+1.1} 1.4 C${x+2.2} 1.9 ${x+2.6} 3.6 ${x+1.6} 5 Q${x+.3} 5.8 ${x-1} 5Z`,W);e(x+.35,2.9,1.25,1.25,L.orb);o(x,2.45,.4,.35,'#fff',.9);break;
+    case'staff':l(`M${x-.2} 18.8 L${x+.3} 4.6`,W,.62);g.save();if(L.hero){g.translate(x+.3,4.8);g.scale(1.2,1.2);g.translate(-x-.3,-4.8);for(const s of[-1,1])p(`M${x+.3+s*1.2} 3.9 L${x+.3+s*2.9} 2.6 L${x+.3+s*1} 5.2Z`,'#cdd8e4')}glow(x+.35,3,3,L.orb,.6);p(`M${x-1} 5 C${x-1.9} 3.6 ${x-1.5} 1.9 ${x-.3} 1.4 C${x-1} 2.8 ${x-.6} 3.8 ${x+.3} 4.4 C${x+1.4} 3.8 ${x+1.7} 2.8 ${x+1.1} 1.4 C${x+2.2} 1.9 ${x+2.6} 3.6 ${x+1.6} 5 Q${x+.3} 5.8 ${x-1} 5Z`,W);e(x+.35,2.9,1.25,1.25,L.orb);o(x,2.45,.4,.35,'#fff',.9);g.restore();break;
     case'chope':at(x,y,.12,s,()=>{d('M1.5 -2.4 Q3.2 -2.2 3 -.9 Q2.8 .3 1.4 .2','#6e4a2a',.8);p('M-1.7 -3 L1.7 -3 L1.4 1.2 L-1.4 1.2Z','#c98a3a');d('M-1.55 -1.9 L1.55 -1.9 M-1.4 .3 L1.4 .3','#5a4a3a',.4);for(const a of[-1.1,0,1.1])e(a,-3.3,.8,.65,'#fff6e0')});break;
     case'mace':at(x,y,.16,s,()=>{l('M0 2.4 L0 -4',W,.6);for(const a of[0,1.05,2.1])at(0,-5.2,a,1,()=>p('M-.45 -2 L.45 -2 L.7 0 L.45 2 L-.45 2 L-.7 0Z','#aeb9c6'));e(0,-5.2,1.15,1.15,'#c4ced9');o(-.35,-5.6,.3,.3,'#fff',.9);p('M-.7 -3.6 L.7 -3.6 L.6 -2.9 L-.6 -2.9Z',GO)});break;
     case'hammer':at(x,y,.12,s,()=>{l('M0 3 L0 -4',W,.7);p('M-2.6 -7 L2 -7 L2.4 -6.4 L2.4 -4.2 L2 -3.6 L-2.6 -3.6Z','#6e6e7a');d('M-1.6 -6.8 L-1.6 -3.9 M1.2 -6.8 L1.2 -3.9','#3a3a44',.3);if(L.lava)d('M-.9 -6.4 L-.2 -5.4 L-.7 -4.4 L.4 -4',L.lava,.4)});break;
     case'dagger':{const D=(a,b,r)=>at(a,b,r,s,()=>{p('M-.5 -.7 L-.45 -3.6 L.1 -4.7 L.5 -3.4 L.5 -.7Z',ST);d('M-.15 -1 L-.1 -3.7','#fff',.22);l('M0 -.2 L0 .9',W,.5);p('M-1 -.9 L1 -.9 L.9 -.35 L-.9 -.35Z',GO)});D(x,y,.5);break}
-    case'scythe':l(`M${x-.6} 18.9 L${x+.5} 1.8`,'#4d3a3e',.62);p(`M${x+.2} 1.2 C${x+2} .5 ${x+4.2} 1.8 ${x+4.8} 5.6 C${x+3.6} 3.6 ${x+2.2} 3 ${x+.2} 3.2Z`,ST);d(`M${x+1} 1.6 Q${x+3.2} 1.6 ${x+4.2} 3.8`,'#fff',.25);break;
+    case'scythe':if(L.hero){glow(x+2.6,3,3.4,L.hero,.4);l(`M${x-1} 18.9 L${x+.1} 1.4`,'#4d3a3e',.7);p(`M${x-.3} .8 C${x+2} -.1 ${x+4.2} 1.6 ${x+4.5} 7.6 C${x+3.2} 4.6 ${x+1.8} 3.6 ${x-.2} 3.6Z`,ST);p(`M${x-.4} 1.2 L${x-2} .9 L${x-.4} 2.9Z`,ST);d(`M${x} 3.5 C${x+1.9} 3.6 ${x+3.2} 4.7 ${x+4.4} 7.2`,L.hero,.3);d(`M${x+.6} 1.2 Q${x+3} 1.4 ${x+3.9} 4`,'#fff',.22);break}l(`M${x-.6} 18.9 L${x+.5} 1.8`,'#4d3a3e',.62);p(`M${x+.2} 1.2 C${x+2} .5 ${x+4.2} 1.8 ${x+4.8} 5.6 C${x+3.6} 3.6 ${x+2.2} 3 ${x+.2} 3.2Z`,ST);d(`M${x+1} 1.6 Q${x+3.2} 1.6 ${x+4.2} 3.8`,'#fff',.25);break;
     case'spear':l(`M${x-.5} 18.9 L${x+.5} 4.6`,W,.6);p(`M${x+.55} .9 L${x+1.6} 3.6 L${x+.5} 5.2 L${x-.6} 3.6Z`,ST);d(`M${x+.5} 1.8 L${x+.5} 4.6`,'#7f90a4',.25);break;
   }
 }
@@ -1541,12 +1541,14 @@ const buste=(g,f)=>{g.save();g.translate(-1,-2.15);g.scale(1.1,.95);f();g.restor
 /* regard adulte : paupière, iris, sourcil */
 function yeuxA(I,L,y){const{o,glow,d}=I,c=L.eye;for(const s of[-1,1]){const x=s<0?-1.15:1.4;
   if(c){glow(x,y,1.7,c,.55);o(x,y,.72,.44,'#120a14');o(x,y,.5,.32,c);o(x,y,.14,.3,'#120a14')}
+  else if(L.hero&&(L.helm==='hood'||L.robe&&L.helm!=='goggles')){glow(x,y,1.8,L.hero,.6);o(x,y+.05,.8,.42,'#120a14');o(x,y+.05,.6,.3,L.hero);o(x,y+.02,.26,.16,'#fff');d(`M${x-s*-.9} ${y-.62} L${x-s*.75} ${y-.02}`,'#1c1214',.34)}
   else{o(x,y+.05,.74,.44,'#efe9e2');o(x+.08,y+.05,.36,.42,'#3a2a26');o(x+.08,y+.05,.17,.2,'#0c080c');o(x+.2,y-.1,.11,.11,'#fff');d(`M${x-.8} ${y+.02} Q${x} ${y-.62} ${x+.8} ${y-.02}`,'#1c1214',.27)}}}
 let figure=0;
 function drawHum(g,L0){figure=1;
   const L={...L0,adulte:1},I=mkF(g),{p,f,l,d,e,o,el,at,glow}=I,B=L.size==='big',petit=L.size==='small';g.save();
   if(petit){g.translate(10,19.3);g.scale(.9,.79);g.translate(-10,-19.3)}
-  const cx=10,sh=B?4.5:3.35,wa=B?3.1:2.15,ty=B?7:7.45,bw=12.1,hp=13.2,sk=L.skin,ac=L.arm||L.body,nu=ac===sk,plate=L.plate||L.helm==='helm'||L.helm==='closed',aw=B?1.9:1.3;
+  const HE=L.hero,cx=10,sh=B?4.5:HE?3.85:3.35,wa=B?3.1:HE?2.05:2.15,ty=B?7:7.45,bw=12.1,hp=13.2,sk=L.skin,ac=L.arm||L.body,nu=ac===sk,plate=L.plate||L.helm==='helm'||L.helm==='closed',aw=B?1.9:HE?1.5:1.3;
+  if(HE)glow(cx,10.5,9.4,HE,.15);
   const mir=fn=>{fn();g.save();g.translate(2*cx,0);g.scale(-1,1);fn();g.restore()},bord=L.robe2||L.body2,cuir='#5a3a22';
   const lh=[cx-sh-.75,B?13.1:12.7],rh=[cx+sh+1.05,B?12.4:12];
   /* derrière : ailes, queue, cape, carquois */
@@ -1554,7 +1556,8 @@ function drawHum(g,L0){figure=1;
   if(L.tail){l(`M${cx+1} 13.6 C${cx+5} 19 ${cx+7.4} 18.6 ${cx+7} 14.6`,L.tail,.85);p(`M${cx+6.1} 15 L${cx+7} 12.4 L${cx+7.9} 14.9Z`,L.tail)}
   if(L.queueC)l(`M${cx+1} 13.4 C${cx+4} 18.6 ${cx+7.6} 18 ${cx+6.8} 13.8 Q${cx+6.4} 12 ${cx+7.8} 11.2`,L.queueC,.85);
   if(L.ailes)mir(()=>{for(const[s,c]of[[`M${cx+1} 9.6 C${cx+3} 4 ${cx+7} .8 ${cx+9} 2 C${cx+10} 5 ${cx+7} 9.4 ${cx+1} 10.6Z`,'#bfe2ee'],[`M${cx+1} 10.4 C${cx+5} 9.8 ${cx+8.4} 12 ${cx+7.4} 15 C${cx+5.6} 16 ${cx+3} 13.4 ${cx+1} 11.4Z`,'#e6c4dc']]){f(s,c,.72);d(s,'#3a3048',.28,.8)}d(`M${cx+1.4} 9.8 L${cx+8.4} 2.8 M${cx+1.4} 9.8 L${cx+8.4} 5.4 M${cx+1.6} 10.8 L${cx+6.8} 14.2`,'#ffffff',.2,.85)});
-  if(L.cape){p(`M${cx-sh+.5} ${ty+.1} C${cx-sh-1.4} 10 ${cx-sh-1.7} 15 ${cx-sh-1.5} 18.7 L${cx-sh+.4} 18.1 L${cx-sh+1.9} 18.9 L${cx} 18.2 L${cx+sh-1.6} 18.9 L${cx+sh-.2} 18 L${cx+sh+1.6} 18.6 C${cx+sh+1.8} 15 ${cx+sh+1.3} 10 ${cx+sh-.5} ${ty+.1}Z`,L.cape,1.25);d(`M${cx-sh-.7} 17.6 L${cx-sh} 11.4 M${cx+sh+.8} 17.4 L${cx+sh} 11.4 M${cx-1} 17.8 L${cx-.6} 14 M${cx+1.4} 17.9 L${cx+.8} 14`,lum(terni(L.cape),-.65),.3,.75);d(`M${cx-sh-1.1} 16.6 L${cx-sh-.5} 11.6`,lum(terni(L.cape),.45),.22,.7)}
+  if(L.cape&&HE){const X=v=>+(cx+v).toFixed(2),c=terni(L.cape);p(`M${X(-sh+.4)} ${ty} C${X(-sh-1.8)} 9.6 ${X(-sh-2.4)} 13.6 ${X(-sh-5)} 15.6 L${X(-sh-3.3)} 16 L${X(-sh-3.9)} 18 L${X(-sh-1.7)} 17.2 L${X(-sh-1)} 19.2 L${X(-sh+.8)} 17.8 L${X(-.9)} 19.3 L${X(.4)} 18 L${X(1.8)} 19.2 L${X(sh-.5)} 17.7 L${X(sh+1.5)} 19 C${X(sh+1.9)} 15 ${X(sh+1.4)} 10 ${X(sh-.4)} ${ty}Z`,L.cape,1.3);d(`M${X(-sh-3.6)} 15.7 Q${X(-sh-1.4)} 13.6 ${X(-sh-.4)} 10.4 M${X(-sh-1.6)} 16.8 Q${X(-sh-.4)} 14.4 ${X(-sh+.3)} 12 M${X(-1)} 18.6 L${X(-.6)} 14 M${X(sh+.8)} 17.6 L${X(sh)} 11.6`,lum(c,-.65),.32,.75);d(`M${X(-sh-3.9)} 15.2 Q${X(-sh-2)} 13.4 ${X(-sh-1)} 10.2`,lum(c,.5),.24,.75)}
+  else if(L.cape){p(`M${cx-sh+.5} ${ty+.1} C${cx-sh-1.4} 10 ${cx-sh-1.7} 15 ${cx-sh-1.5} 18.7 L${cx-sh+.4} 18.1 L${cx-sh+1.9} 18.9 L${cx} 18.2 L${cx+sh-1.6} 18.9 L${cx+sh-.2} 18 L${cx+sh+1.6} 18.6 C${cx+sh+1.8} 15 ${cx+sh+1.3} 10 ${cx+sh-.5} ${ty+.1}Z`,L.cape,1.25);d(`M${cx-sh-.7} 17.6 L${cx-sh} 11.4 M${cx+sh+.8} 17.4 L${cx+sh} 11.4 M${cx-1} 17.8 L${cx-.6} 14 M${cx+1.4} 17.9 L${cx+.8} 14`,lum(terni(L.cape),-.65),.3,.75);d(`M${cx-sh-1.1} 16.6 L${cx-sh-.5} 11.6`,lum(terni(L.cape),.45),.22,.7)}
   if(L.quiver)at(cx+2.7,ty+.6,.42,.95,()=>{for(const a of[-.6,.1,.8]){d(`M${a} -1 L${a} -3.4`,'#d8c8a0',.22);p(`M${a-.32} -4.2 L${a} -4.6 L${a+.32} -4.2 L${a+.25} -3 L${a-.25} -3Z`,'#c8c0b0')}p('M-1.1 -1.4 L1.2 -1.4 L.9 4 L-.8 4Z','#6a4428');d('M-1 -.6 L1.1 -.6 M-.8 3 L.9 3','#c09a48',.3)});
   /* jambes ou robe */
   if(L.robe&&!L.skel||L.robe){
@@ -1562,7 +1565,7 @@ function drawHum(g,L0){figure=1;
     p(`M${cx-wa} ${bw-.6} C${cx-wa-.7} 14.2 ${cx-sh-.3} 16.6 ${cx-sh-.5} 18.7 L${cx-sh+1} 18.4 L${cx-1.1} 19 L${cx} 18.6 L${cx+1.2} 19 L${cx+sh-1} 18.4 L${cx+sh+.6} 18.7 C${cx+sh+.4} 16.6 ${cx+wa+.7} 14.2 ${cx+wa} ${bw-.6}Z`,L.robe,1.15);
     const so=lum(terni(L.robe),-.62),cl=lum(terni(L.robe),.32);d(`M${cx-1.5} 13.2 L${cx-2.5} 18.2 M${cx+1.6} 13.2 L${cx+2.6} 18.2 M${cx-2.2} 14 L${cx-3.3} 18 M${cx+2.3} 14 L${cx+3.4} 18`,so,.28,.75);d(`M${cx-1.8} 13.6 L${cx-2.9} 18 M${cx+1.3} 13.6 L${cx+2.1} 18`,cl,.18,.6);
     if(bord){d(`M${cx-sh-.4} 18.1 L${cx-sh+1} 17.8 L${cx-1.1} 18.4 L${cx} 18 L${cx+1.2} 18.4 L${cx+sh-1} 17.8 L${cx+sh+.5} 18.1`,terni(bord),.5);p(`M${cx-.95} ${bw+.3} L${cx+.95} ${bw+.3} L${cx+.75} 16.8 L${cx} 17.6 L${cx-.75} 16.8Z`,bord);d(`M${cx} 13.4 L${cx} 16.4 M${cx-.4} 14.2 L${cx+.4} 14.2 M${cx-.35} 15.4 L${cx+.35} 15.4`,lum(terni(bord),-.5),.2,.8)}
-  }else{const u=B?1.35:1,dx=B?1.75:1.25;
+  }else{const u=B?1.35:HE?1.06:1,dx=B?1.75:HE?1.55:1.25;
     for(const s of[-1,1]){const a=cx+s*dx,b=cx+s*(dx+.45),c=cx+s*(dx+.75);
       if(L.skel){l(`M${a} ${hp-.4} L${b} 16.2 L${c} 18.8`,sk,.55);e(b,16.1,.55,.5,sk);p(`M${c-.6} 18.7 L${c+.6} 18.7 L${c+s*1.1} 19.5 L${c-.6} 19.5Z`,sk);continue}
       p(`M${a-u*1.15} ${hp-1} L${a+u*1.15} ${hp-1} L${b+u*.85} 16.2 L${c+u*.62} 18.4 L${c-u*.62} 18.4 L${b-u*.85} 16.2Z`,L.legs||'#3a3440');d(`M${a+s*.2} ${hp+.6} L${b+s*.1} 15.6`,lum(terni(L.legs||'#3a3440'),-.55),.22,.7);
@@ -1578,7 +1581,7 @@ function drawHum(g,L0){figure=1;
     p(`M${cx-1.2} ${ty-.35} L${cx-sh+.7} ${ty+.1} Q${cx-sh-.1} ${ty+.4} ${cx-sh} ${ty+1.5} L${cx-wa-.35} 10.6 L${cx-wa} ${bw+.5} Q${cx} ${bw+1.1} ${cx+wa} ${bw+.5} L${cx+wa+.35} 10.6 L${cx+sh} ${ty+1.5} Q${cx+sh+.1} ${ty+.4} ${cx+sh-.7} ${ty+.1} L${cx+1.2} ${ty-.35} L${cx} ${ty+.5}Z`,L.body);
     const so=lum(terni(L.body),-.6),cl=lum(terni(L.body),.5);
     if(L.lava){d(`M${cx-3} ${ty+1.2} L${cx-1.5} ${ty+2.4} L${cx-2.2} ${ty+3.8} M${cx-1.5} ${ty+2.4} L${cx+.4} ${ty+3} L${cx+1.4} ${ty+1.6} L${cx+3} ${ty+2.2} M${cx+.4} ${ty+3} L${cx+.8} ${ty+5}`,L.lava,.5);d(`M${cx-1.5} ${ty+2.4} L${cx+.4} ${ty+3}`,'#ffe9a0',.22);glow(cx,ty+2.9,3.2,L.lava,.45)}
-    else if(plate){const m=L.metal&&L.body2?L.body:L.body;p(`M${cx-sh*.72} ${ty+.5} Q${cx} ${ty+1.3} ${cx+sh*.72} ${ty+.5} L${cx+wa+.1} ${ty+3} Q${cx} ${ty+4.3} ${cx-wa-.1} ${ty+3}Z`,m);d(`M${cx} ${ty+1} L${cx} ${ty+3.6}`,cl,.24,.9);d(`M${cx-wa} ${ty+3.6} Q${cx} ${ty+4.7} ${cx+wa} ${ty+3.6} M${cx-wa+.1} ${ty+4.3} Q${cx} ${ty+5.2} ${cx+wa-.1} ${ty+4.3}`,so,.26);p(`M${cx-1.5} ${ty-.5} L${cx+1.5} ${ty-.5} L${cx+1.7} ${ty+.5} Q${cx} ${ty+1.2} ${cx-1.7} ${ty+.5}Z`,L.metal||L.body);if(L.body2)d(`M${cx-sh*.7} ${ty+.75} Q${cx} ${ty+1.55} ${cx+sh*.7} ${ty+.75}`,terni(L.body2),.3)}
+    else if(plate){const m=L.metal&&L.body2?L.body:L.body;p(`M${cx-sh*.72} ${ty+.5} Q${cx} ${ty+1.3} ${cx+sh*.72} ${ty+.5} L${cx+wa+.1} ${ty+3} Q${cx} ${ty+4.3} ${cx-wa-.1} ${ty+3}Z`,m);d(`M${cx} ${ty+1} L${cx} ${ty+3.6}`,cl,.24,.9);d(`M${cx-wa} ${ty+3.6} Q${cx} ${ty+4.7} ${cx+wa} ${ty+3.6} M${cx-wa+.1} ${ty+4.3} Q${cx} ${ty+5.2} ${cx+wa-.1} ${ty+4.3}`,so,.26);p(`M${cx-1.5} ${ty-.5} L${cx+1.5} ${ty-.5} L${cx+1.7} ${ty+.5} Q${cx} ${ty+1.2} ${cx-1.7} ${ty+.5}Z`,L.metal||L.body);if(L.body2)d(`M${cx-sh*.7} ${ty+.75} Q${cx} ${ty+1.55} ${cx+sh*.7} ${ty+.75}`,terni(L.body2),.3);if(HE){d(`M${cx+.7} ${ty+1.6} L${cx+1.9} ${ty+2.7} M${cx+1.4} ${ty+1.5} L${cx+2.1} ${ty+2.1} M${cx-1.9} ${ty+2.6} L${cx-1.1} ${ty+3.3}`,so,.26);d(`M${cx+.75} ${ty+1.78} L${cx+1.8} ${ty+2.86}`,cl,.14,.9)}}
     else if(L.body===sk){d(`M${cx-sh*.7} ${ty+1.9} Q${cx-sh*.3} ${ty+2.6} ${cx} ${ty+1.9} Q${cx+sh*.3} ${ty+2.6} ${cx+sh*.7} ${ty+1.9} M${cx} ${ty+.8} L${cx} ${bw-.3} M${cx-1.1} ${ty+3.1} L${cx+1.1} ${ty+3.1} M${cx-1} ${ty+4} L${cx+1} ${ty+4}`,so,.24,.75);d(`M${cx-sh*.6} ${ty+1.1} Q${cx-sh*.3} ${ty+.8} ${cx-.4} ${ty+1.2}`,cl,.24,.6)}
     else if(L.sash){f(`M${cx-sh+1} ${ty+.2} L${cx+.6} ${ty+.1} L${cx+wa} ${bw-1.6} L${cx+wa} ${bw}Z`,terni(sk));d(`M${cx+.6} ${ty+.1} L${cx+wa} ${bw-1.6} M${cx-sh+1} ${ty+.2} L${cx+wa} ${bw}`,so,.24);d(`M${cx-.8} ${ty+1.9} L${cx+.6} ${ty+1.6}`,lum(terni(sk),-.45),.2,.7)}
     else if(L.robe){f(`M${cx-1.1} ${ty-.2} L${cx+1.1} ${ty-.2} L${cx} ${ty+2.2}Z`,lum(terni(sk),-.2));if(bord)for(const s of[-1,1])p(`M${cx+s*1} ${ty-.5} L${cx+s*2} ${ty+.1} L${cx+s*.75} ${bw} L${cx} ${bw} L${cx} ${ty+2.1}Z`,bord,.9);d(`M${cx-sh+.5} ${ty+1.6} L${cx-wa} ${bw-.8} M${cx+sh-.5} ${ty+1.6} L${cx+wa} ${bw-.8}`,so,.22,.7)}
@@ -1586,9 +1589,10 @@ function drawHum(g,L0){figure=1;
     if(L.strap){d(`M${cx-sh+.8} ${ty+.3} L${cx+wa} ${bw-.2}`,'#140d1a',1.05);d(`M${cx-sh+.8} ${ty+.3} L${cx+wa} ${bw-.2}`,terni(L.strap),.68);o(cx-.5,ty+2.7,.34,.34,'#c0a050')}
     /* ceinture, pans, sacoche */
     if(!L.lava){if(!L.robe&&(plate||L.body2&&!L.sash&&L.body!==sk)){const c=plate?L.metal||L.body:L.body;for(const s of[-1,1])p(`M${cx+s*.25} ${bw+.1} L${cx+s*(wa+.25)} ${bw} L${cx+s*(wa+.6)} ${bw+2.1} L${cx+s*1.2} ${bw+2.6}Z`,c,1.1)}
-      p(`M${cx-wa-.15} ${bw-.55} Q${cx} ${bw+.05} ${cx+wa+.15} ${bw-.55} L${cx+wa+.15} ${bw+.4} Q${cx} ${bw+1} ${cx-wa-.15} ${bw+.4}Z`,L.sash&&L.body2?L.body2:plate&&L.body2?L.body2:cuir);p(`M${cx-.5} ${bw-.25} L${cx+.5} ${bw-.25} L${cx+.5} ${bw+.75} L${cx-.5} ${bw+.75}Z`,'#c8a24a');
+      p(`M${cx-wa-.15} ${bw-.55} Q${cx} ${bw+.05} ${cx+wa+.15} ${bw-.55} L${cx+wa+.15} ${bw+.4} Q${cx} ${bw+1} ${cx-wa-.15} ${bw+.4}Z`,L.sash&&L.body2?L.body2:plate&&L.body2?L.body2:cuir);p(`M${cx-.5} ${bw-.25} L${cx+.5} ${bw-.25} L${cx+.5} ${bw+.75} L${cx-.5} ${bw+.75}Z`,'#c8a24a');if(HE){p(`M${cx-1.05} ${bw+.2} L${cx-.55} ${bw-.65} L${cx+.55} ${bw-.65} L${cx+1.05} ${bw+.2} L${cx} ${bw+1.45}Z`,'#d8b04a');o(cx,bw+.2,.4,.42,HE);o(cx-.12,bw+.05,.13,.13,'#fff')}
       if(L.sash)l(`M${cx-.9} ${bw+.6} L${cx-1.4} ${bw+3}`,L.body2,.5);else if(!plate&&!L.robe)p(`M${cx+1.1} ${bw+.4} L${cx+2.3} ${bw+.3} L${cx+2.4} ${bw+1.7} L${cx+1.2} ${bw+1.8}Z`,'#6a4428')}
   }
+  if(HE&&L.sash)for(let i=0;i<9;i++){const t=i/8*Math.PI;e(cx-Math.cos(t)*2,ty+.2+Math.sin(t)*2.5,.42,.42,i===4?HE:'#7a3a1e')}
   /* bras */
   const arm=(s,h)=>{const x=cx+s*(sh-.45),y=ty+1,m=[(x+h[0])/2+s*(B?1.1:.8),(y+h[1])/2+.1];
     if(L.skel){l(`M${x} ${y} L${m[0]} ${m[1]} L${h[0]} ${h[1]}`,sk,.5);e(m[0],m[1],.42,.42,sk);if(L.robe)p(`M${x-1} ${y-1} L${x+1} ${y-1} L${m[0]+s*1} ${m[1]+1.2} L${m[0]-s*1.3} ${m[1]+1.2}Z`,L.robe);return}
@@ -1596,21 +1600,33 @@ function drawHum(g,L0){figure=1;
     l(`M${x} ${y} L${m[0]} ${m[1]}`,ac,aw);l(`M${m[0]} ${m[1]} L${h[0]} ${h[1]-.3}`,ac,aw*.84);
     if(nu)d(`M${x+s*.3} ${y+.4} Q${m[0]+s*.35} ${(y+m[1])/2} ${m[0]} ${m[1]-.2}`,lum(terni(sk),.35),.2,.6);
     if(L.lava)d(`M${m[0]-.4} ${m[1]-1} L${m[0]+.3} ${m[1]} L${m[0]-.3} ${m[1]+1}`,L.lava,.4);
-    else if(!L.tail||plate){const q=.62*aw,a=(m[0]+h[0])/2,b=(m[1]+h[1])/2;p(`M${m[0]-q} ${m[1]+.35} L${m[0]+q} ${m[1]+.35} L${h[0]+q*.9} ${h[1]-.35} L${h[0]-q*.9} ${h[1]-.35}Z`,plate?L.metal||L.feet:cuir);d(`M${a-q*.9} ${b} L${a+q*.9} ${b}`,plate?lum(terni(L.metal||L.feet),.45):'#b08a4a',.2,.8)}
-    if(plate){const M=L.metal||L.body;p(`M${x-1.5} ${y+1.1} L${x-1.55} ${y-.2} Q${x} ${y-1.9} ${x+1.55} ${y-.2} L${x+1.5} ${y+1.1} Q${x} ${y+1.7} ${x-1.5} ${y+1.1}Z`,M);d(`M${x-1.4} ${y+.4} Q${x} ${y+1} ${x+1.4} ${y+.4}`,lum(terni(M),-.55),.22);if(L.body2)d(`M${x-1.35} ${y+1.05} Q${x} ${y+1.6} ${x+1.35} ${y+1.05}`,terni(L.body2),.26)}
+    else if(!L.tail||plate){const q=.62*aw,a=(m[0]+h[0])/2,b=(m[1]+h[1])/2;p(`M${m[0]-q} ${m[1]+.35} L${m[0]+q} ${m[1]+.35} L${h[0]+q*.9} ${h[1]-.35} L${h[0]-q*.9} ${h[1]-.35}Z`,plate?L.metal||L.feet:cuir);d(`M${a-q*.9} ${b} L${a+q*.9} ${b}`,plate?lum(terni(L.metal||L.feet),.45):'#b08a4a',.2,.8);if(HE)for(const t of[-.55,.35])p(`M${a+s*q*.8} ${b+t-.35} L${a+s*(q+.95)} ${b+t-.5} L${a+s*q*.8} ${b+t+.35}Z`,'#dfe6ee')}
+    if(HE&&!nu&&!L.fur){const M=plate?L.metal||L.body:L.strap||(L.helm==='haut'?L.hat:L.body2&&!L.cape?L.body2:cuir),q=plate?1:.84,X=v=>+(x+s*v*q).toFixed(2),Y=v=>+(y+v*q).toFixed(2);
+      p(`M${X(-1.2)} ${Y(.6)} L${X(2.1)} ${Y(.3)} L${X(2.3)} ${Y(2)} Q${X(.6)} ${Y(2.6)} ${X(-1)} ${Y(1.8)}Z`,M,1.1);
+      p(`M${X(-1.8)} ${Y(.6)} Q${X(-1.7)} ${Y(-1.7)} ${X(.1)} ${Y(-1.8)} L${X(2.9)} ${Y(-2.7)} L${X(2.2)} ${Y(.8)} Q${X(.2)} ${Y(1.5)} ${X(-1.8)} ${Y(.6)}Z`,M,1.15);
+      d(`M${X(-1.3)} ${Y(.35)} Q${X(.3)} ${Y(1)} ${X(1.9)} ${Y(.35)}`,plate&&L.body2?terni(L.body2):lum(terni(M),.45),.28);
+      if(!plate)for(const a of[-.7,.4,1.4])o(X(a),Y(-.35),.2,.2,'#dfe6ee')}
+    else if(plate){const M=L.metal||L.body;p(`M${x-1.5} ${y+1.1} L${x-1.55} ${y-.2} Q${x} ${y-1.9} ${x+1.55} ${y-.2} L${x+1.5} ${y+1.1} Q${x} ${y+1.7} ${x-1.5} ${y+1.1}Z`,M);d(`M${x-1.4} ${y+.4} Q${x} ${y+1} ${x+1.4} ${y+.4}`,lum(terni(M),-.55),.22);if(L.body2)d(`M${x-1.35} ${y+1.05} Q${x} ${y+1.6} ${x+1.35} ${y+1.05}`,terni(L.body2),.26)}
     else if(!nu&&!L.fur&&!L.lava)p(`M${x-1} ${y+.5} Q${x-1.1} ${y-.9} ${x} ${y-1} Q${x+1.1} ${y-.9} ${x+1} ${y+.5} Q${x} ${y+1} ${x-1} ${y+.5}Z`,L.strap||ac,1.1);
+    if(L.fur&&HE)for(const a of[-.4,.9])p(`M${x+s*(a-.5)} ${y-.7} L${x+s*(a+.7)} ${y-2.6} L${x+s*(a+.6)} ${y-.5}Z`,'#e8dfc8');
     if(L.fur)p(`M${x-1.7} ${y+.7} L${x-1.6} ${y-.5} Q${x} ${y-1.7} ${x+1.6} ${y-.5} L${x+1.7} ${y+.7} L${x+1.1} ${y+.3} L${x+.6} ${y+1.2} L${x} ${y+.4} L${x-.6} ${y+1.2} L${x-1.1} ${y+.3}Z`,L.fur)};
   const hand=h=>L.skel?e(h[0],h[1],.55,.55,sk):e(h[0],h[1],B?.92:.68,B?.9:.68,L.weapon==='fists'&&!L.eye?'#d8ccb4':plate?L.metal||sk:sk);
   arm(-1,lh);
-  if(L.weapon==='bow'){const[x,y]=lh;d(`M${x+.4} ${y-6} L${x+.4} ${y+5.4}`,'#e8e0cc',.16);l(`M${x+.5} ${y-6.2} Q${x+.1} ${y-5} ${x-1} ${y-3} Q${x-1.6} ${y-1.2} ${x-.9} ${y} Q${x-1.6} ${y+1.4} ${x-1} ${y+3} Q${x+.1} ${y+4.6} ${x+.5} ${y+5.6}`,'#7a4c26',.45);hand([x-.5,y])}
-  else if(L.dual){at(lh[0],lh[1],0,1,()=>weaponI(I,L,0,0,0),-1);hand(lh)}else hand(lh);
+  if(L.weapon==='bow'){const[x,y]=lh;g.save();if(HE){g.translate(x,y);g.scale(1.14,1.14);g.translate(-x,-y);for(const[a,b]of[[y-4.2,-1],[y+3.8,1]])p(`M${x-.6} ${a} L${x-2.3} ${a+b*1.1} L${x-.1} ${a+b*1.2}Z`,'#cdd8e4')}d(`M${x+.4} ${y-6} L${x+.4} ${y+5.4}`,'#e8e0cc',.16);l(`M${x+.5} ${y-6.2} Q${x+.1} ${y-5} ${x-1} ${y-3} Q${x-1.6} ${y-1.2} ${x-.9} ${y} Q${x-1.6} ${y+1.4} ${x-1} ${y+3} Q${x+.1} ${y+4.6} ${x+.5} ${y+5.6}`,'#7a4c26',.45);g.restore();hand([x-.5,y])}
+  else if(L.dual){at(lh[0],lh[1],0,HE?1.4:1,()=>weaponI(I,L,0,0,0),-1);hand(lh)}else hand(lh);
   if(L.shield){const x=lh[0]+.1,y=lh[1]-.6;p(`M${x-2.4} ${y-3} L${x} ${y-3.6} L${x+2.4} ${y-3} L${x+2.3} ${y+.6} Q${x+1.7} ${y+3} ${x} ${y+4.2} Q${x-1.7} ${y+3} ${x-2.3} ${y+.6}Z`,'#a8b0ba');p(`M${x-1.8} ${y-2.5} L${x} ${y-3} L${x+1.8} ${y-2.5} L${x+1.75} ${y+.5} Q${x+1.3} ${y+2.3} ${x} ${y+3.3} Q${x-1.3} ${y+2.3} ${x-1.75} ${y+.5}Z`,L.shield);d(`M${x} ${y-2.2} L${x} ${y+2.2} M${x-1.1} ${y-.9} L${x+1.1} ${y-.9}`,terni(L.emblem||'#ddd'),.42);for(const[a,b]of[[-2,-2.6],[2,-2.6],[0,3.6]])o(x+a,y+b,.18,.18,'#e8ecf0')}
   arm(1,rh);
   if(L.weapon==='claws')for(const h of[lh,rh])for(const a of[-.5,0,.5])p(`M${h[0]+a-.18} ${h[1]+.4} L${h[0]+a+.18} ${h[1]+.4} L${h[0]+a*1.4} ${h[1]+1.9}Z`,'#e0d8c4');
+  if(HE&&L.robe&&!L.fur){const M=bord||L.robe;for(const s of[-1,1]){p(`M${cx+s*.8} ${ty-.5} L${cx+s*(sh-.2)} ${ty-.6} L${cx+s*(sh+2)} ${ty-1.3} L${cx+s*(sh+1)} ${ty+1.1} L${cx+s*(sh+1.2)} ${ty+2.5} L${cx+s*(sh-.6)} ${ty+1.7} L${cx+s*1.2} ${ty+2.1}Z`,M,1.15);d(`M${cx+s*1.2} ${ty+1.5} L${cx+s*(sh-.5)} ${ty+1.1} L${cx+s*(sh+.8)} ${ty+1.7}`,HE,.24,.8)}}
+  if(HE&&(L.cape||L.robe))for(const s of[-1,1])p(`M${cx+s*.6} ${ty+.6} L${cx+s*1.5} ${ty-.6} L${cx+s*2.9} ${ty-2.3} L${cx+s*(sh-.9)} ${ty+.5}Z`,L.cape||L.robe,1.2);
   /* col, puis tête, puis arme au premier plan */
   if(L.cape&&!L.skel){p(`M${cx-sh+.6} ${ty+.6} Q${cx-1.8} ${ty-.9} ${cx} ${ty+.4} Q${cx+1.8} ${ty-.9} ${cx+sh-.6} ${ty+.6} Q${cx+1.6} ${ty+.9} ${cx} ${ty+1.5} Q${cx-1.6} ${ty+.9} ${cx-sh+.6} ${ty+.6}Z`,L.cape);e(cx,ty+1,.42,.42,'#c8a24a')}
-  at(TX,B?TY-.35:TY,0,B?TK*.98:petit?TK*1.12:TK,()=>headI(I,L));
-  weaponI(I,L,rh[0],rh[1],B);hand(rh);g.restore();
+  at(TX,B?TY-.35:TY,0,B?TK*.98:petit?TK*1.12:HE?.565:TK,()=>headI(I,L));
+  if(HE){const w=L.weapon,sol=w==='staff'||w==='scythe',k=w==='axe'?1.08:w==='dagger'?1.4:1.2,T={sword:[.2,'M.62 -1.4 L.62 -7.4 L0 -8.9'],rapier:[.24,'M.3 -1.2 L.22 -8 L0 -9.2'],katana:[.26,'M.5 -1.2 C1 -3.6 1.4 -6.6 1.3 -9.4'],coutelas:[.24,'M.6 -1 C1.4 -2.6 1.9 -5 1.9 -7.9'],axe:[.12,'M2.7 -8.4 C3.8 -6.3 3.8 -4 2.7 -2.2'],dagger:[.5,'M.5 -.9 L.5 -3.4 L.1 -4.7']}[w];
+    if(w!=='bow'&&w!=='fists'&&!sol)glow(rh[0]+1.3,rh[1]-5.6,3.6,HE,.3);
+    if(sol)weaponI(I,L,rh[0],rh[1],B);else at(rh[0],rh[1],0,k,()=>{weaponI(I,L,0,0,B);if(T)at(0,0,T[0],1,()=>{d(T[1],HE,.7,.4);d(T[1],lum(HE,.35),.24)})});
+    if(w==='fists')for(const h of[lh,rh]){glow(h[0],h[1],2.6,HE,.6);d(`M${h[0]-.55} ${h[1]-.15} L${h[0]+.55} ${h[1]-.15} M${h[0]-.5} ${h[1]+.25} L${h[0]+.5} ${h[1]+.25}`,'#8a3a1a',.22)}}
+  else weaponI(I,L,rh[0],rh[1],B);if(!HE||L.weapon!=='fists')hand(rh);g.restore();
 }
 function drawRat(g,L){const{p,f,l,d,e,o,glow}=mkI(g);
   l('M4 17.4 C1 17.8 .8 14.6 2.4 13.6',L.tail,.6);p('M3.4 17.6 C2.4 12.4 8 10.6 12 13 L13.6 17 Q9 19.6 3.4 17.6Z',L.body);d('M5 13.8 l.6 -.6 M7 12.9 l.6 -.6 M9 12.9 l.6 -.5',lum(L.body,-.4),.3);f('M5.4 18 Q9 18.9 12.4 17.4 Q9 16.4 5.4 18Z',L.belly,.8);
@@ -1906,6 +1922,7 @@ Object.assign(LOOKS,{
  pirate:{t:'hum',skin:'#e8b890',hair:'#1e1a22',hairStyle:'long',helm:'tricorne',hat:'#2a2a38',hatBand:'#f2c14e',visage:'bandeau',body:'#a8323a',body2:'#f2c14e',arm:'#f0ead8',legs:'#33363f',feet:'#1a1a1e',weapon:'coutelas'},
  illusionniste:{t:'hum',skin:'#fbe0cc',hair:'#5a4ad0',helm:'haut',hat:'#5a2a8a',hatBand:'#ff8ae0',body:'#5a2a8a',body2:'#ff8ae0',arm:'#5a2a8a',legs:'#2a2040',feet:'#1a1428',cape:'#c83aa0',weapon:'cartes'}
 });
+for(const[c,h]of Object.entries({paladin:'#ffe27a',barbare:'#ff7a3a',chevalier:'#ff5a4a',druide:'#8af07a',clerc:'#ffe07a',barde:'#5ad8ff',voleur:'#b87aff',sorcier:'#ff9a4a',necromancien:'#9bff8a',rodeur:'#a8f06a',moine:'#ffb03a',gardien:'#4ad8c8',chevnoir:'#ff4a6a',chaman:'#5ad8ff',alchimiste:'#ff5ac0',samourai:'#ff5a4a',artificier:'#ffa03a',dompteur:'#ffc84a',pirate:'#ffd24a',illusionniste:'#ff8ae0'}))LOOKS[c].hero=h;
 Object.assign(SETS,{gardien:{nom:'Runes du Colosse',suf:'du Colosse'},chevnoir:{nom:'Serment des Ténèbres',suf:'des Ténèbres'},chaman:{nom:'Souffle des Ancêtres',suf:'du Totem'},alchimiste:{nom:'Grand Œuvre',suf:'du Grand Œuvre'},samourai:{nom:'Honneur du Shogun',suf:'du Shogun'},artificier:{nom:'Poudre et Rouages',suf:'du Bricoleur'},dompteur:{nom:'Cœur de Meute',suf:'de la Meute'},pirate:{nom:'Trésor du Capitaine',suf:'du Capitaine'},illusionniste:{nom:'Théâtre des Songes',suf:'des Songes'}});
 Object.assign(TENUE,{gardien:['cape','plume','shield'],chevnoir:['cape','plume','shield'],chaman:['robe','body','arm'],alchimiste:['robe','body','arm'],samourai:['body','metal','arm'],artificier:['body','arm'],dompteur:['cape','body'],pirate:['body','hat'],illusionniste:['hat','body','arm','cape']});
 /* la race se voit : taille, oreilles, peau, ailes, queue… sauf ce que le joueur a choisi lui-même */
@@ -2389,7 +2406,7 @@ let ombreC=null;
 function ombre(X,Y,rx,ry,a){if(!ombreC){ombreC=mk(96,48);const g=ombreC.getContext('2d');g.scale(1,.5);const q=g.createRadialGradient(48,48,8,48,48,48);q.addColorStop(0,'rgba(6,2,14,1)');q.addColorStop(.55,'rgba(6,2,14,.72)');q.addColorStop(1,'rgba(6,2,14,0)');g.fillStyle=q;g.fillRect(0,0,96,96)}const o=ctx.globalAlpha;ctx.globalAlpha=a;ctx.drawImage(ombreC,X-rx,Y-ry,rx*2,ry*2);ctx.globalAlpha=o}
 /* arme rare, épique ou légendaire : elle luit */
 const AURA={2:'#4aa8ff',3:'#b060ff',4:'#ffc040'},AURAF={feu:'#ff7a2a',vampire:'#ff3a5a',crit:'#ffe06a'};
-function auraArme(e,X,Y){const w=e.equip&&e.equip.arme;if(!w||!(w.rar>=2)||e.down)return;const c=AURAF[w.fx]||AURA[w.rar]||AURA[2],f=e.flip?-1:1,k=w.rar-1,x=X+5.4*f,y=Y-7.5,r=4+k*1.5+Math.sin(TIME*3+(e.ph||0))*.6;ctx.globalCompositeOperation='lighter';const q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c+['','44','66','88'][Math.min(3,k)]);q.addColorStop(1,c+'00');ctx.fillStyle=q;ctx.fillRect(x-r,y-r,2*r,2*r);
+function auraArme(e,X,Y){const w=e.equip&&e.equip.arme;if(!w||!(w.rar>=2)||e.down)return;const c=AURAF[w.fx]||AURA[w.rar]||AURA[2],f=e.flip?-1:1,k=w.rar-1,x=X+6*f,y=Y-7.8,r=4+k*1.5+Math.sin(TIME*3+(e.ph||0))*.6;ctx.globalCompositeOperation='lighter';const q=ctx.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c+['','44','66','88'][Math.min(3,k)]);q.addColorStop(1,c+'00');ctx.fillStyle=q;ctx.fillRect(x-r,y-r,2*r,2*r);
   if(w.rar>=4)for(let i=0;i<3;i++){const s=(TIME*.7+i/3+(e.ph||0))%1;ctx.globalAlpha=(1-s)*.9;dot(x+Math.sin(i*2.4+TIME*2)*2.2,y+2-s*9,.32,c)}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
 /* salle du boss : grande pièce au fond, meubles en symétrie. Renvoie true si l'étage est concerné */
 const BOSS2={7:['trone8','grandArbre','aquarium','litiere','griffoir'],8:['trone9','cocon','neonAraignee','oeufs','cocon'],9:['trone10','sucreOrge','ballons','cupcake','arcGeant'],10:['troneL','arbreJ','bouche','massif','tasOs']};
@@ -5090,7 +5107,7 @@ const TR=(()=>{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.f
   return{ouvre,arrivee,lit,code}})();
 $('#bTransf').onclick=TR.ouvre;addEventListener('hashchange',TR.arrivee);TR.arrivee();
 /* Mise à jour automatique : un téléphone peut garder la page ouverte des jours entiers. VER est rempli à la publication. */
-const VER='202612281432';let majVue='';
+const VER='202612281438';let majVue='';
 async function verifMaj(){if(VER[0]==='@'||!location.protocol.startsWith('http'))return;
   try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d{8,14}$/.test(v)||v<=VER||majVue===v)return;
     if($('#sTitle').classList.contains('on')){if(new URLSearchParams(location.search).get('v')===v)return;location.replace(location.pathname+'?v='+v+location.hash)}
